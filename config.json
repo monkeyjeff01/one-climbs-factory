@@ -26,7 +26,8 @@
     }
   },
   "scenes": {
-    "stairs": 0.7,
-    "bridge": 0.3
+    "stairs": 0.5,
+    "bridge": 0.25,
+    "ladder": 0.25
   }
 }

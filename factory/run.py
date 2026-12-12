@@ -52,6 +52,8 @@ def main():
         if pick < acc: scene = name; break
     if scene == "bridge":
         cfg = generate.make_bridge(seed, set(hist[-60:]))
+    elif scene == "ladder":
+        cfg = generate.make_ladder(seed, set(hist[-60:]))
     else:
         cfg = generate.make(seed, set(hist[-60:]))
     os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
@@ -60,13 +62,17 @@ def main():
     print("Episodio:", cfg["title"], f"({cfg['duration']} s)")
 
     work = os.path.join(ROOT, "out", "render")
-    script = "bridge.py" if cfg.get("scene") == "bridge" else "stairs2.py"
+    script = {"bridge": "bridge.py", "ladder": "ladder.py"}.get(cfg.get("scene"), "stairs2.py")
     subprocess.run([sys.executable, script, ep, work], cwd=ENGINE, check=True)
     music = os.path.join(ROOT, "out", "music.wav")
     subprocess.run([sys.executable, "music.py", str(cfg["duration"]), music, cfg.get("music", "dark")], cwd=ENGINE, check=True)
     final = os.path.join(ROOT, "out", "one_climbs.mp4")
+    afilter = []
+    if cfg.get("music_cut"):  # the music really stops at the story's turning point
+        c0, c1 = cfg["music_cut"]
+        afilter = ["-filter:a", f"volume=0:enable='between(t,{c0},{c1})',volume=0.55:enable='gte(t,{c1})'"]
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(work, "video.mp4"), "-i", music,
-                    "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+                    "-map", "0:v", "-map", "1:a"] + afilter + [ "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
                     "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", final], check=True)
     print("Video listo:", final, os.path.getsize(final) // 1024, "KB")
 

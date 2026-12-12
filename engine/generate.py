@@ -129,3 +129,34 @@ def make_bridge(seed, history=()):
     cfg["mid"][0]["lines"] = [f"{lose.title()}: {q[0]}", q[1]]
     cfg["title"] = f"{win.title()} vs {lose.title()}: The Bridge #shorts"
     return cfg
+
+
+# ---------------------------------------------------------------- scene: The Ladder
+LADDER_PAIRS = [("CONSISTENCY", "MOTIVATION", "#ff9f43"), ("DISCIPLINE", "MOTIVATION", "#ff9f43"),
+                ("HABITS", "HYPE", "#fd79a8"), ("CONSISTENCY", "EXCITEMENT", "#ffd34d"),
+                ("DISCIPLINE", "INSPIRATION", "#00cec9")]
+LADDER_QUOTES = ["\"I feel unstoppable!\"", "\"This is my year!\"", "\"Nothing can stop me!\""]
+LADDER_TURNS = [["Then the music", "stopped."], ["Then the feeling", "faded."], ["Then the hype", "wore off."]]
+LADDER_ENDS = [["{l} gets you started.", "{w} gets you there."], ["Feelings fade.", "Habits stay."],
+               ["You won't always feel like it.", "Climb anyway."]]
+
+
+def make_ladder(seed, history=()):
+    r = random.Random(f"ladder-{seed}")
+    for _ in range(30):
+        win, lose, col = r.choice(LADDER_PAIRS)
+        key = f"ladder|{win}|{lose}"
+        if key not in history: break
+    W, L = win.title(), lose.title()
+    end = [x.format(w=W, l=L) for x in r.choice(LADDER_ENDS)]
+    cfg = {"scene": "ladder", "duration": 28.0, "winner": win, "loser": lose, "loser_label": col,
+           "characters": [{"name": win}, {"name": lose}],
+           "music_cut": [6.5, 8.2], "let_go": 10.6,
+           "hook": [f"{L} vs {W}.", "Who reaches the top?"], "hook_colors": ["#ffffff", "#ffd34d"],
+           "mid": [{"t": 2.5, "lines": [f"{L}:", r.choice(LADDER_QUOTES)], "colors": [col, col], "dur": 3.6},
+                   {"t": 6.5, "lines": r.choice(LADDER_TURNS), "colors": ["#ffffff", col], "dur": 3.4},
+                   {"t": 12.5, "lines": [W, "doesn't need music."], "colors": ["#ffffff", "#ffd34d"], "dur": 4}],
+           "ending": end + ["Which one are you? 1 or 2"], "ending_colors": [col, "#ffffff", "#ffd34d"],
+           "music": r.choice(["epic", "dark"]), "key": key}
+    cfg["title"] = f"{W} vs {L}: The Ladder #shorts"
+    return cfg
