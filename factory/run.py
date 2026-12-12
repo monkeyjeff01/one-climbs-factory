@@ -34,7 +34,7 @@ def texts(cfg):
     }
 
 
-def main():
+def _main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--slot", type=int, default=None)
     ap.add_argument("--draft", action="store_true", help="save as drafts in Buffer instead of publishing")
@@ -101,8 +101,27 @@ def main():
         except Exception as e:  # keep going with the other platforms
             print(f"❌ {ch['service']}: {e}"); errors.append(ch["service"])
     json.dump(log[-2000:], open(LOG, "w"), indent=0)
+    import notify
+    icons = {"youtube": "YouTube", "facebook": "Facebook", "tiktok": "TikTok"}
+    status = " · ".join(f"{icons.get(c['service'], c['service'])} {'❌' if c['service'] in errors else '✅'}" for c in chans)
+    kind = "guardó como borrador" if a.draft else "publicó"
+    notify.send(f"{CFG.get('factory_emoji', '🪜')} {CFG.get('factory_name', 'One Climbs')} {kind}:\n"
+                f"{cfg['title'].replace(' #shorts', '')}\n{status}", video=final)
     if errors and len(errors) == len(chans):
         raise SystemExit("No se pudo publicar en ninguna plataforma.")
+
+
+def main():
+    import notify
+    try:
+        _main()
+    except SystemExit as e:
+        if e.code not in (0, None):
+            notify.send(f"❌ {CFG.get('factory_name', 'One Climbs')}: la ejecución falló.\n{e}")
+        raise
+    except Exception as e:
+        notify.send(f"❌ {CFG.get('factory_name', 'One Climbs')}: la ejecución falló.\n{type(e).__name__}: {str(e)[:500]}")
+        raise
 
 
 if __name__ == "__main__":

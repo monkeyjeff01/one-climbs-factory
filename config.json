@@ -4,7 +4,7 @@
     "tiktok",
     "facebook"
   ],
-  "channel_line": "New episode every day. Subscribe and keep climbing. \ud83e\ude9c",
+  "channel_line": "New episode every day. Subscribe and keep climbing. 🪜",
   "hashtags": {
     "fixed": [
       "#selfimprovement",
@@ -30,5 +30,7 @@
     "bridge": 0.2,
     "ladder": 0.2,
     "boats": 0.25
-  }
+  },
+  "factory_name": "One Climbs",
+  "factory_emoji": "🪜"
 }
