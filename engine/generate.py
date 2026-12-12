@@ -1,0 +1,99 @@
+"""Generate a varied stair episode config. Usage: python3 generate.py out.json [seed] [history.json]
+Mix: 70% short (20-30 s), 30% long (62 s). Avoids repeating a recent character combination."""
+import json, random, sys, os
+
+WINNERS = ["DISCIPLINE", "CONSISTENCY", "PATIENCE", "FOCUS", "HABITS", "HARD WORK", "COMMITMENT"]
+ANTI = {  # name: (allowed fates, label colour)
+    "OBSESSION": (["burnout", "relapse"], "#ff4b3e"),
+    "TALENT": (["quit"], "#ffd34d"),
+    "EXCUSES": (["quit"], "#9aa3ad"),
+    "PROCRASTINATION": (["lag"], "#b48cff"),
+    "DISTRACTION": (["phone"], "#6fc3ff"),
+    "MOTIVATION": (["quit", "burnout"], "#ff9f43"),
+    "LAZINESS": (["quit", "lag"], "#7f8c8d"),
+    "DOUBT": (["lag", "quit"], "#a29bfe"),
+    "EGO": (["relapse", "quit"], "#fd79a8"),
+    "SHORTCUTS": (["burnout"], "#e17055"),
+    "SOCIAL MEDIA": (["phone"], "#00cec9"),
+}
+END = {"burnout": "{n} burned out.", "relapse": "{n} kept falling.", "quit": "{n} quit.",
+       "lag": "{n} is still waiting.", "phone": "{n} never looked up."}
+HOOKS = [["{k} people. 1 staircase.", "Who makes it?"], ["Who reaches the top?", "Watch till the end"],
+         ["{k} people. 365 days.", "Only one makes it."], ["Same stairs. Same start.", "Different endings."],
+         ["Which one are you?", "Be honest."]]
+
+def make(seed, history=()):
+    r = random.Random(seed)
+    for _ in range(50):
+        long = r.random() < 0.3
+        k = r.choice([3, 4]) if long else r.choice([2, 3, 3])
+        win = r.choice(WINNERS)
+        antis = r.sample(sorted(ANTI), k - 1)
+        fates_ok = len({tuple(ANTI[a][0]) for a in antis}) == len(antis) and \
+            len(set(f for a in antis for f in ANTI[a][0])) >= len(antis)
+        if not fates_ok: continue
+        key = "|".join(sorted([win] + antis))
+        if key not in history: break
+    T = 62.0 if long else float(r.choice([20, 22, 24, 26, 28]))
+    steps = 40 if long else 18
+    ride = T - 5.5                       # winner reaches the top ~5 s before the end
+    chars = [{"name": win, "fate": "win", "speed": round(steps / ride, 3), "label": "#ffffff"}]
+    used = set()
+    antis = sorted(antis, key=lambda a: len(ANTI[a][0]))
+    for a in antis:
+        fates = [f for f in ANTI[a][0] if f not in used] or ANTI[a][0]
+        fate = r.choice(fates); used.add(fate)
+        c = {"name": a, "fate": fate, "label": ANTI[a][1]}
+        if fate == "quit":
+            fast = a in ("TALENT", "MOTIVATION", "EGO")
+            c.update(speed=round(steps / ride * (2.0 if fast else 0.65), 3), t_event=round(ride * r.uniform(.15, .4), 1), decel=0.9)
+        elif fate == "phone":
+            c.update(speed=round(steps / ride * 1.3, 3), t_event=round(ride * r.uniform(.15, .3), 1), decel=0.6)
+        elif fate == "lag":
+            c.update(speed=round(steps / ride * 1.1, 3), t_event=round(T * .85, 1))
+        elif fate == "burnout":
+            c.update(speed=round(steps / ride * 2.2, 3), t_fast=round(ride * .15, 1), t_wound=round(ride * .12, 1),
+                     t_event=round(ride * r.uniform(.35, .5), 1), lean=0.3, swing=0.9)
+        elif fate == "relapse":
+            nf = 5 if long else 2
+            te = round(ride * .78, 1); falls = [round(te * (i + 1) / (nf + 1), 1) for i in range(nf)]
+            c.update(speed=round(steps / ride * 1.8, 3), falls=falls, t_event=te, t_wound=round(falls[0] * .7, 1),
+                     lean=0.3, swing=0.9)
+        chars.append(c)
+    hook = [h.format(k=k) for h in r.choice(HOOKS)]
+    nums = ", ".join(str(i + 1) for i in range(k - 1)) + f" or {k}"
+    ending = [END[c["fate"]].format(n=c["name"].capitalize()) for c in chars[1:]] + \
+             [f"{win.capitalize()} arrived.", f"Which one are you? {nums}"]
+    cfg = {"duration": T, "steps": steps, "characters": chars,
+           "hook": hook, "hook_colors": ["#ffffff", chars[1]["label"]],
+           "ending": ending, "ending_colors": [c["label"] for c in chars[1:]] + ["#ffffff", "#ffd34d"],
+           "min_zoom": round(r.uniform(.5, .62), 2), "max_zoom": round(r.uniform(.85, 1.05), 2),
+           "music": r.choice(["dark", "epic", "hope"]), "key": key}
+    if long:
+        days = ["DAY 1", "DAY 7", "DAY 30", "DAY 90", "DAY 150", "DAY 200", "DAY 300", "DAY 365"]
+        cfg["step_labels"] = {str(s): d for s, d in zip([0, 5, 10, 16, 22, 28, 34, 39], days)}
+        mids = []
+        for c in chars[1:]:
+            te = c.get("t_event", 30)
+            if 6 < te < T - 8:
+                mids.append({"t": round(te + 1.5, 1), "lines": [f"DAY {int(365 * te / T)}", END[c['fate']].format(n=c['name'].capitalize())],
+                             "colors": ["#ffd34d", c["label"]]})
+        mids.sort(key=lambda m: m["t"]); clean = []
+        for m in mids:
+            if not clean or m["t"] - clean[-1]["t"] > 4.5: clean.append(m)
+        cfg["midtexts"] = clean
+    else:
+        cfg["step_labels"] = {"0": "DAY 1", "3": "DAY 7", "6": "DAY 30", "9": "DAY 90", "12": "DAY 180", "15": "DAY 300", "17": "DAY 365"}
+    cfg["title"] = f"{win.title()} vs " + " vs ".join(a.title() for a in antis) + " #shorts"
+    cfg["description"] = f"{hook[0]} {hook[1]} Which one are you? Comment below.\n#discipline #selfimprovement #mindset #motivation #fyp"
+    return cfg
+
+if __name__ == "__main__":
+    out = sys.argv[1]; seed = sys.argv[2] if len(sys.argv) > 2 else None
+    hist_path = sys.argv[3] if len(sys.argv) > 3 else None
+    hist = json.load(open(hist_path)) if hist_path and os.path.exists(hist_path) else []
+    cfg = make(seed, set(hist[-60:]))
+    json.dump(cfg, open(out, "w"), indent=1)
+    if hist_path:
+        hist.append(cfg["key"]); json.dump(hist, open(hist_path, "w"))
+    print(cfg["title"], cfg["duration"])

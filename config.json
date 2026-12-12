@@ -1,0 +1,11 @@
+{
+  "platforms": ["youtube", "tiktok", "facebook"],
+  "channel_line": "New episode every day. Subscribe and keep climbing. 🪜",
+  "hashtags": {
+    "fixed": ["#selfimprovement", "#stickman", "#oneclimbs"],
+    "youtube": ["#shorts"],
+    "tiktok": ["#mindset", "#fyp"],
+    "facebook": [],
+    "max": {"youtube": 5, "tiktok": 5, "facebook": 4}
+  }
+}
