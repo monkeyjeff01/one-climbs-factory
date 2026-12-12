@@ -30,7 +30,7 @@ def texts(cfg):
         "youtube": f"{hook}\n\n{q} Comment below 👇\n\n{CFG['channel_line']}\n{hashtags(cfg, 'youtube')}",
         "tiktok": f"{hook} {q} 👇 {hashtags(cfg, 'tiktok')}",
         "facebook": f"{hook}\n{q} Comment below 👇\n{hashtags(cfg, 'facebook')}",
-        "title": f"{title} | Which One Are You? #shorts",
+        "title": f"{title} #shorts",
     }
 
 
@@ -54,6 +54,8 @@ def main():
         cfg = generate.make_bridge(seed, set(hist[-60:]))
     elif scene == "ladder":
         cfg = generate.make_ladder(seed, set(hist[-60:]))
+    elif scene == "boats":
+        cfg = generate.make_boats(seed, set(hist[-60:]))
     else:
         cfg = generate.make(seed, set(hist[-60:]))
     os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
@@ -62,7 +64,7 @@ def main():
     print("Episodio:", cfg["title"], f"({cfg['duration']} s)")
 
     work = os.path.join(ROOT, "out", "render")
-    script = {"bridge": "bridge.py", "ladder": "ladder.py"}.get(cfg.get("scene"), "stairs2.py")
+    script = {"bridge": "bridge.py", "ladder": "ladder.py", "boats": "boats.py"}.get(cfg.get("scene"), "stairs2.py")
     subprocess.run([sys.executable, script, ep, work], cwd=ENGINE, check=True)
     music = os.path.join(ROOT, "out", "music.wav")
     subprocess.run([sys.executable, "music.py", str(cfg["duration"]), music, cfg.get("music", "dark")], cwd=ENGINE, check=True)

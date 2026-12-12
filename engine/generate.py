@@ -84,7 +84,8 @@ def make(seed, history=()):
         cfg["midtexts"] = clean
     else:
         cfg["step_labels"] = {"0": "DAY 1", "3": "DAY 7", "6": "DAY 30", "9": "DAY 90", "12": "DAY 180", "15": "DAY 300", "17": "DAY 365"}
-    cfg["title"] = f"{win.title()} vs " + " vs ".join(a.title() for a in antis) + " #shorts"
+    q = random.Random(seed).choice(["Who Reaches The Top?", "Who Makes It?", "Who Climbs First?", "Who Survives 365 Days?"])
+    cfg["title"] = f"{win.title()} vs " + " vs ".join(a.title() for a in antis) + f": {q} 🪜 #shorts"
     cfg["description"] = f"{hook[0]} {hook[1]} Which one are you? Comment below.\n#discipline #selfimprovement #mindset #motivation #fyp"
     return cfg
 
@@ -127,7 +128,7 @@ def make_bridge(seed, history=()):
            "music": r.choice(["dark", "epic", "hope"]), "key": key}
     q = r.choice(BRIDGE_QUOTES)
     cfg["mid"][0]["lines"] = [f"{lose.title()}: {q[0]}", q[1]]
-    cfg["title"] = f"{win.title()} vs {lose.title()}: The Bridge #shorts"
+    cfg["title"] = f"{lose.title()} vs {win.title()}: Who Crosses The Bridge? 🌉 #shorts"
     return cfg
 
 
@@ -158,5 +159,46 @@ def make_ladder(seed, history=()):
                    {"t": 12.5, "lines": [W, "doesn't need music."], "colors": ["#ffffff", "#ffd34d"], "dur": 4}],
            "ending": end + ["Which one are you? 1 or 2"], "ending_colors": [col, "#ffffff", "#ffd34d"],
            "music": r.choice(["epic", "dark"]), "key": key}
-    cfg["title"] = f"{W} vs {L}: The Ladder #shorts"
+    cfg["title"] = f"{L} vs {W}: Who Reaches The Top? 🪜 #shorts"
+    return cfg
+
+
+# ---------------------------------------------------------------- scene: The Boats (4 lanes)
+BOAT_ROLES = {"winner": ["DISCIPLINE", "CONSISTENCY", "PATIENCE", "HARD WORK"],
+              "fader": [("MOTIVATION", "#ff9f43"), ("HYPE", "#fd79a8"), ("INSPIRATION", "#00cec9")],
+              "complainer": [("EXCUSES", "#9aa3ad"), ("LAZINESS", "#7f8c8d"), ("DOUBT", "#a29bfe")],
+              "breaker": [("OBSESSION", "#ff4b3e"), ("EGO", "#fd79a8"), ("ANGER", "#e17055")]}
+BOAT_BUBBLES = [["The waves are too big!", "It's not fair!", "I'll try tomorrow..."],
+                ["Why is it always me?", "Nobody told me this!", "Maybe next year..."],
+                ["This is impossible!", "I'm not lucky.", "I'll start Monday..."]]
+BOAT_HOOKS = [["4 boats. 1 island.", "Who makes it?"], ["Same storm.", "Different choices."], ["Who reaches", "the island?"]]
+BOAT_ENDS = [["The storm hits everyone.", "Only some keep rowing."], ["You can't control the storm.", "You control the oars."],
+             ["Calm seas never made", "a strong rower."]]
+
+
+def make_boats(seed, history=()):
+    r = random.Random(f"boats-{seed}")
+    for _ in range(30):
+        win = r.choice(BOAT_ROLES["winner"])
+        fa, co, br = r.choice(BOAT_ROLES["fader"]), r.choice(BOAT_ROLES["complainer"]), r.choice(BOAT_ROLES["breaker"])
+        key = f"boats|{win}|{fa[0]}|{co[0]}|{br[0]}"
+        if key not in history: break
+    bub = r.choice(BOAT_BUBBLES)
+    chars = [{"name": win, "role": "winner", "label": "#ffffff"},
+             {"name": fa[0], "role": "fader", "label": fa[1]},
+             {"name": co[0], "role": "complainer", "label": co[1],
+              "bubbles": [[8.2, 10.6, bub[0]], [11.0, 13.4, bub[1]], [14.0, 16.4, bub[2]]]},
+             {"name": br[0], "role": "breaker", "label": br[1]}]
+    order = [0, 1, 2, 3]; r.shuffle(order)           # the winner is not always in lane 1
+    chars = [chars[k] for k in order]
+    num = {c["name"]: i + 1 for i, c in enumerate(chars)}
+    cfg = {"scene": "boats", "duration": 26.0, "storm": 7.6, "characters": chars,
+           "hook": r.choice(BOAT_HOOKS), "hook_colors": ["#ffffff", "#ffd34d"],
+           "mid": [{"t": 7.6, "lines": ["Then the storm", "came."], "colors": ["#ffffff", "#6fc3ff"], "dur": 2.8},
+                   {"t": 16.6, "lines": [win.title(), "kept rowing."], "colors": ["#ffffff", "#ffd34d"], "dur": 3.2}],
+           "ending": r.choice(BOAT_ENDS) + ["Which one are you? 1, 2, 3 or 4"],
+           "ending_colors": ["#6fc3ff", "#ffffff", "#ffd34d"],
+           "music": r.choice(["dark", "epic"]), "key": key}
+    names = " vs ".join(c["name"].title() for c in chars)
+    cfg["title"] = f"{names}: Who Survives The Storm? 🌊 #shorts"
     return cfg
