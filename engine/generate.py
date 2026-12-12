@@ -97,3 +97,35 @@ if __name__ == "__main__":
     if hist_path:
         hist.append(cfg["key"]); json.dump(hist, open(hist_path, "w"))
     print(cfg["title"], cfg["duration"])
+
+
+# ---------------------------------------------------------------- scene: The Bridge
+BRIDGE_PAIRS = [("PATIENCE", "SHORTCUTS", "#ff9f43"), ("DISCIPLINE", "SHORTCUTS", "#ff9f43"),
+                ("CONSISTENCY", "QUICK FIXES", "#fd79a8"), ("HARD WORK", "LUCK", "#00cec9"),
+                ("PATIENCE", "GREED", "#ffd34d"), ("DISCIPLINE", "IMPATIENCE", "#ff4b3e")]
+BRIDGE_HOOKS = [["Two paths.", "Same goal."], ["The long way", "or the fast way?"], ["Same destination.", "Different paths."]]
+BRIDGE_QUOTES = [["\"Why take", "the long way?\""], ["\"There's a", "faster way.\""], ["\"Watch this.", "I'll be first.\""]]
+BRIDGE_TURNS = [["Some shortcuts", "don't hold."], ["Fast isn't", "the same as far."], ["What's built fast", "breaks fast."]]
+BRIDGE_ENDS = [["There is no shortcut", "to anything worth having."], ["Slow progress", "is still progress."],
+               ["The long way", "is the only way."]]
+
+
+def make_bridge(seed, history=()):
+    r = random.Random(f"bridge-{seed}")
+    for _ in range(30):
+        win, lose, col = r.choice(BRIDGE_PAIRS)
+        key = f"bridge|{win}|{lose}"
+        if key not in history: break
+    end = r.choice(BRIDGE_ENDS)
+    cfg = {"scene": "bridge", "duration": 26.0, "winner": win, "loser": lose, "loser_label": col,
+           "characters": [{"name": win}, {"name": lose}],
+           "hook": r.choice(BRIDGE_HOOKS), "hook_colors": ["#ffffff", "#ffd34d"],
+           "mid": [{"t": 2.4, "lines": [], "colors": [col, col]},
+                   {"t": 6.6, "lines": r.choice(BRIDGE_TURNS), "colors": ["#ffffff", col]},
+                   {"t": 11.5, "lines": [f"{win.title()}:", "one step at a time."], "colors": ["#ffffff", "#ffffff"]}],
+           "ending": end + ["Which one are you? 1 or 2"], "ending_colors": ["#ffffff", "#ffd34d", col],
+           "music": r.choice(["dark", "epic", "hope"]), "key": key}
+    q = r.choice(BRIDGE_QUOTES)
+    cfg["mid"][0]["lines"] = [f"{lose.title()}: {q[0]}", q[1]]
+    cfg["title"] = f"{win.title()} vs {lose.title()}: The Bridge #shorts"
+    return cfg

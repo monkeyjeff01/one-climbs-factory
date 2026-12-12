@@ -1,11 +1,32 @@
 {
-  "platforms": ["youtube", "tiktok", "facebook"],
-  "channel_line": "New episode every day. Subscribe and keep climbing. 🪜",
+  "platforms": [
+    "youtube",
+    "tiktok",
+    "facebook"
+  ],
+  "channel_line": "New episode every day. Subscribe and keep climbing. \ud83e\ude9c",
   "hashtags": {
-    "fixed": ["#selfimprovement", "#stickman", "#oneclimbs"],
-    "youtube": ["#shorts"],
-    "tiktok": ["#mindset", "#fyp"],
+    "fixed": [
+      "#selfimprovement",
+      "#stickman",
+      "#oneclimbs"
+    ],
+    "youtube": [
+      "#shorts"
+    ],
+    "tiktok": [
+      "#mindset",
+      "#fyp"
+    ],
     "facebook": [],
-    "max": {"youtube": 5, "tiktok": 5, "facebook": 4}
+    "max": {
+      "youtube": 5,
+      "tiktok": 5,
+      "facebook": 4
+    }
+  },
+  "scenes": {
+    "stairs": 0.7,
+    "bridge": 0.3
   }
 }

@@ -44,14 +44,24 @@ def main():
     slot = a.slot if a.slot is not None else now.hour
     seed = f"{now:%Y-%m-%d}-{slot}"
     hist = json.load(open(HIST)) if os.path.exists(HIST) else []
-    cfg = generate.make(seed, set(hist[-60:]))
+    scenes = CFG.get("scenes", {"stairs": 1.0})
+    pick = generate.random.Random(f"scene-{seed}").random()
+    acc, scene = 0.0, "stairs"
+    for name, w in scenes.items():
+        acc += w
+        if pick < acc: scene = name; break
+    if scene == "bridge":
+        cfg = generate.make_bridge(seed, set(hist[-60:]))
+    else:
+        cfg = generate.make(seed, set(hist[-60:]))
     os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
     ep = os.path.join(ROOT, "out", "episode.json")
     json.dump(cfg, open(ep, "w"), indent=1)
     print("Episodio:", cfg["title"], f"({cfg['duration']} s)")
 
     work = os.path.join(ROOT, "out", "render")
-    subprocess.run([sys.executable, "stairs2.py", ep, work], cwd=ENGINE, check=True)
+    script = "bridge.py" if cfg.get("scene") == "bridge" else "stairs2.py"
+    subprocess.run([sys.executable, script, ep, work], cwd=ENGINE, check=True)
     music = os.path.join(ROOT, "out", "music.wav")
     subprocess.run([sys.executable, "music.py", str(cfg["duration"]), music, cfg.get("music", "dark")], cwd=ENGINE, check=True)
     final = os.path.join(ROOT, "out", "one_climbs.mp4")
