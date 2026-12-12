@@ -11,7 +11,7 @@ on:
         description: "Qué hacer"
         type: choice
         options: [borrador, publicar, solo-video]
-        default: borrador
+        default: solo-video
 
 permissions:
   contents: write
