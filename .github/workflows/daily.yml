@@ -45,6 +45,7 @@ jobs:
       - name: Generar y publicar
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
           MODE="${{ github.event.inputs.mode }}"
           if [ "$MODE" = "solo-video" ]; then python factory/run.py --no-publish
