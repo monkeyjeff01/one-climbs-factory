@@ -2,15 +2,16 @@ name: One Climbs - publicar episodio
 
 on:
   schedule:
-    - cron: "43 11 * * *"
-    - cron: "43 16 * * *"
-    - cron: "43 23 * * *"
+    # Revisa cada 30 minutos. Publica en los turnos de config.json (slots_utc):
+    # 11:43, 16:43 y 23:43 UTC = 7:43 a. m., 12:43 p. m. y 7:43 p. m. en RD.
+    # Si GitHub se salta o retrasa una ejecución, la siguiente revisión publica el turno pendiente.
+    - cron: "13,43 * * * *"
   workflow_dispatch:
     inputs:
       mode:
         description: "Qué hacer"
         type: choice
-        options: [borrador, publicar, solo-video]
+        options: [solo-video, borrador, publicar]
         default: solo-video
 
 permissions:
@@ -27,11 +28,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Revisar si toca publicar
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python3 factory/gate.py >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "slot=" >> "$GITHUB_OUTPUT"
+          fi
+          cat "$GITHUB_OUTPUT"
+
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'true'
         with:
           python-version: "3.12"
 
       - name: Instalar programas
+        if: steps.gate.outputs.run == 'true'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig > /dev/null
@@ -43,28 +57,19 @@ jobs:
           pip install -q cairocffi opencv-python-headless numpy
 
       - name: Generar y publicar
+        if: steps.gate.outputs.run == 'true'
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
           MODE="${{ github.event.inputs.mode }}"
           if [ "$MODE" = "solo-video" ]; then python factory/run.py --no-publish
           elif [ "$MODE" = "borrador" ]; then python factory/run.py --draft
-          else python factory/run.py
+          else python factory/run.py --slot-id "${{ steps.gate.outputs.slot }}"
           fi
 
       - name: Guardar el video (se puede descargar 7 días)
-        if: always()
+        if: always() && steps.gate.outputs.run == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: episodio-${{ github.run_number }}
@@ -75,7 +80,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Guardar historial
-        if: success()
+        if: success() && steps.gate.outputs.run == 'true'
         run: |
           git config user.name "one-climbs-bot"
           git config user.email "bot@users.noreply.github.com"
