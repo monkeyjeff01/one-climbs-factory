@@ -1,0 +1,20 @@
+{
+ "page_id": "687461331125610",
+ "page_name": "Habla Dios",
+ "graph_version": "v27.0",
+ "days_ahead": 7,
+ "max_videos_per_run": 6,
+ "min_hours_between_runs": 20,
+ "slots_rd": {
+  "image": ["06:40", "09:40", "12:40", "15:40", "21:10"],
+  "video": ["08:10", "18:10", "20:10"]
+ },
+ "hashtags": ["#HablaDios", "#Dios", "#Fe", "#Jesús", "#Esperanza"],
+ "video_ctas": [
+  "Si este mensaje es para ti, escribe AMÉN 🙏",
+  "Compártelo con alguien que necesita escuchar esto hoy ❤️",
+  "Escribe \"Lo recibo\" si crees esta palabra ✝️",
+  "Etiqueta a alguien que necesita este abrazo de Dios 🤍",
+  "Guárdalo para cuando lo necesites 🙏"
+ ]
+}
