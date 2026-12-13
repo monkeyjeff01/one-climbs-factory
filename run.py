@@ -135,6 +135,23 @@ def _main():
     orgs = buffer.organizations()
     org = orgs[0]["id"]
     chans = [c for c in buffer.channels(org) if c["service"] in CFG["platforms"]]
+    # Buffer's free plan allows only a few YouTube Shorts per rolling 24 hours: skip YouTube when the quota is used
+    caps = CFG.get("daily_max", {"youtube": 2})
+    old = json.load(open(LOG)) if os.path.exists(LOG) else []
+    since = now - datetime.timedelta(hours=24, minutes=30)
+    def recent(service):
+        n = 0
+        for e in old:
+            if e.get("service") == service and not e.get("draft"):
+                try:
+                    if datetime.datetime.fromisoformat(e["date"]) > since: n += 1
+                except Exception:
+                    pass
+        return n
+    skipped = [c["service"] for c in chans if not a.draft and c["service"] in caps and recent(c["service"]) >= caps[c["service"]]]
+    if skipped:
+        print("Límite diario alcanzado, esta vez no se publica en:", ", ".join(skipped))
+    chans = [c for c in chans if c["service"] not in skipped]
     if not chans:
         raise SystemExit("No encontré canales de YouTube, TikTok o Facebook conectados en Buffer.")
     t = texts(cfg)
@@ -157,6 +174,8 @@ def _main():
     import notify
     icons = {"youtube": "YouTube", "facebook": "Facebook", "tiktok": "TikTok"}
     status = " · ".join(f"{icons.get(c['service'], c['service'])} {'❌' if c['service'] in errors else '✅'}" for c in chans)
+    if skipped:
+        status += " · " + " · ".join(f"{icons.get(sv, sv)} ⏸ (límite diario)" for sv in skipped)
     kind = "guardó como borrador" if a.draft else "publicó"
     notify.send(f"{CFG.get('factory_emoji', '🪜')} {CFG.get('factory_name', 'One Climbs')} {kind}:\n"
                 f"{cfg['title'].replace(' #shorts', '')}\n{status}", video=final)
