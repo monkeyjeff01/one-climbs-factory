@@ -26,11 +26,19 @@
     }
   },
   "scenes": {
-    "stairs": 0.35,
-    "bridge": 0.2,
-    "ladder": 0.2,
-    "boats": 0.25
+    "stairs": 0.22,
+    "bridge": 0.1,
+    "ladder": 0.1,
+    "boats": 0.15,
+    "karma": 0.15,
+    "story": 0.13,
+    "seeds": 0.15
   },
   "factory_name": "One Climbs",
-  "factory_emoji": "🪜"
+  "factory_emoji": "🪜",
+  "slots_utc": [
+    "11:43",
+    "16:43",
+    "23:43"
+  ]
 }

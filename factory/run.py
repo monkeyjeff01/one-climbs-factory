@@ -39,10 +39,11 @@ def _main():
     ap.add_argument("--slot", type=int, default=None)
     ap.add_argument("--draft", action="store_true", help="save as drafts in Buffer instead of publishing")
     ap.add_argument("--no-publish", action="store_true", help="only render the video")
+    ap.add_argument("--slot-id", default="", help="scheduled slot (from gate.py), e.g. 2026-12-12-23")
     a = ap.parse_args()
     now = datetime.datetime.now(datetime.timezone.utc)
     slot = a.slot if a.slot is not None else now.hour
-    seed = f"{now:%Y-%m-%d}-{slot}"
+    seed = a.slot_id or f"{now:%Y-%m-%d}-{slot}"
     hist = json.load(open(HIST)) if os.path.exists(HIST) else []
     scenes = CFG.get("scenes", {"stairs": 1.0})
     pick = generate.random.Random(f"scene-{seed}").random()
@@ -56,6 +57,12 @@ def _main():
         cfg = generate.make_ladder(seed, set(hist[-60:]))
     elif scene == "boats":
         cfg = generate.make_boats(seed, set(hist[-60:]))
+    elif scene == "karma":
+        cfg = generate.make_karma(seed, set(hist[-60:]))
+    elif scene == "story":
+        cfg = generate.make_story(seed, set(hist[-60:]))
+    elif scene == "seeds":
+        cfg = generate.make_seeds(seed, set(hist[-60:]))
     else:
         cfg = generate.make(seed, set(hist[-60:]))
     os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
@@ -64,7 +71,7 @@ def _main():
     print("Episodio:", cfg["title"], f"({cfg['duration']} s)")
 
     work = os.path.join(ROOT, "out", "render")
-    script = {"bridge": "bridge.py", "ladder": "ladder.py", "boats": "boats.py"}.get(cfg.get("scene"), "stairs2.py")
+    script = {"bridge": "bridge.py", "ladder": "ladder.py", "boats": "boats.py", "karma": "karma.py", "story": "hands.py", "seeds": "seeds.py"}.get(cfg.get("scene"), "stairs2.py")
     subprocess.run([sys.executable, script, ep, work], cwd=ENGINE, check=True)
     music = os.path.join(ROOT, "out", "music.wav")
     subprocess.run([sys.executable, "music.py", str(cfg["duration"]), music, cfg.get("music", "dark")], cwd=ENGINE, check=True)
@@ -101,6 +108,10 @@ def _main():
         except Exception as e:  # keep going with the other platforms
             print(f"❌ {ch['service']}: {e}"); errors.append(ch["service"])
     json.dump(log[-2000:], open(LOG, "w"), indent=0)
+    if a.slot_id and not a.draft and len(errors) < len(chans):  # remember the slot is done
+        sf = os.path.join(ROOT, "state", "slots.json")
+        done = json.load(open(sf)) if os.path.exists(sf) else []
+        json.dump((done + [a.slot_id])[-300:], open(sf, "w"))
     import notify
     icons = {"youtube": "YouTube", "facebook": "Facebook", "tiktok": "TikTok"}
     status = " · ".join(f"{icons.get(c['service'], c['service'])} {'❌' if c['service'] in errors else '✅'}" for c in chans)

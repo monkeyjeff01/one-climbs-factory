@@ -202,3 +202,103 @@ def make_boats(seed, history=()):
     names = " vs ".join(c["name"].title() for c in chars)
     cfg["title"] = f"{names}: Who Survives The Storm? 🌊 #shorts"
     return cfg
+
+
+# ---------------------------------------------------------------- scene: Karma (the echo comes back)
+KARMA_PAIRS = [  # (bad, bad words, good, good words)
+    ("ANGER", "YOU'RE NOTHING", "KINDNESS", "THANK YOU"),
+    ("HATE", "I HATE YOU", "LOVE", "I'M PROUD OF YOU"),
+    ("DOUBT", "YOU CAN'T", "BELIEF", "YOU GOT THIS"),
+    ("ENVY", "LOSER", "GRATITUDE", "CONGRATS!"),
+    ("LIES", "IT WASN'T ME", "HONESTY", "I'M SORRY"),
+    ("GOSSIP", "DID YOU HEAR?", "RESPECT", "WELL DONE"),
+    ("COMPLAINING", "IT'S NOT FAIR", "GRATITUDE", "I'M GRATEFUL"),
+    ("PRIDE", "I'M BETTER", "HUMILITY", "HOW CAN I HELP?"),
+    ("JUDGMENT", "WHAT A FAILURE", "ENCOURAGEMENT", "TRY AGAIN"),
+    ("SARCASM", "NICE TRY, IDIOT", "SUPPORT", "I BELIEVE IN YOU"),
+]
+KARMA_BAD_COLORS = ["#ee2b29", "#ff4b3e", "#a55eea", "#e17055"]
+KARMA_GOOD_COLORS = ["#ffcc52", "#6fd3ff", "#55efc4"]
+KARMA_SUBS = ["Same voice. Two different words.", "Same wall. Two different echoes.", "Same canyon. Different echoes."]
+KARMA_ENDS = [["What you send out...", "comes back."], ["Every word", "has an echo."],
+              ["Careful what you say.", "It comes back."], ["Your words travel.", "Then they return."]]
+
+
+def make_karma(seed, history=()):
+    r = random.Random(f"karma-{seed}")
+    for _ in range(30):
+        bad, bw, good, gw = r.choice(KARMA_PAIRS)
+        key = f"karma|{bad}|{good}"
+        if key not in history: break
+    lanes = [{"name": bad, "word": bw, "color": r.choice(KARMA_BAD_COLORS), "good": False},
+             {"name": good, "word": gw, "color": r.choice(KARMA_GOOD_COLORS), "good": True}]
+    if r.random() < 0.3:  # sometimes the kind one goes first
+        lanes.reverse()
+    sub = r.choice(KARMA_SUBS)
+    cfg = {"scene": "karma", "duration": 22.0, "characters": lanes, "subtitle": sub,
+           "hook": [sub], "ending": r.choice(KARMA_ENDS) + ["Which one are you? 1 or 2"],
+           "music": r.choice(["dark", "hope"]), "key": key}
+    cfg["title"] = f"KARMA: {bad.title()} vs {good.title()} 🔁 #shorts"
+    return cfg
+
+
+# ---------------------------------------------------------------- scene: Stories (family stories)
+STORY_CAPTIONS = [  # {p}=he/she  {o}=his/her  {ps}=his/hers
+    ["When I couldn't walk...", "...{p} held my hands.", "Now {o} steps are slow...", "...so I hold {ps}."],
+    ["I took my first steps...", "...because {p} waited for me.", "Now {p} needs my hands...", "...and I'm right here."],
+    ["{P} never let me fall...", "...not even once.", "Now {p} is the one who falls...", "...and I never let go."],
+]
+STORY_TITLES = [["SAME HANDS.", "30 YEARS LATER."], ["FIRST STEPS.", "LAST STEPS."], ["SAME PARK.", "30 YEARS LATER."]]
+STORY_ENDS = [["Hold their hands", "while you can."], ["They held you first.", "Hold them last."],
+              ["Call your {rel} today.", "Seriously."]]
+STORY_CTAS = ["Tag someone you love.", "Send this to your {rel}.", "Who did this for you?"]
+
+
+def make_story(seed, history=()):
+    r = random.Random(f"story-{seed}")
+    for _ in range(30):
+        mom = r.random() < 0.45
+        ci, ti, ei = r.randrange(len(STORY_CAPTIONS)), r.randrange(len(STORY_TITLES)), r.randrange(len(STORY_ENDS))
+        key = f"story|hands|{'mom' if mom else 'dad'}|{ci}|{ti}|{ei}"
+        if key not in history: break
+    rel = "mom" if mom else "dad"
+    w = dict(p="she" if mom else "he", P="She" if mom else "He", o="her" if mom else "his", ps="hers" if mom else "his", rel=rel)
+    y1 = r.randint(1990, 1996)
+    story = {"title": STORY_TITLES[ti], "y1": str(y1), "y2": str(y1 + 30), "mom": mom,
+             "c": [c.format(**w) for c in STORY_CAPTIONS[ci]],
+             "end": [e.format(**w) for e in STORY_ENDS[ei]], "cta": r.choice(STORY_CTAS).format(**w)}
+    t0, t1 = STORY_TITLES[ti]
+    cfg = {"scene": "story", "duration": 31.0, "story": story,
+           "characters": [{"name": rel.upper()}, {"name": "FAMILY"}],
+           "hook": [story["c"][0], story["c"][1]], "ending": [story["end"][0], story["end"][1], story["cta"]],
+           "music": "hope", "key": key}
+    cfg["title"] = f"{t0.title()} {t1.title().rstrip('.')} ❤️ #shorts".replace(". ", ". ")
+    return cfg
+
+
+# ---------------------------------------------------------------- scene: Seeds (same paycheck, different seeds)
+SEED_TITLES = [["SAME PAYCHECK.", "DIFFERENT SEEDS."], ["SAME MONEY.", "TWO FUTURES."], ["SAME SALARY.", "DIFFERENT HABITS."]]
+SEED_TAGS = [["SPEND IT", "PLANT IT"], ["PARTY", "PATIENCE"], ["NOW", "LATER"]]
+SEED_AGES = [(25, 45), (20, 40), (30, 50)]
+SEED_TWISTS = [["It's never too late to plant."], ["Start today.", "Start small."], ["The best time was years ago.", "The next best is now."]]
+SEED_ENDS = [["Same paycheck.", "Different seeds."], ["Spend it once.", "Or let it grow."], ["Money spent is gone.", "Money planted grows."]]
+
+
+def make_seeds(seed, history=(), long=None):
+    r = random.Random(f"seeds-{seed}")
+    if long is None:
+        long = r.random() < 0.35
+    for _ in range(30):
+        ti, gi, ai, wi, ei = (r.randrange(len(x)) for x in (SEED_TITLES, SEED_TAGS, SEED_AGES, SEED_TWISTS, SEED_ENDS))
+        key = f"seeds|{ti}|{gi}|{ai}|{wi}|{ei}|{int(long)}"
+        if key not in history: break
+    a0, a1 = SEED_AGES[ai]
+    sd = {"title": SEED_TITLES[ti], "tags": SEED_TAGS[gi], "age0": a0, "age1": a1, "age2": a1 + 7,
+          "twist": SEED_TWISTS[wi], "end": SEED_ENDS[ei], "q": "Which one are you? 1 or 2", "long": long}
+    t0, t1 = SEED_TITLES[ti]
+    cfg = {"scene": "seeds", "duration": 62.0 if long else 31.0, "seeds": sd,
+           "characters": [{"name": "MONEY"}, {"name": "MINDSET"}],
+           "hook": [t0.title(), t1.title()], "ending": SEED_ENDS[ei] + ["Which one are you? 1 or 2"],
+           "music": r.choice(["hope", "epic"]), "key": key}
+    cfg["title"] = f"{t0.title()} {t1.title()} 🌱 #shorts"
+    return cfg
