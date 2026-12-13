@@ -26,13 +26,13 @@
     }
   },
   "scenes": {
-    "stairs": 0.22,
-    "bridge": 0.1,
-    "ladder": 0.1,
-    "boats": 0.15,
-    "karma": 0.15,
-    "story": 0.13,
-    "seeds": 0.15
+    "stairs": 0.1,
+    "bridge": 0.08,
+    "ladder": 0.08,
+    "boats": 0.12,
+    "karma": 0.2,
+    "story": 0.2,
+    "seeds": 0.22
   },
   "factory_name": "One Climbs",
   "factory_emoji": "🪜",
