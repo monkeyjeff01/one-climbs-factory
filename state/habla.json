@@ -291,6 +291,14 @@
   "2026-12-24 13:40 image": {
    "id": "122189177810979973",
    "file": "049-elige.jpg"
+  },
+  "2026-12-24 16:10 image": {
+   "id": "122189194718979973",
+   "file": "050-pregunta.jpg"
+  },
+  "2026-12-24 18:40 image": {
+   "id": "122189194790979973",
+   "file": "051-elige.jpg"
   }
  },
  "images_used": [
@@ -342,8 +350,10 @@
   "046-pregunta.jpg",
   "047-foto.jpg",
   "048-dura.jpg",
-  "049-elige.jpg"
+  "049-elige.jpg",
+  "050-pregunta.jpg",
+  "051-elige.jpg"
  ],
  "next_video": 24,
- "last_run": "2026-12-17T19:06:51.374846+00:00"
+ "last_run": "2026-12-17T23:00:58.258437+00:00"
 }
