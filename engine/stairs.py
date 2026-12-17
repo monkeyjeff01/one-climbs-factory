@@ -127,6 +127,13 @@ def draw_figure(c, P, body, col, lean, face, swing, wounds, alpha):
         c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND)
         path(seq); c.set_source_rgba(0, 0, 0, alpha); c.set_line_width(w + 9); c.stroke()
         path(seq); c.set_source_rgba(*fill, alpha); c.set_line_width(w); c.stroke()
+        # soft shading: darker lower edge, bright highlight on the upper-left edge (gives volume)
+        c.save(); c.translate(w * 0.16, w * 0.14)
+        path(seq); c.set_source_rgba(*(v * 0.78 for v in fill), alpha * 0.55); c.set_line_width(w * 0.42); c.stroke()
+        c.restore()
+        c.save(); c.translate(-w * 0.17, -w * 0.15)
+        path(seq); c.set_source_rgba(1, 1, 1, alpha * 0.55); c.set_line_width(w * 0.22); c.stroke()
+        c.restore()
     shade = tuple(v * 0.8 for v in col)
     capsule(segs_back[0], LW, shade); capsule(segs_back[1], LW - 4, shade)
     capsule([P['hip'], P['sh']], 52, col)
@@ -134,11 +141,20 @@ def draw_figure(c, P, body, col, lean, face, swing, wounds, alpha):
     # head
     hx, hy = P['head']; r = 40
     c.arc(hx, hy, r + 4.5, 0, 2 * math.pi); c.set_source_rgba(0, 0, 0, alpha); c.fill()
-    c.arc(hx, hy, r, 0, 2 * math.pi); c.set_source_rgba(*col, alpha); c.fill()
-    # face (looking right)
+    hg = cairo.RadialGradient(hx - r * 0.35, hy - r * 0.4, r * 0.1, hx, hy, r * 1.05)
+    hg.add_color_stop_rgba(0, *(min(1, v * 1.08 + 0.05) for v in col), alpha)
+    hg.add_color_stop_rgba(0.7, *col, alpha)
+    hg.add_color_stop_rgba(1, *(v * 0.78 for v in col), alpha)
+    c.arc(hx, hy, r, 0, 2 * math.pi); c.set_source(hg); c.fill()
+    # face (looking right): eye with a white glint, rosy cheek
     ex, ey = hx + 17, hy - 4
+    c.set_source_rgba(0.95, 0.55, 0.55, alpha * 0.22)
+    c.arc(hx + 14, hy + 12, 8, 0, 2 * math.pi); c.fill()
     c.set_source_rgba(0.08, 0.08, 0.1, alpha)
-    c.arc(ex, ey, 4.5, 0, 2 * math.pi); c.fill()
+    c.arc(ex, ey, 5.5, 0, 2 * math.pi); c.fill()
+    c.set_source_rgba(1, 1, 1, alpha * 0.9)
+    c.arc(ex + 1.8, ey - 2, 1.8, 0, 2 * math.pi); c.fill()
+    c.set_source_rgba(0.08, 0.08, 0.1, alpha)
     c.set_line_width(4.5); c.set_line_cap(cairo.LINE_CAP_ROUND)
     tilt = face['brow']
     c.move_to(ex - 13, ey - 12 - tilt); c.line_to(ex + 10, ey - 12 + tilt); c.stroke()

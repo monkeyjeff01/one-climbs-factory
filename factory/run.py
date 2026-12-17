@@ -45,6 +45,12 @@ REFLECTIONS = {
     "seeds": ["Every paycheck is a seed. Spend it or plant it.", "Small coins become big trees. Give them time.",
               "The party ends. The tree keeps growing.", "Money spent is gone. Money planted keeps paying.",
               "It's never too late to plant your first seed.", "Wealth is mostly patience with a little discipline."],
+    "compound": ["1% better every day is 37x better in a year. The math doesn't lie.",
+                 "You won't notice the change in a week. You'll notice it in a year.",
+                 "Habits are interest. They compound for you or against you.",
+                 "The gap starts invisible. Then it becomes impossible to close."],
+    "stone": ["Progress is invisible until the day it isn't.", "The rock doesn't split on the last hit. It splits from all of them.",
+              "Most people quit at 99. Be the one who swings at 100.", "No results yet doesn't mean no progress."],
     "any": ["Small choices, repeated, become your life.", "Your future self is watching what you do today.",
             "Nobody is behind. Some people just haven't started.", "Progress is quiet. Results are loud.",
             "You don't need a new year. You need a new habit."],
@@ -88,9 +94,14 @@ def _main():
     seed = a.slot_id or f"{now:%Y-%m-%d}-{slot}"
     hist = json.load(open(HIST)) if os.path.exists(HIST) else []
     scenes = CFG.get("scenes", {"stairs": 1.0})
-    pick = generate.random.Random(f"scene-{seed}").random()
-    acc, scene = 0.0, "stairs"
-    for name, w in scenes.items():
+    def scene_of(k):
+        head = str(k).split("|")[0]
+        return head if head in scenes else ("story" if head == "story" else "stairs")
+    recent = {scene_of(k) for k in hist[-3:]}
+    pool = {n: w for n, w in scenes.items() if n not in recent} or scenes
+    pick = generate.random.Random(f"scene-{seed}").random() * sum(pool.values())
+    acc, scene = 0.0, next(iter(pool))
+    for name, w in pool.items():
         acc += w
         if pick < acc: scene = name; break
     if scene == "bridge":
@@ -105,6 +116,10 @@ def _main():
         cfg = generate.make_story(seed, set(hist[-60:]))
     elif scene == "seeds":
         cfg = generate.make_seeds(seed, set(hist[-60:]))
+    elif scene == "compound":
+        cfg = generate.make_compound(seed, set(hist[-60:]))
+    elif scene == "stone":
+        cfg = generate.make_stone(seed, set(hist[-60:]))
     else:
         cfg = generate.make(seed, set(hist[-60:]))
     os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
@@ -113,7 +128,7 @@ def _main():
     print("Episodio:", cfg["title"], f"({cfg['duration']} s)")
 
     work = os.path.join(ROOT, "out", "render")
-    script = {"bridge": "bridge.py", "ladder": "ladder.py", "boats": "boats.py", "karma": "karma.py", "story": "hands.py", "seeds": "seeds.py"}.get(cfg.get("scene"), "stairs2.py")
+    script = {"bridge": "bridge.py", "ladder": "ladder.py", "boats": "boats.py", "karma": "karma.py", "story": "hands.py", "seeds": "seeds.py", "compound": "compound.py", "stone": "stonecutter.py"}.get(cfg.get("scene"), "stairs2.py")
     subprocess.run([sys.executable, script, ep, work], cwd=ENGINE, check=True)
     music = os.path.join(ROOT, "out", "music.wav")
     subprocess.run([sys.executable, "music.py", str(cfg["duration"]), music, cfg.get("music", "dark")], cwd=ENGINE, check=True)

@@ -302,3 +302,60 @@ def make_seeds(seed, history=(), long=None):
            "music": r.choice(["hope", "epic"]), "key": key}
     cfg["title"] = f"{t0.title()} {t1.title()} 🌱 #shorts"
     return cfg
+
+
+# ---------------------------------------------------------------- 1% A DAY (compound habits, real math)
+COMP_TITLES = [["SAME START.", "1% A DAY."], ["1% BETTER.", "1% WORSE."], ["SAME PERSON.", "365 DAYS LATER."],
+               ["TINY HABITS.", "HUGE GAP."]]
+COMP_HABITS = [("READS 10 PAGES", "SCROLLS 1 MORE HOUR", "READING", "SCROLLING"),
+               ("WALKS 20 MINUTES", "SKIPS IT \"JUST TODAY\"", "WALKING", "EXCUSES"),
+               ("PRACTICES 15 MINUTES", "SAYS \"TOMORROW\"", "PRACTICE", "TOMORROW"),
+               ("SLEEPS ON TIME", "STAYS UP SCROLLING", "SLEEP", "LATE NIGHTS"),
+               ("SAVES A LITTLE", "SPENDS A LITTLE MORE", "SAVING", "SPENDING"),
+               ("LEARNS 1 NEW THING", "WATCHES 1 MORE SHOW", "LEARNING", "BINGING")]
+COMP_ENDS = [["Small choices.", "Every day."], ["Your habits today", "are your life tomorrow."],
+             ["1% is nothing.", "Until it's everything."]]
+COMP_QS = ["Which 1% are you choosing today?", "Which line are you on right now?", "What's your 1% today?"]
+
+
+def make_compound(seed, history=()):
+    r = random.Random(f"compound-{seed}")
+    for _ in range(30):
+        ti, hi, ei, qi = (r.randrange(len(x)) for x in (COMP_TITLES, COMP_HABITS, COMP_ENDS, COMP_QS))
+        key = f"compound|{ti}|{hi}|{ei}"
+        if key not in history: break
+    good, bad, n1, n2 = COMP_HABITS[hi]
+    t0, t1 = COMP_TITLES[ti]
+    cd = {"title": COMP_TITLES[ti], "good": good, "bad": bad, "end": COMP_ENDS[ei], "q": COMP_QS[qi]}
+    cfg = {"scene": "compound", "duration": 31.0, "compound": cd,
+           "characters": [{"name": n1}, {"name": n2}],
+           "hook": [t0.title(), t1.title()], "ending": COMP_ENDS[ei] + [COMP_QS[qi]],
+           "music": r.choice(["hope", "epic"]), "key": key}
+    cfg["title"] = f"{t0.title()} {t1.title()} 📈 #shorts"
+    return cfg
+
+
+# ---------------------------------------------------------------- THE 101st HIT (invisible progress)
+STONE_TITLES = [["SAME ROCK.", "DIFFERENT ENDING."], ["HIT 99.", "OR HIT 101?"], ["NOTHING HAPPENED...", "UNTIL IT DID."]]
+STONE_NAMES = [["QUITS AT 99", "KEEPS GOING"], ["GIVES UP", "KEEPS SWINGING"], ["\"NO RESULTS\"", "TRUSTS THE PROCESS"]]
+STONE_XRAY = ["His rock was 1 hit away.", "He quit 1 hit before the breakthrough.", "It was already breaking inside."]
+STONE_ENDS = [["It wasn't the last hit.", "It was all of them."], ["Results are invisible...", "until they're not."],
+              ["Don't quit at 99.", "Your rock is cracking."]]
+STONE_QS = ["Which hit are you on right now?", "What are you about to quit on?", "Hit 99 or hit 101? 👇"]
+
+
+def make_stone(seed, history=()):
+    r = random.Random(f"stone-{seed}")
+    for _ in range(30):
+        ti, ni, xi, ei, qi = (r.randrange(len(x)) for x in (STONE_TITLES, STONE_NAMES, STONE_XRAY, STONE_ENDS, STONE_QS))
+        key = f"stone|{ti}|{ni}|{ei}"
+        if key not in history: break
+    t0, t1 = STONE_TITLES[ti]
+    sd = {"title": STONE_TITLES[ti], "names": STONE_NAMES[ni], "xray": STONE_XRAY[xi], "end": STONE_ENDS[ei],
+          "q": STONE_QS[qi], "palette": r.randrange(3)}
+    cfg = {"scene": "stone", "duration": 31.0, "stone": sd,
+           "characters": [{"name": "PERSISTENCE"}, {"name": "QUITTING"}],
+           "hook": [t0.title(), t1.title()], "ending": STONE_ENDS[ei] + [STONE_QS[qi]],
+           "music": r.choice(["epic", "hope", "dark"]), "key": key}
+    cfg["title"] = f"{t0.title()} {t1.title()} 🪨 #shorts"
+    return cfg
