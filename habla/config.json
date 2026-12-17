@@ -6,10 +6,24 @@
  "max_videos_per_run": 6,
  "min_hours_between_runs": 20,
  "slots_rd": {
-  "image": ["06:40", "09:40", "12:40", "15:40", "21:10"],
-  "video": ["08:10", "18:10", "20:10"]
+  "image": [
+   "06:10",
+   "08:40",
+   "11:10",
+   "13:40",
+   "16:10",
+   "18:40",
+   "21:40"
+  ],
+  "video": []
  },
- "hashtags": ["#HablaDios", "#Dios", "#Fe", "#Jesús", "#Esperanza"],
+ "hashtags": [
+  "#HablaDios",
+  "#Dios",
+  "#Fe",
+  "#Jesús",
+  "#Esperanza"
+ ],
  "video_ctas": [
   "Si este mensaje es para ti, escribe AMÉN 🙏",
   "Compártelo con alguien que necesita escuchar esto hoy ❤️",
