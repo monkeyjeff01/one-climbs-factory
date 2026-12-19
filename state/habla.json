@@ -327,6 +327,10 @@
   "2026-12-25 18:40 image": {
    "id": "122189312222979973",
    "file": "058-pintura.jpg"
+  },
+  "2026-12-25 21:40 image": {
+   "id": "122189325878979973",
+   "file": "059-foto.jpg"
   }
  },
  "images_used": [
@@ -387,8 +391,9 @@
   "055-pregunta.jpg",
   "056-elige.jpg",
   "057-dura.jpg",
-  "058-pintura.jpg"
+  "058-pintura.jpg",
+  "059-foto.jpg"
  ],
  "next_video": 24,
- "last_run": "2026-12-18T23:01:11.184160+00:00"
+ "last_run": "2026-12-19T01:56:41.679583+00:00"
 }
