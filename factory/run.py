@@ -145,7 +145,20 @@ def _main():
     script = {"bridge": "bridge.py", "ladder": "ladder.py", "boats": "boats.py", "karma": "karma.py", "story": "hands.py", "seeds": "seeds.py", "compound": "compound.py", "stone": "stonecutter.py", "tale_shot": "tales.py", "tale_crowd": "tales.py", "tale_alarm": "tales.py", "tale_support": "tales.py", "tale_ring": "tales.py", "journey": "journey.py"}.get(cfg.get("scene"), "stairs2.py")
     subprocess.run([sys.executable, script, ep, work], cwd=ENGINE, check=True)
     music = os.path.join(ROOT, "out", "music.wav")
-    subprocess.run([sys.executable, "music.py", str(cfg["duration"]), music, cfg.get("music", "dark")], cwd=ENGINE, check=True)
+    track = os.path.join(ROOT, CFG["music_track"]) if CFG.get("music_track") else ""
+    if track and os.path.exists(track):  # the channel's own song: a different part of it in every episode
+        dur = float(cfg["duration"])
+        total = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", track],
+                                     capture_output=True, text=True).stdout.strip() or 0)
+        starts = list(range(0, max(1, int(total - dur - 1)), 4)) or [0]
+        st = generate.random.Random(f"music-{seed}").choice(starts)
+        fade = max(0.5, dur - 2.0)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(st), "-t", str(dur), "-i", track,
+                        "-af", f"afade=t=in:d=0.6,afade=t=out:st={fade}:d=2.0,loudnorm=I=-14:TP=-1.5:LRA=11",
+                        "-ar", "44100", "-ac", "2", music], check=True)
+        print("Música: canción del canal desde", st, "s")
+    else:
+        subprocess.run([sys.executable, "music.py", str(cfg["duration"]), music, cfg.get("music", "dark")], cwd=ENGINE, check=True)
     final = os.path.join(ROOT, "out", "one_climbs.mp4")
     afilter = []
     if cfg.get("music_cut"):  # the music really stops at the story's turning point

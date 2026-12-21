@@ -55,5 +55,6 @@
   ],
   "daily_max": {
     "youtube": 2
-  }
+  },
+  "music_track": "assets/music/triumph.mp3"
 }
