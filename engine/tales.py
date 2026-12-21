@@ -453,7 +453,205 @@ def scene_alarm(cr, t):
     hook_and_end(cr, t, dur)
 
 
-SCENES = {"shot": scene_shot, "crowd": scene_crowd, "alarm": scene_alarm}
+# ====================================================================== SHE STAYED (wife supports husband)
+G4 = 1400
+HER = hexc("#ffe3ec")
+
+
+def sign(cr, x, y, txt, col, a, w=300, h=120, rot=-0.06):
+    if a <= 0: return
+    cr.save(); cr.translate(x, y); cr.rotate(rot)
+    cr.set_source_rgba(0, 0, 0, 0.35 * a); cr.rectangle(-w / 2 + 8, -h / 2 + 10, w, h); cr.fill()
+    cr.set_source_rgba(0.97, 0.96, 0.92, a); cr.rectangle(-w / 2, -h / 2, w, h); cr.fill()
+    cr.set_source_rgba(*col, a); cr.set_line_width(8); cr.rectangle(-w / 2 + 10, -h / 2 + 10, w - 20, h - 20); cr.stroke()
+    cr.select_font_face("Poppins", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(52)
+    e = cr.text_extents(txt); cr.move_to(-e[2] / 2 - e[0], 18); cr.set_source_rgba(*col, a); cr.show_text(txt); cr.new_path()
+    cr.restore()
+
+
+def hearts(cr, x, y, t, a, n=5):
+    if a <= 0: return
+    for k in range(n):
+        u = (t * 0.45 + k / n) % 1
+        hx, hy = x + 60 * math.sin(k * 2.1 + t), y - 260 * u
+        cr.save(); cr.translate(hx, hy); cr.scale(2.0, 2.0)
+        cr.move_to(0, 6); cr.curve_to(-14, -4, -8, -16, 0, -8); cr.curve_to(8, -16, 14, -4, 0, 6)
+        cr.set_source_rgba(1, 0.42, 0.55, a * (1 - u)); cr.fill(); cr.restore()
+
+
+def scene_support(cr, t):
+    dur = S["dur"]
+    th = S["theme"]
+    sick = th == "sick"
+    backdrops.draw(cr, S["setting"], t, G4)
+    cr.set_source_rgba(0, 0, 0, 0.12); cr.paint()
+    T1, T2, T3, T4, T5 = 3.5, 8.0, 12.0, 16.0, 23.5      # she comes / kneels / he looks up / they rise / hug
+    fixed = ss(T4 + 2.0, T4 + 3.0, t)
+    # the problem, and what it becomes
+    sx, sy = (760, G4 - 560) if not sick else (230, 760)
+    sign(cr, sx, sy, S["problem"], hexc("#d0312d"), 1 - fixed)
+    sign(cr, sx, sy, S["solved"], hexc("#2e9d4f"), fixed, rot=0.04)
+    # HIM
+    if sick:
+        if t < T4:
+            lying(cr, 800, G4 - 236, 0.8, WHITE, emo("sad" if t < T3 else "smile", t))
+            jh = {"head": (800 - 405 * 0.8, G4 - 240)}
+        else:
+            up = ss(T4, T4 + 1.2, t)
+            walk_x = min(690, 560 + 45 * max(0, t - (T4 + 1.5)))
+            P = blend(sit_floor(), walk(t * 6 if T4 + 1.5 < t < T5 else 0, amp=1 if T4 + 1.5 < t < T5 else 0), up)
+            if t >= T5: P = walk(0, amp=0, arms=reach(110, 30))
+            jh = draw(cr, P, walk_x, G4 - (200 * (1 - up)), scale=0.9, col=WHITE, face=emo("proud" if t < T5 else "love", t))
+    else:
+        rise = ss(T4, T4 + 1.2, t)
+        hx = 380 if t < T5 else lerp(380, 450, ss(T5, T5 + 0.8, t))
+        P = blend(sit_floor(), walk((t - T4) * 6 if T4 + 1.2 < t < T5 - 0.6 else 0, amp=0.6 if T4 + 1.2 < t < T5 - 0.6 else 0), rise)
+        if t > T5:
+            P = walk(0, amp=0, arms=reach(110, 30))
+        if t < T2: m = "crying" if t > 1.0 else "sad"
+        elif t < T3: m = "crying"
+        elif t < T4: m = "sad" if t < T3 + 1.5 else "smile"
+        elif t < T5: m = "proud"
+        else: m = "love"
+        jh = draw(cr, P, hx, G4, scale=0.9, col=WHITE, face=emo(m, t))
+    # HER: walks in from the right, kneels beside him, rises with him, hugs him
+    if t < T1:
+        hx2, P2, m2, mir = 1250, walk(0, amp=0), "calm", True
+    elif t < T2:
+        u = ss(T1, T2 - 0.5, t)
+        hx2 = lerp(1250, 560 if not sick else 900, u); P2 = walk(t * 7, amp=1 if u < 1 else 0); m2 = "surprised" if u < 0.6 else "sad"; mir = True
+    elif t < T4:
+        hx2 = 560 if not sick else 900; P2 = blend(walk(0, amp=0), kneel(0.9), ss(T2, T2 + 0.8, t)); m2 = "sad" if t < T3 else "smile"; mir = True
+    elif t < T5:
+        k = ss(T4, T4 + 1.2, t)
+        hx2 = 560 if not sick else min(840, 900 - 0 * t)
+        P2 = blend(kneel(0.9), walk((t - T4) * 6, amp=0.6 if t > T4 + 1.2 else 0), k); m2 = "proud"; mir = not (t > T4 + 1.2)
+    else:
+        hx2 = 600 if not sick else 840; P2 = walk(0, amp=0, arms=reach(110, 30)); m2 = "love"; mir = True
+    jw = draw(cr, P2, hx2, G4, scale=0.86, mirror=mir, col=HER, face=emo(m2, t), hair=True)
+    # names
+    la = ss(0.5, 1.2, t) * (1 - ss(dur - 5.5, dur - 5, t))
+    lab(cr, jh["head"][0], jh["head"][1] - 85, S["names"][0], WHITE, la, 44)
+    lab(cr, jw["head"][0], jw["head"][1] - 85, S["names"][1], hexc("#ff8fb1"), la * ss(T1, T1 + 0.6, t), 44)
+    # hearts when she reaches him, and in the hug
+    hearts(cr, (jh["head"][0] + jw["head"][0]) / 2, jh["head"][1] - 40, t, 0.8 * beat(t, T3, T4) + ss(T5, T5 + 0.6, t))
+    # time passing
+    for k, lbl in enumerate(S["periods"]):
+        a0 = T4 + 0.4 + k * 2.3
+        lab(cr, W / 2, 420, lbl, GOLD, beat(t, a0, a0 + 2.2, 0.25), 60)
+    for (a0, a1, lines) in S["caps"]:
+        cap(cr, lines, beat(t, a0, a1), y=1650, colors=[WHITE, hexc("#ff8fb1")])
+    vignette(cr, 0.5)
+    hook_and_end(cr, t, dur)
+
+
+# ====================================================================== THE RING (knocked down, gets up)
+G5 = 1480
+
+
+def glove(cr, x, y, col, s=1.0):
+    cr.set_source_rgba(0, 0, 0, 1); cr.arc(x, y, 30 * s, 0, 2 * math.pi); cr.fill()
+    cr.set_source_rgb(*col); cr.arc(x, y, 25 * s, 0, 2 * math.pi); cr.fill()
+    cr.set_source_rgba(1, 1, 1, 0.35); cr.arc(x - 8 * s, y - 8 * s, 8 * s, 0, 2 * math.pi); cr.fill()
+
+
+def guard(punch=0.0):
+    def f(sh):
+        return dict(elb0=(sh[0] + 50 + 40 * punch, sh[1] + 60 - 30 * punch), hand0=(sh[0] + 70 + 140 * punch, sh[1] - 10 + 20 * punch),
+                    elb1=(sh[0] + 35, sh[1] + 75), hand1=(sh[0] + 60, sh[1] + 5))
+    return f
+
+
+def ring_bg(cr, t):
+    cr.set_source_rgb(*hexc("#0b0b12")); cr.paint()
+    r = random.Random(8)
+    for row in range(5):   # crowd
+        for i in range(24):
+            x = i * 48 + (row % 2) * 24 + r.uniform(-6, 6); y = 980 + row * 70
+            cr.set_source_rgba(0.18, 0.18, 0.24, 1); cr.arc(x, y - 30 + 4 * math.sin(t * 4 + i + row), 20, 0, 2 * math.pi); cr.fill()
+            cr.rectangle(x - 18, y - 10, 36, 60); cr.fill()
+            if r.random() < 0.08:
+                spot(cr, x, y - 40, 30, 0.6 * (0.5 + 0.5 * math.sin(t * 9 + i)), (1, 1, 0.9))
+    spot(cr, W / 2, 700, 700, 0.25, (1, 0.95, 0.8))
+    cr.set_source_rgba(1, 0.95, 0.85, 0.06)
+    cr.move_to(W / 2 - 80, 0); cr.line_to(W / 2 + 80, 0); cr.line_to(W / 2 + 520, G5); cr.line_to(W / 2 - 520, G5); cr.close_path(); cr.fill()
+    cr.set_source_rgb(*hexc("#2a5bd7")); cr.rectangle(0, G5, W, 40); cr.fill()      # apron
+    cr.set_source_rgb(*hexc("#d8d8e0")); cr.rectangle(0, G5 - 6, W, 10); cr.fill()
+    cr.set_source_rgb(*hexc("#121218")); cr.rectangle(0, G5 + 40, W, H - G5 - 40); cr.fill()
+    for x in (40, W - 40):   # corner posts
+        cr.set_source_rgb(*hexc("#c9c9d1")); cr.rectangle(x - 14, G5 - 430, 28, 430); cr.fill()
+
+
+def ropes(cr, front):
+    cols = ["#e23b3b", "#f2f2f2", "#2a5bd7"]
+    for k, c in enumerate(cols):
+        y = G5 - 130 - k * 110 + (20 if front else 0)
+        cr.set_source_rgba(*hexc(c), 0.95 if front else 0.6); cr.set_line_width(12 if front else 8)
+        cr.move_to(0, y); cr.curve_to(W * 0.33, y + 10, W * 0.66, y + 10, W, y); cr.stroke()
+
+
+def scene_ring(cr, t):
+    dur = S["dur"]
+    ring_bg(cr, t)
+    ropes(cr, False)
+    downs = S["downs"]                 # times LIFE knocks YOU down
+    t_win = S["t_win"]
+    # YOU: guard, gets hit, falls, gets up (slower each time), then wins
+    fall = 0.0; mood = "calm"; count = None
+    for k, td in enumerate(downs):
+        up_at = td + 3.4
+        f = ss(td, td + 0.4, t) * (1 - ss(up_at, up_at + 0.8, t))
+        if f > fall: fall = f
+        if td <= t < up_at:
+            count = min(int((t - td - 0.5) / 0.7) + 1, 4) if t > td + 0.5 else None
+            mood = ["crying", "frustrated", "despair"][min(k, 2)]
+        elif up_at <= t < up_at + 1.4:
+            mood = "angry" if k < len(downs) - 1 else "proud"
+    if t > t_win - 0.6: mood = "angry" if t < t_win + 0.4 else "joy"
+    punch_you = beat(t, t_win - 0.2, t_win + 0.5, 0.12)
+    bob = math.sin(t * 5) * 6
+    xy = 300
+    P = walk(0, amp=0, lean=0.12, arms=guard(punch_you))
+    P = {k_: (v[0], v[1] + bob * (1 - fall)) for k_, v in P.items()}
+    P = blend(P, sit_floor(), fall)
+    cr.save(); cr.translate(xy, G5); cr.rotate(-0.35 * fall); cr.translate(-xy, -G5)
+    jy = draw(cr, P, xy, G5, scale=1.2, col=WHITE, face=emo(mood, t))
+    glove(cr, *jy["hand1"], hexc("#e23b3b"), 1.2); glove(cr, *jy["hand0"], hexc("#e23b3b"), 1.2)
+    cr.restore()
+    # LIFE: bigger, darker, punches at every knockdown; falls at the end
+    lfall = ss(t_win + 0.3, t_win + 0.9, t)
+    lp = max([beat(t, td - 0.25, td + 0.3, 0.12) for td in downs] or [0])
+    lx = 760 - 50 * lp
+    PL = walk(0, amp=0, lean=0.1, arms=guard(lp))
+    PL = {k_: (v[0], v[1] + math.sin(t * 5 + 1) * 6 * (1 - lfall)) for k_, v in PL.items()}
+    PL = blend(PL, sit_floor(), lfall)
+    cr.save(); cr.translate(lx, G5); cr.rotate(0.35 * lfall); cr.translate(-lx, -G5)
+    lmood = "smug" if t < t_win else ("surprised" if lfall < 0.8 else "sad")
+    jl = draw(cr, PL, lx, G5, scale=1.38, mirror=True, col=hexc("#5a5d6b"), face=emo(lmood, t))
+    glove(cr, *jl["hand1"], hexc("#1b1b22"), 1.35); glove(cr, *jl["hand0"], hexc("#1b1b22"), 1.35)
+    cr.restore()
+    if lp > 0.6:   # impact flash
+        spot(cr, xy + 90, G5 - 500, 140, 0.6 * lp, (1, 1, 1))
+    if punch_you > 0.5:
+        spot(cr, lx - 80, G5 - 580, 160, 0.7 * punch_you, (1, 0.9, 0.5))
+    ropes(cr, True)
+    la = ss(0.4, 1.0, t) * (1 - ss(dur - 5.5, dur - 5, t))
+    lab(cr, 300, G5 - 640, S["names"][0], GOLD, la, 50)
+    lab(cr, 760, G5 - 740, S["names"][1], (1, 0.45, 0.45), la, 46)
+    if count:
+        lab(cr, W / 2, 760, str(count), WHITE, 1.0, 150)
+    # knockdown tally
+    n_down = sum(1 for td in downs if t > td)
+    n_up = sum(1 for td in downs if t > td + 3.6)
+    if n_down:
+        lab(cr, W / 2, 470, f"DOWN: {n_down}   UP: {n_up}", (0.9, 0.9, 0.95), ss(downs[0] + 0.5, downs[0] + 1.0, t) * (1 - ss(dur - 5.5, dur - 5, t)), 50)
+    for (a0, a1, lines) in S["caps"]:
+        cap(cr, lines, beat(t, a0, a1), y=1660)
+    vignette(cr, 0.6)
+    hook_and_end(cr, t, dur)
+
+
+SCENES = {"shot": scene_shot, "crowd": scene_crowd, "alarm": scene_alarm, "support": scene_support, "ring": scene_ring}
 
 
 def frame(cr, t):

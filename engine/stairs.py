@@ -250,6 +250,10 @@ def label(c, x, y, txt, rgb, alpha, size=44):
 
 def text_block(c, lines, y, size, alpha, colors):
     c.select_font_face("Poppins", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+    c.set_font_size(size)   # shrink to fit the frame width
+    widest = max([c.text_extents(ln)[2] for ln in lines] or [0])
+    if widest > FW - 70:
+        size = size * (FW - 70) / widest
     for i, ln in enumerate(lines):
         c.set_font_size(size); e = c.text_extents(ln)
         c.move_to(FW / 2 - e[2] / 2 - e[0], y + i * size * 1.25); c.text_path(ln)

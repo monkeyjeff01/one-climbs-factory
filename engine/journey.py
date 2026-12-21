@@ -98,6 +98,9 @@ def sky(cr, t):
     if a == "mountain":
         g = cairo.LinearGradient(0, 0, 0, H)
         g.add_color_stop_rgb(0, *hexc("#2b4c7e")); g.add_color_stop_rgb(0.7, *hexc("#8fb6dc")); g.add_color_stop_rgb(1, *hexc("#dce8f2"))
+    elif a == "swim":
+        g = cairo.LinearGradient(0, 0, 0, H)
+        g.add_color_stop_rgb(0, *hexc("#1c2a44")); g.add_color_stop_rgb(0.6, *hexc("#33507a")); g.add_color_stop_rgb(1, *hexc("#4d77a8"))
     elif a == "bike":
         g = cairo.LinearGradient(0, 0, 0, H)
         g.add_color_stop_rgb(0, *hexc("#ff8a5c")); g.add_color_stop_rgb(0.55, *hexc("#ffc37f")); g.add_color_stop_rgb(1, *hexc("#ffe6b8"))
@@ -118,6 +121,17 @@ def far_layer(cr, cx, cy, t):
             base = 1100 - (cy - 900) * 0.1
             cr.set_source_rgba(*hexc("#5d7aa0"), 0.9); cr.move_to(px - 330, base); cr.line_to(px, base - h); cr.line_to(px + 330, base); cr.close_path(); cr.fill()
             cr.set_source_rgba(1, 1, 1, 0.9); cr.move_to(px - 70, base - h + 90); cr.line_to(px, base - h); cr.line_to(px + 70, base - h + 90); cr.close_path(); cr.fill()
+    elif a == "swim":     # stands full of people + ceiling lights
+        for k in range(6):
+            x = k * 220 - (cx * 0.05) % 220 + 60
+            g = cairo.RadialGradient(x, 180, 0, x, 180, 160); g.add_color_stop_rgba(0, 1, 1, 0.95, 0.6); g.add_color_stop_rgba(1, 1, 1, 0.95, 0)
+            cr.set_source(g); cr.arc(x, 180, 160, 0, 2 * math.pi); cr.fill()
+        for row in range(6):
+            for k in range(26):
+                x = k * 46 - (cx * par) % 46 + (row % 2) * 23 - 20
+                y = 700 + row * 80
+                cr.set_source_rgba(0.12, 0.17, 0.27, 0.9); cr.arc(x, y + 4 * math.sin(t * 5 + k + row), 17, 0, 2 * math.pi); cr.fill()
+                cr.rectangle(x - 15, y + 18, 30, 50); cr.fill()
     elif a == "bike":
         sun = cairo.RadialGradient(780, 520, 0, 780, 520, 300)
         sun.add_color_stop_rgba(0, 1, 0.95, 0.7, 0.95); sun.add_color_stop_rgba(1, 1, 0.8, 0.5, 0)
@@ -143,7 +157,7 @@ def ground(cr, cam):
     cx, cy, z = cam
     x0 = cx - W / (2 * z) - 50; x1 = cx + W / (2 * z) + 50
     pts = [scr((x, ground_y(x)), cam) for x in range(int(x0), int(x1) + 40, 40)]
-    col = {"mountain": ("#6b6f63", "#3d4038"), "bike": ("#3a3a40", "#26262b"), "marathon": ("#3b3f4a", "#2a2d35")}[a]
+    col = {"mountain": ("#6b6f63", "#3d4038"), "bike": ("#3a3a40", "#26262b"), "marathon": ("#3b3f4a", "#2a2d35"), "swim": ("#2fa6d9", "#0b5a8c")}[a]
     cr.move_to(pts[0][0], H + 10)
     for p in pts: cr.line_to(*p)
     cr.line_to(pts[-1][0], H + 10); cr.close_path()
@@ -152,7 +166,17 @@ def ground(cr, cam):
     cr.move_to(*pts[0])
     for p in pts: cr.line_to(*p)
     cr.set_source_rgba(1, 1, 1, 0.35 if a != "mountain" else 0.15); cr.set_line_width(5 * z); cr.stroke()
-    if a != "mountain":  # lane dashes
+    if a == "swim":      # lane ropes + ripples
+        for d in (-120, -60, 40, 100):
+            for x in range(int(x0) // 40 * 40, int(x1), 40):
+                p = scr((x, ground_y(x) + d), cam)
+                cr.set_source_rgba(*((0.95, 0.25, 0.25) if (x // 40) % 2 else (1, 1, 1)), 0.9)
+                cr.arc(p[0], p[1], 9 * z, 0, 2 * math.pi); cr.fill()
+        r = random.Random(4)
+        for i in range(30):
+            px = (r.uniform(0, W) - cx * 0.4 * z) % W; py = H * 0.62 + r.uniform(0, H * 0.35)
+            cr.set_source_rgba(1, 1, 1, 0.15); cr.set_line_width(3); cr.move_to(px, py); cr.line_to(px + 40, py); cr.stroke()
+    elif a != "mountain":  # lane dashes
         for x in range(int(x0) // 160 * 160, int(x1), 160):
             p, q = scr((x, ground_y(x) + 60), cam), scr((x + 80, ground_y(x + 80) + 60), cam)
             cr.move_to(*p); cr.line_to(*q); cr.set_source_rgba(1, 1, 1, 0.4); cr.set_line_width(8 * z); cr.stroke()
@@ -259,6 +283,25 @@ def frame(cr, t, tracks, cams, i):
                 jp = draw(cr, P, p[0] - 140 * z, p[1], scale=sc, col=col, face=face, alpha=alpha)
             else:
                 jp = draw(cr, P, p[0], p[1], scale=sc, col=col, face=face, alpha=alpha)
+        elif a == "swim":
+            stopped = max(stop_w, fall_w)
+            if stopped < 0.5:   # freestyle: body flat on the water, arms windmilling
+                ph = x / 45
+                arms = lambda sh: dict(elb0=(sh[0] + 90 * math.cos(ph), sh[1] - 90 * math.sin(ph) - 40), hand0=(sh[0] + 170 * math.cos(ph), sh[1] - 170 * math.sin(ph) - 60),
+                                       elb1=(sh[0] - 90 * math.cos(ph), sh[1] + 90 * math.sin(ph) - 40), hand1=(sh[0] - 170 * math.cos(ph), sh[1] + 170 * math.sin(ph) - 60))
+                P = walk(ph * 2, amp=0.6, arms=arms)
+                cr.save(); cr.translate(p[0], p[1] - 10 * z); cr.rotate(math.pi / 2)
+                jp = draw(cr, P, 0, 0, scale=sc, col=col, face=face, alpha=alpha)
+                cr.restore()
+                ang_ = math.pi / 2
+                jp = {k_: (p[0] - (v[1] - p[1]) * 0 + 0, 0) for k_, v in jp.items()}
+                jp["head"] = (p[0] + 405 * sc, p[1] - 30 * z)
+                for k_ in range(3):   # splash
+                    u = (t * 3 + k_ / 3) % 1
+                    cr.set_source_rgba(1, 1, 1, 0.6 * (1 - u)); cr.arc(p[0] - 60 * z - 80 * u * z, p[1] - 20 * z - 30 * u * z, (6 + 10 * u) * z, 0, 2 * math.pi); cr.fill()
+            else:              # treading water, only the head and shoulders show
+                P = walk(0, amp=0, arms=lambda sh: dict(elb0=(sh[0] + 60, sh[1] + 40), hand0=(sh[0] + 110, sh[1] + 20), elb1=(sh[0] - 50, sh[1] + 40), hand1=(sh[0] - 100, sh[1] + 20)))
+                jp = draw(cr, P, p[0], p[1] + 345 * sc, scale=sc, col=col, face=face, alpha=alpha)
         else:
             run = a == "marathon"
             ph = x / (55 if run else 40)
@@ -293,6 +336,14 @@ def frame(cr, t, tracks, cams, i):
         if ch.get("pace") and t > 0.8:
             pass
         labs.append([jp["head"][0], jp["head"][1] - 70 * z, f"{ci + 1}. {ch['name']}", hexc(ch["label"]), alpha, 40 * max(z, 0.8)])
+    if a == "swim":   # the water surface goes over every swimmer's body
+        wy = scr((cam[0], ground_y(cam[0]) - 40), cam)[1]
+        g = cairo.LinearGradient(0, wy, 0, H); g.add_color_stop_rgba(0, 0.18, 0.62, 0.86, 0.55); g.add_color_stop_rgba(1, 0.04, 0.3, 0.5, 0.85)
+        cr.set_source(g); cr.rectangle(0, wy, W, H - wy); cr.fill()
+        cr.set_source_rgba(1, 1, 1, 0.5); cr.set_line_width(3)
+        cr.move_to(0, wy)
+        for xx in range(0, W + 30, 30): cr.line_to(xx, wy + 4 * math.sin(xx * 0.05 + t * 4))
+        cr.stroke()
     labs.sort(key=lambda L: -L[1])
     for j in range(len(labs)):
         for k in range(j):

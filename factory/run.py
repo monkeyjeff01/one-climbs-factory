@@ -49,6 +49,8 @@ REFLECTIONS = {
                  "You won't notice the change in a week. You'll notice it in a year.",
                  "Habits are interest. They compound for you or against you.",
                  "The gap starts invisible. Then it becomes impossible to close."],
+    "tale_support": ["Love is staying when it's hard.", "Thank the person who never left.", "Some people stay. Keep them close."],
+    "tale_ring": ["Getting knocked down is part of it. Staying down is a choice.", "Get up one more time than you fall.", "Life hits hard. Hit back with consistency."],
     "journey": ["It's not about how fast you start.", "Slow progress beats no progress.", "Keep going. Especially when it's boring."],
     "tale_shot": ["The shot you never take is the only one that never goes in.", "Action beats perfection. Every time.", "Overthinking never scored a single point."],
     "tale_crowd": ["The crowd feels safe. That's the trap.", "Take the blindfold off. Look where you're going.", "Your path doesn't need a crowd."],
@@ -140,7 +142,7 @@ def _main():
     print("Episodio:", cfg["title"], f"({cfg['duration']} s)")
 
     work = os.path.join(ROOT, "out", "render")
-    script = {"bridge": "bridge.py", "ladder": "ladder.py", "boats": "boats.py", "karma": "karma.py", "story": "hands.py", "seeds": "seeds.py", "compound": "compound.py", "stone": "stonecutter.py", "tale_shot": "tales.py", "tale_crowd": "tales.py", "tale_alarm": "tales.py", "journey": "journey.py"}.get(cfg.get("scene"), "stairs2.py")
+    script = {"bridge": "bridge.py", "ladder": "ladder.py", "boats": "boats.py", "karma": "karma.py", "story": "hands.py", "seeds": "seeds.py", "compound": "compound.py", "stone": "stonecutter.py", "tale_shot": "tales.py", "tale_crowd": "tales.py", "tale_alarm": "tales.py", "tale_support": "tales.py", "tale_ring": "tales.py", "journey": "journey.py"}.get(cfg.get("scene"), "stairs2.py")
     subprocess.run([sys.executable, script, ep, work], cwd=ENGINE, check=True)
     music = os.path.join(ROOT, "out", "music.wav")
     subprocess.run([sys.executable, "music.py", str(cfg["duration"]), music, cfg.get("music", "dark")], cwd=ENGINE, check=True)

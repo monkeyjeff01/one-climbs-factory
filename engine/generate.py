@@ -440,6 +440,10 @@ TALE = {
 
 
 def make_tale(kind, seed, history=()):
+    if kind == "support":
+        return make_support(seed, history)
+    if kind == "ring":
+        return make_ring(seed, history)
     r = random.Random(f"tale-{kind}-{seed}")
     D = TALE[kind]
     for _ in range(30):
@@ -455,7 +459,7 @@ def make_tale(kind, seed, history=()):
                  caps=[(6.0, 9.0, D["caps"][0][0]), (13.5, 16.8, D["caps"][1][0])])
     elif kind == "crowd":
         dur = 30.0
-        T["setting"] = r.choice(["rooftop", "street", "park", "park_night", "club", "office", "beach"])
+        T["setting"] = r.choice(["rooftop", "street", "park", "park_night", "club", "office", "beach", "school"])
         tf = round(r.uniform(6.0, 7.5), 1)
         T.update(t_free=tf, accent="#ff5a6e",
                  caps=[(tf + 0.5, tf + 3.6, D["caps"][0][0]), (tf + 3.9, tf + 6.8, D["caps"][1][0]), (tf + 7.2, tf + 10.6, D["caps"][2][0])])
@@ -478,6 +482,8 @@ J_ACT = {
                      hooks=[["42 kilometers.", "Who finishes?"], ["Same race.", "Different mindset."], ["Everyone starts fast.", "Few finish."]]),
     "mountain": dict(marks=["1000 m", "2000 m", "3000 m", "SUMMIT"], unit="m", emoji="🏔️",
                      hooks=[["Same mountain.", "Who reaches the summit?"], ["The top is quiet.", "Few get there."], ["One mountain.", "Three climbers."]]),
+    "swim": dict(marks=["400 m", "800 m", "1200 m", "1500 m"], unit="m", emoji="🏊",
+                 hooks=[["1500 meters.", "Who touches the wall?"], ["Same pool.", "Different lungs."], ["The water doesn't care", "how you started."]]),
     "bike": dict(marks=["KM 20", "KM 50", "KM 80", "KM 100"], unit="KM", emoji="🚴",
                  hooks=[["100 km race.", "Who crosses the line?"], ["Same bike.", "Different legs."], ["Fast start.", "Or strong finish?"]]),
 }
@@ -496,7 +502,7 @@ def make_journey(seed, history=()):
     r = random.Random(f"journey-{seed}")
     for _ in range(30):
         act = r.choice(sorted(J_ACT))
-        fates = r.sample(["sprint", "quit", "phone", "fall"], r.choice([1, 2]))
+        fates = r.sample(["sprint", "quit", "fall"] if act == "swim" else ["sprint", "quit", "phone", "fall"], r.choice([1, 2]))
         st = r.choice(J_STEADY)
         key = f"journey|{act}|{st}|{'-'.join(sorted(fates))}"
         if key not in history: break
@@ -536,4 +542,67 @@ def make_journey(seed, history=()):
            "hook": [h.strip(".") for h in J["hook"]], "ending": J_ENDS[ei] + [J_QS[qi]],
            "music": r.choice(["epic", "hope"]), "key": key}
     cfg["title"] = " vs ".join(names) + f" {A['emoji']} #shorts"
+    return cfg
+
+SUPPORT = {
+    "job": dict(setting=["office", "street", "kitchen"], problem="FIRED", solved="HIRED", periods=["MONTH 1", "MONTH 3", "MONTH 6"],
+                hooks=[["He lost his job.", "She didn't leave."], ["The day he got fired...", "she stayed."]]),
+    "business": dict(setting=["street", "kitchen"], problem="CLOSED", solved="OPEN", periods=["YEAR 1", "YEAR 2", "YEAR 3"],
+                     hooks=[["His business failed.", "She stayed."], ["Everyone said 'give up'.", "She said 'try again'."]]),
+    "sick": dict(setting=["hospital"], problem="ICU", solved="HOME", periods=["WEEK 1", "WEEK 6", "WEEK 12"],
+                 hooks=[["He got sick.", "She never left his side."], ["Hospital. 3 months.", "She came every day."]]),
+    "debt": dict(setting=["kitchen", "bedroom"], problem="PAST DUE", solved="PAID", periods=["MONTH 1", "MONTH 6", "MONTH 12"],
+                 hooks=[["The bills piled up.", "She held his hand."], ["No money. No plan.", "But she stayed."]]),
+    "grief": dict(setting=["church", "park_night"], problem="R.I.P.", solved="HOPE", periods=["DAY 1", "DAY 40", "DAY 365"],
+                  hooks=[["He lost his father.", "She carried him."], ["The worst day of his life.", "She was there."]]),
+    "dream": dict(setting=["bedroom", "kitchen", "school"], problem="REJECTED", solved="ACCEPTED", periods=["TRY 1", "TRY 7", "TRY 20"],
+                  hooks=[["Everyone laughed at his dream.", "She believed."], ["20 rejections.", "She never doubted him."]]),
+}
+SUP_NAMES = [["HIM", "HER"], ["HUSBAND", "WIFE"], ["HE", "SHE"]]
+SUP_CAP1 = [["She didn't say", "'I told you so.'"], ["She didn't judge.", "She just stayed."], ["No speeches.", "Just her hand."]]
+SUP_CAP2 = [["She said:", "'We'll get through this. Together.'"], ["She said:", "'I'm not going anywhere.'"], ["She said:", "'I still believe in you.'"]]
+SUP_ENDS = [["Behind every strong man...", "is a woman who never let go."], ["Love isn't the good days.", "It's who stays on the bad ones."],
+            ["Marry someone who stays", "when everything falls apart."]]
+SUP_QS = ["Tag the person who stayed. ❤️", "Who stayed with you? 👇", "Would you have stayed? 👇"]
+
+
+def make_support(seed, history=()):
+    r = random.Random(f"support-{seed}")
+    for _ in range(30):
+        th = r.choice(sorted(SUPPORT)); ni, ci, di, ei = (r.randrange(len(x)) for x in (SUP_NAMES, SUP_CAP1, SUP_CAP2, SUP_ENDS))
+        key = f"tale_support|{th}|{ei}|{ci}"
+        if key not in history: break
+    D = SUPPORT[th]
+    T = {"kind": "support", "theme": th, "setting": r.choice(D["setting"]), "problem": D["problem"], "solved": D["solved"],
+         "periods": D["periods"], "names": SUP_NAMES[ni], "hook": r.choice(D["hooks"]), "end": SUP_ENDS[ei],
+         "q": r.choice(SUP_QS), "accent": "#ff8fb1", "caps": [(8.4, 11.8, SUP_CAP1[ci]), (12.2, 15.8, SUP_CAP2[di])]}
+    cfg = {"scene": "tale_support", "duration": 30.0, "tale": T, "characters": [{"name": n} for n in T["names"]],
+           "hook": [h.strip(".") for h in T["hook"]], "ending": T["end"] + [T["q"]], "music": "hope", "key": key}
+    cfg["title"] = f"{T['hook'][0]} {T['hook'][1]} ❤️ #shorts"
+    return cfg
+
+
+RING_NAMES = [["YOU", "LIFE"], ["YOU", "PROBLEMS"], ["YOU", "FAILURE"], ["YOU", "DEPRESSION"], ["YOU", "BAD LUCK"]]
+RING_HOOKS = [["Life hits hard.", "Count how many times he gets up."], ["Knocked down.", "Again. And again."], ["It's not about how hard you hit...", "it's how many times you get up."]]
+RING_CAPS = [["Life knocked him down.", ""], ["He got up.", ""], ["Again.", ""], ["One more time.", ""]]
+RING_ENDS = [["Fall down 3 times.", "Get up 4."], ["You lose when you stay down.", "Not when you fall."], ["The count only matters", "if you don't get up."]]
+RING_QS = ["How many times have you got up? 👇", "Are you still standing? 👇", "Comment 'STILL STANDING' 💪"]
+
+
+def make_ring(seed, history=()):
+    r = random.Random(f"ring-{seed}")
+    for _ in range(30):
+        ni, hi, ei, qi = (r.randrange(len(x)) for x in (RING_NAMES, RING_HOOKS, RING_ENDS, RING_QS))
+        key = f"tale_ring|{ni}|{hi}|{ei}"
+        if key not in history: break
+    downs = [4.0, 9.5, 15.0]
+    t_win = 21.0
+    caps = [(downs[0] + 0.6, downs[0] + 3.2, ["Life knocked him down."]), (downs[0] + 3.4, downs[0] + 5.2, ["He got up."]),
+            (downs[1] + 0.6, downs[1] + 3.2, ["Again."]), (downs[2] + 0.6, downs[2] + 3.2, ["And again."]),
+            (downs[2] + 3.4, downs[2] + 5.4, ["...but he kept getting up."])]
+    T = {"kind": "ring", "names": RING_NAMES[ni], "hook": RING_HOOKS[hi], "end": RING_ENDS[ei], "q": RING_QS[qi],
+         "downs": downs, "t_win": t_win, "caps": caps, "accent": "#ffcf5a"}
+    cfg = {"scene": "tale_ring", "duration": 30.0, "tale": T, "characters": [{"name": n} for n in T["names"]],
+           "hook": [h.strip(".") for h in T["hook"]], "ending": T["end"] + [T["q"]], "music": r.choice(["epic", "dark"]), "key": key}
+    cfg["title"] = f"{T['names'][0].title()} vs {T['names'][1].title()} 🥊 #shorts"
     return cfg

@@ -5,7 +5,7 @@ import math, random
 import cairocffi as cairo
 
 W, H = 1080, 1920
-NAMES = ["park", "park_night", "gym", "bedroom", "club", "street", "office", "rooftop", "beach"]
+NAMES = ["park", "park_night", "gym", "bedroom", "club", "street", "office", "rooftop", "beach", "hospital", "church", "school", "kitchen"]
 
 
 def hexc(h):
@@ -242,6 +242,84 @@ def beach(cr, t, G):
     floor(cr, G, "#e8c98f", "#cfa865")
 
 
+
+def hospital(cr, t, G):
+    grad(cr, [(0, "#dfe9ee"), (1, "#c3d3db")], 0, G)
+    rect(cr, 0, G - 520, W, 14, "#9fb7c4")
+    rect(cr, 640, 560, 330, 260, "#a9cbe0")   # window
+    cr.set_source_rgba(1, 1, 1, 0.9); cr.set_line_width(10); cr.rectangle(640, 560, 330, 260); cr.stroke()
+    cr.move_to(805, 560); cr.line_to(805, 820); cr.stroke()
+    # heart monitor with a moving pulse
+    rect(cr, 90, 640, 230, 160, "#1b2430"); cr.set_source_rgba(0.3, 1, 0.5, 0.95); cr.set_line_width(4)
+    cr.move_to(100, 720)
+    for i in range(0, 211, 6):
+        u = ((i + t * 120) % 70)
+        y = 720 - (40 if 30 < u < 34 else (-25 if 34 <= u < 38 else 0))
+        cr.line_to(100 + i, y)
+    cr.stroke()
+    rect(cr, 200, 800, 10, G - 800, "#7d8a95")   # IV stand
+    rect(cr, 175, 590, 60, 80, "#e8f2f8"); rect(cr, 205, 670, 3, 140, "#9ac0d8")
+    # bed
+    rect(cr, 330, G - 230, 520, 40, "#f4f7f9"); rect(cr, 330, G - 190, 520, 20, "#8fa5b3")
+    rect(cr, 340, G - 170, 14, 170, "#8fa5b3"); rect(cr, 826, G - 170, 14, 170, "#8fa5b3")
+    rect(cr, 330, G - 330, 16, 140, "#8fa5b3"); rect(cr, 360, G - 268, 140, 40, "#ffffff")
+    floor(cr, G, "#b9c6cc", "#93a3ab", "#d7e1e6")
+    for x in range(0, W, 160):
+        cr.set_source_rgba(0, 0, 0, 0.06); cr.rectangle(x, G + 10, 3, H - G); cr.fill()
+
+
+def church(cr, t, G):
+    grad(cr, [(0, "#2a1f2e"), (1, "#4a3640")], 0, G)
+    for k, x in enumerate((120, 440, 760)):   # stained glass windows
+        cr.save(); cr.translate(x + 100, 560)
+        cr.move_to(-90, 320); cr.line_to(-90, 0); cr.arc(0, 0, 90, math.pi, 2 * math.pi); cr.line_to(90, 320); cr.close_path()
+        cr.restore()
+        g = cairo.LinearGradient(x, 470, x + 200, 880)
+        for o, c in ((0, "#e94f64"), (0.33, "#f6c24a"), (0.66, "#4aa3e9"), (1, "#7d4ae9")):
+            g.add_color_stop_rgb(o, *hexc(c))
+        cr.set_source(g); cr.fill()
+        glow(cr, x + 100, 700, 260, (1, 0.85, 0.6), 0.18 + 0.05 * math.sin(t + k))
+    # light rays
+    cr.set_source_rgba(1, 0.9, 0.7, 0.06)
+    for x in (220, 540, 860):
+        cr.move_to(x - 60, 880); cr.line_to(x + 60, 880); cr.line_to(x + 260, G); cr.line_to(x - 40, G); cr.close_path(); cr.fill()
+    # cross + pews
+    rect(cr, W / 2 - 10, 260, 20, 150, "#d9b36a"); rect(cr, W / 2 - 50, 300, 100, 18, "#d9b36a")
+    for i in range(3):
+        y = G - 140 + i * 0
+        rect(cr, 40 + i * 360, G - 150, 300, 20, "#5a3b2a"); rect(cr, 40 + i * 360, G - 60, 300, 18, "#5a3b2a")
+        rect(cr, 50 + i * 360, G - 150, 14, 150, "#3b261b"); rect(cr, 316 + i * 360, G - 150, 14, 150, "#3b261b")
+    floor(cr, G, "#5a2c2c", "#2e1616", "#7a3a3a")
+
+
+def school(cr, t, G):
+    grad(cr, [(0, "#f2e6c9"), (1, "#e0cfa8")], 0, G)
+    rect(cr, 120, 470, 840, 420, "#2f4a3a")   # chalkboard
+    cr.set_source_rgba(0.6, 0.45, 0.3, 1); cr.set_line_width(18); cr.rectangle(120, 470, 840, 420); cr.stroke()
+    cr.set_source_rgba(1, 1, 1, 0.75); cr.set_line_width(4)
+    cr.move_to(180, 560); cr.line_to(420, 560); cr.move_to(180, 620); cr.line_to(520, 620); cr.move_to(180, 680); cr.line_to(360, 680); cr.stroke()
+    cr.select_font_face("Poppins", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(64)
+    cr.move_to(620, 640); cr.show_text("A + B = ?"); cr.new_path()
+    rect(cr, 900, 280, 100, 100, "#ffffff"); cr.set_source_rgba(0.1, 0.1, 0.1, 1); cr.set_line_width(5)
+    cr.arc(950, 330, 44, 0, 2 * math.pi); cr.stroke(); cr.move_to(950, 330); cr.line_to(950 + 30 * math.cos(t), 330 + 30 * math.sin(t)); cr.stroke()
+    for x in (90, 430, 770):   # desks
+        rect(cr, x, G - 170, 220, 18, "#b07a4a"); rect(cr, x + 10, G - 152, 12, 152, "#6b4a2e"); rect(cr, x + 198, G - 152, 12, 152, "#6b4a2e")
+        rect(cr, x + 60, G - 200, 90, 32, "#3a6fb0")
+    floor(cr, G, "#a8a49a", "#7f7b72", "#c4c0b6")
+
+
+def kitchen(cr, t, G):
+    grad(cr, [(0, "#3a3350"), (1, "#4c4466")], 0, G)
+    glow(cr, W / 2, 330, 300, (1, 0.85, 0.55), 0.35)
+    rect(cr, W / 2 - 4, 0, 8, 300, "#222222"); cr.set_source_rgb(*hexc("#f2d39a")); cr.arc(W / 2, 320, 40, math.pi, 2 * math.pi); cr.fill()
+    rect(cr, 0, G - 330, W, 20, "#2a2438")   # counter + cabinets
+    for x in range(20, W, 210):
+        rect(cr, x, 560, 180, 220, "#5c5478"); rect(cr, x + 80, 650, 20, 40, "#cfc7e8")
+    rect(cr, 280, G - 210, 520, 26, "#8b5a3c")   # table
+    rect(cr, 300, G - 184, 16, 184, "#5a3a26"); rect(cr, 764, G - 184, 16, 184, "#5a3a26")
+    rect(cr, 360, G - 250, 60, 40, "#e9e3f8"); rect(cr, 640, G - 246, 90, 36, "#ffffff", 0.9)  # mug + papers
+    floor(cr, G, "#2a2438", "#17131f", "#3c3450")
+
 def draw(cr, name, t, G):
     if name == "park": park(cr, t, G)
     elif name == "park_night": park(cr, t, G, night=True)
@@ -252,6 +330,10 @@ def draw(cr, name, t, G):
     elif name == "office": office(cr, t, G)
     elif name == "rooftop": rooftop(cr, t, G)
     elif name == "beach": beach(cr, t, G)
+    elif name == "hospital": hospital(cr, t, G)
+    elif name == "church": church(cr, t, G)
+    elif name == "school": school(cr, t, G)
+    elif name == "kitchen": kitchen(cr, t, G)
 
 
 if __name__ == "__main__":  # contact sheet of every setting
