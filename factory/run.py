@@ -49,6 +49,7 @@ REFLECTIONS = {
                  "You won't notice the change in a week. You'll notice it in a year.",
                  "Habits are interest. They compound for you or against you.",
                  "The gap starts invisible. Then it becomes impossible to close."],
+    "journey": ["It's not about how fast you start.", "Slow progress beats no progress.", "Keep going. Especially when it's boring."],
     "tale_shot": ["The shot you never take is the only one that never goes in.", "Action beats perfection. Every time.", "Overthinking never scored a single point."],
     "tale_crowd": ["The crowd feels safe. That's the trap.", "Take the blindfold off. Look where you're going.", "Your path doesn't need a crowd."],
     "tale_alarm": ["Every morning is a small war. Win it.", "Comfort is a quiet thief.", "The person you want to be gets up at 5."],
@@ -127,6 +128,8 @@ def _main():
         cfg = generate.make_stone(seed, set(hist[-60:]))
     elif scene == "obsession":
         cfg = generate.make_obsession(seed, set(hist[-60:]))
+    elif scene == "journey":
+        cfg = generate.make_journey(seed, set(hist[-60:]))
     elif scene.startswith("tale_"):
         cfg = generate.make_tale(scene[5:], seed, set(hist[-60:]))
     else:
@@ -137,7 +140,7 @@ def _main():
     print("Episodio:", cfg["title"], f"({cfg['duration']} s)")
 
     work = os.path.join(ROOT, "out", "render")
-    script = {"bridge": "bridge.py", "ladder": "ladder.py", "boats": "boats.py", "karma": "karma.py", "story": "hands.py", "seeds": "seeds.py", "compound": "compound.py", "stone": "stonecutter.py", "tale_shot": "tales.py", "tale_crowd": "tales.py", "tale_alarm": "tales.py"}.get(cfg.get("scene"), "stairs2.py")
+    script = {"bridge": "bridge.py", "ladder": "ladder.py", "boats": "boats.py", "karma": "karma.py", "story": "hands.py", "seeds": "seeds.py", "compound": "compound.py", "stone": "stonecutter.py", "tale_shot": "tales.py", "tale_crowd": "tales.py", "tale_alarm": "tales.py", "journey": "journey.py"}.get(cfg.get("scene"), "stairs2.py")
     subprocess.run([sys.executable, script, ep, work], cwd=ENGINE, check=True)
     music = os.path.join(ROOT, "out", "music.wav")
     subprocess.run([sys.executable, "music.py", str(cfg["duration"]), music, cfg.get("music", "dark")], cwd=ENGINE, check=True)

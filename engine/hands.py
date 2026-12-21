@@ -351,3 +351,31 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# ------------------------------------------------------------------ emotions (faces for every story scene)
+EMO = {
+    "calm": dict(brow=3, mouth=1),
+    "smile": dict(brow=2, smile=0.9),
+    "joy": dict(brow=0, smile=1.0, open=1, happy=1, sym="joy"),
+    "proud": dict(brow=4, smile=0.7, sym="joy"),
+    "frustrated": dict(brow=10, smile=-0.8, sym="anger"),
+    "angry": dict(brow=12, smile=-1.0, sym="anger"),
+    "sad": dict(brow=-8, smile=-0.8),
+    "crying": dict(brow=-8, smile=-1.0, tears=1, sym="despair"),
+    "envy": dict(brow=6, smile=-0.4, side=1, sym="envy"),
+    "anxious": dict(brow=-6, smile=-0.5, wide=1, sym="anxiety", sweat=1),
+    "despair": dict(brow=-9, smile=-1.0, open=1, tears=0.6, sym="despair"),
+    "tired": dict(brow=-3, smile=-0.4, sweat=1),
+    "smug": dict(brow=-2, smile=0.6, side=0.6),
+    "surprised": dict(brow=-8, wide=1, smile=-0.2, open=1, sym="alert"),
+    "doubt": dict(brow=-5, mouth=-3, sym="question"),
+    "love": dict(brow=0, smile=0.8, happy=1, sym="love"),
+}
+
+
+def emo(name, t=0.0, a=1.0):
+    f = dict(EMO.get(name, EMO["calm"]))
+    f["t"] = t
+    f["sym_a"] = a
+    return f

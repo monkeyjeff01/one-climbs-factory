@@ -8,7 +8,8 @@ import cairocffi as cairo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import stairs
-from hands import walk, sit_floor, kneel, reach, draw, blend, ss, lerp, hexc, mixc
+from hands import walk, sit_floor, kneel, reach, draw, blend, ss, lerp, hexc, mixc, emo
+import backdrops
 
 W, H, FPS = 1080, 1920, 30
 WHITE = (0.95, 0.95, 0.97)
@@ -142,16 +143,21 @@ def ball_path(t, t0, made, k):
 
 def scene_shot(cr, t):
     dur = S["dur"]
-    lg = cairo.LinearGradient(0, 0, 0, H)
-    lg.add_color_stop_rgb(0, 0.10, 0.10, 0.11); lg.add_color_stop_rgb(0.75, 0.16, 0.16, 0.17); lg.add_color_stop_rgb(1, 0.06, 0.06, 0.07)
-    cr.set_source(lg); cr.paint()
-    for x in (330, 760):  # ceiling lamps + light cones
-        cr.set_source_rgba(1, 0.97, 0.9, 0.05)
-        cr.move_to(x - 40, 150); cr.line_to(x + 40, 150); cr.line_to(x + 330, G1); cr.line_to(x - 330, G1); cr.close_path(); cr.fill()
-        cr.set_source_rgba(0.85, 0.85, 0.88, 1); cr.move_to(x - 80, 150); cr.line_to(x + 80, 150); cr.line_to(x + 30, 110); cr.line_to(x - 30, 110); cr.close_path(); cr.fill()
-        spot(cr, x, 155, 120, 0.5)
-    cr.set_source_rgb(0.12, 0.12, 0.13); cr.rectangle(0, G1, W, H - G1); cr.fill()
-    cr.set_source_rgba(1, 1, 1, 0.15); cr.set_line_width(3); cr.move_to(0, G1); cr.line_to(W, G1); cr.stroke()
+    setting = S.get("setting", "court")
+    if setting == "court":
+        lg = cairo.LinearGradient(0, 0, 0, H)
+        lg.add_color_stop_rgb(0, 0.10, 0.10, 0.11); lg.add_color_stop_rgb(0.75, 0.16, 0.16, 0.17); lg.add_color_stop_rgb(1, 0.06, 0.06, 0.07)
+        cr.set_source(lg); cr.paint()
+        for x in (330, 760):  # ceiling lamps + light cones
+            cr.set_source_rgba(1, 0.97, 0.9, 0.05)
+            cr.move_to(x - 40, 150); cr.line_to(x + 40, 150); cr.line_to(x + 330, G1); cr.line_to(x - 330, G1); cr.close_path(); cr.fill()
+            cr.set_source_rgba(0.85, 0.85, 0.88, 1); cr.move_to(x - 80, 150); cr.line_to(x + 80, 150); cr.line_to(x + 30, 110); cr.line_to(x - 30, 110); cr.close_path(); cr.fill()
+            spot(cr, x, 155, 120, 0.5)
+        cr.set_source_rgb(0.12, 0.12, 0.13); cr.rectangle(0, G1, W, H - G1); cr.fill()
+        cr.set_source_rgba(1, 1, 1, 0.15); cr.set_line_width(3); cr.move_to(0, G1); cr.line_to(W, G1); cr.stroke()
+    else:
+        backdrops.draw(cr, setting, t, G1)
+        cr.set_source_rgba(0, 0, 0, 0.25); cr.paint()   # darken a little so the white hoops pop
     shots = shot_plan()
     made = [s for s in shots if s[1] and t > s[0] + 0.85]
     released = [s for s in shots if t > s[0]]
@@ -189,19 +195,26 @@ def scene_shot(cr, t):
                            elb1=(sh[0] + 30, sh[1] + lerp(70, -50, up)), hand1=(sh[0] + 60, sh[1] + lerp(120, -140, up)))
     P = walk(0, amp=0, arms=arms)
     P = {k: (v[0], v[1] - 18 * up) for k, v in P.items()}
-    jr = draw(cr, P, P_R, G1, scale=0.95, mirror=True, col=WHITE, face=dict(brow=4, mouth=0, sweat=0.4 * ss(14, 20, t)))
+    mood = "calm"
+    for k2, (t0, m) in enumerate(shots):
+        if t0 + 0.9 < t < t0 + 2.0:
+            mood = "joy" if m else ("frustrated" if k2 < len(shots) * 0.6 else "tired")
+    jr = draw(cr, P, P_R, G1, scale=0.95, mirror=True, col=WHITE, face=emo(mood, t))
     if not (t > 3.0 and t - last < 0.85) and nxt < 90:  # holding the next ball
         ball(cr, jr["hand0"][0] - 10, jr["hand0"][1] - 10, 34)
     # the overthinker: holds the ball forever, thinks, finally sits down
     sit = ss(dur - 7.5, dur - 6.3, t)
+    thoughts = S["thoughts"]
     hold = lambda sh: dict(elb0=(sh[0] + 50, sh[1] + 70), hand0=(sh[0] + 105, sh[1] + 60),
                            elb1=(sh[0] + 40, sh[1] + 80), hand1=(sh[0] + 95, sh[1] + 75))
     PL = blend(walk(0, amp=0, arms=hold), sit_floor(), sit)
-    jl = draw(cr, PL, P_L, G1, scale=0.95, col=mixc(WHITE, GRAY, ss(10, dur - 6, t)), face=dict(brow=-5, mouth=-4))
+    m_l = "anxious" if any(beat(t, 4.2 + i * ((dur - 12) / len(thoughts)), 6.8 + i * ((dur - 12) / len(thoughts))) > 0.2 for i in range(len(thoughts))) else "doubt"
+    if swish > 0.2 and t > 8: m_l = "envy"
+    if sit > 0.3: m_l = "crying"
+    jl = draw(cr, PL, P_L, G1, scale=0.95, col=mixc(WHITE, GRAY, ss(10, dur - 6, t)), face=emo(m_l, t))
     hb = jl["hand0"]
     ball(cr, lerp(hb[0] + 10, P_L + 190, sit), lerp(hb[1] - 5, G1 - 34, sit), 34)
     # thought dots + bubbles
-    thoughts = S["thoughts"]
     for i, th in enumerate(thoughts):
         t0 = 4.2 + i * ((dur - 12) / len(thoughts))
         a = beat(t, t0, t0 + 2.6)
@@ -241,20 +254,7 @@ def blindfold(cr, j, s, a, off=0.0):
 
 def scene_crowd(cr, t):
     dur = S["dur"]
-    lg = cairo.LinearGradient(0, 0, 0, H)
-    lg.add_color_stop_rgb(0, *hexc("#1a2236")); lg.add_color_stop_rgb(0.6, *hexc("#3a4258")); lg.add_color_stop_rgb(1, *hexc("#0c0f18"))
-    cr.set_source(lg); cr.paint()
-    r = random.Random(4)
-    for i in range(14):  # city skyline in the fog
-        bx, bw, bh = r.uniform(-50, 1050), r.uniform(70, 160), r.uniform(250, 700)
-        cr.set_source_rgba(0.12, 0.14, 0.2, 0.55); cr.rectangle(bx, G2 - 180 - bh, bw, bh + 200); cr.fill()
-        for k in range(int(bh / 60)):
-            cr.set_source_rgba(1, 0.85, 0.5, 0.10); cr.rectangle(bx + 14, G2 - 160 - bh + k * 60, bw - 28, 8); cr.fill()
-    # roof
-    cr.set_source_rgb(*hexc("#20242f")); cr.rectangle(0, G2, EDGE, H - G2); cr.fill()
-    cr.set_source_rgb(*hexc("#2c3140")); cr.rectangle(0, G2, EDGE, 26); cr.fill()
-    for x in range(0, EDGE, 46):  # hazard edge strip
-        cr.set_source_rgba(1, 0.8, 0.2, 0.35); cr.rectangle(EDGE - 18, G2 + x * 0, 18, 26); cr.fill()
+    backdrops.draw(cr, S.get("setting", "rooftop"), t, G2)
     # fog beyond the edge
     fg = cairo.LinearGradient(EDGE - 120, 0, W, 0)
     fg.add_color_stop_rgba(0, 0.55, 0.6, 0.7, 0); fg.add_color_stop_rgba(1, 0.55, 0.6, 0.7, 0.85)
@@ -309,8 +309,13 @@ def scene_crowd(cr, t):
                                                     elb1=(sh[0], sh[1] + 85), hand1=(sh[0], sh[1] + 165)))
         free = ss(tf, tf + 1.0, t)
         col = mixc(GRAY, WHITE, free)
+        if t < tf: mood = "calm"
+        elif t < tf + 1.6: mood = "surprised"
+        elif t < tf + 5.5: mood = "anxious" if who == "hero" else "surprised"
+        elif t < t_go: mood = "smile"
+        else: mood = "joy"
         j2 = draw(cr, P, x, gy, scale=sc, mirror=turn > 0.5 and not (who == "hero" and tf + 1.8 < t < t_go and x <= xwait + 1),
-                  col=col, face=dict(brow=3, mouth=3 * free), alpha=aa)
+                  col=col, face=emo(mood, t), alpha=aa)
         if who == "hero" and tf + 1.8 < t < t_go and x <= xwait + 1:
             pass
         if t < tf + 0.9:
@@ -402,7 +407,11 @@ def scene_alarm(cr, t):
     walk_out = max(0.0, lt - 3.4) if D else 0
     you_x = min(930, 460 + 130 * walk_out)
     gone = ss(890, 930, you_x)
-    face_you = dict(brow=3 if D else -5, mouth=3 if D else -4)
+    if not D:
+        face_you = emo("anxious" if lt < 2.2 else ("frustrated" if lt < 4.0 else "sad"), t)
+        if day == rounds[1][1] and lt > 3.5: face_you = emo("crying", t)
+    else:
+        face_you = emo("doubt" if lt < 2.4 else ("proud" if lt < 4.5 else "joy"), t)
     if up < 0.05:   # asleep under the blanket
         lying(cr, 520, BED_TOP + 8, 0.78, WHITE, dict(brow=-4, mouth=-4))
         cr.set_source_rgba(*hexc("#9f9de0"), 1); cr.rectangle(250, BED_TOP - 40, 330, 120); cr.fill()
@@ -423,7 +432,7 @@ def scene_alarm(cr, t):
     arms = lambda sh: dict(elb0=(sh[0] - 80, sh[1] + 40), hand0=(sh[0] - 150 - 50 * pull, sh[1] + 40),
                            elb1=(sh[0] - 70, sh[1] + 55), hand1=(sh[0] - 140 - 50 * pull, sh[1] + 60))
     jc = draw(cr, walk(0, amp=0, arms=arms), 680 - 60 * pull, G3, scale=c_sc, mirror=True, col=PURPLE,
-              face=dict(brow=-2, mouth=5), alpha=c_a)
+              face=emo("smug" if not D else ("angry" if lt < 4.5 else "sad"), t), alpha=c_a)
     spot(cr, jc["hand0"][0], jc["hand0"][1], 90, 0.35 * pull * c_a, PURPLE)
     lab(cr, jc["head"][0], jc["head"][1] - 75, S["names"][0], PURPLE, c_a * ss(0.4, 1.0, t), 44)
     # DISCIPLINE: waits by the door, holds out a hand
@@ -431,7 +440,8 @@ def scene_alarm(cr, t):
     offer = ss(1.4, 2.2, lt)
     arms2 = lambda sh: dict(elb0=(sh[0] - 60, sh[1] + 60), hand0=(sh[0] - 90 - 40 * offer, sh[1] + 100 - 50 * offer),
                             elb1=(sh[0] + 10, sh[1] + 85), hand1=(sh[0] + 20, sh[1] + 165))
-    jd = draw(cr, walk(0, amp=0, arms=arms2), 960, G3, scale=0.85, mirror=True, col=WHITE, face=dict(brow=3, mouth=1), alpha=1 - leave)
+    jd = draw(cr, walk(0, amp=0, arms=arms2), 960, G3, scale=0.85, mirror=True, col=WHITE,
+              face=emo("joy" if D and lt > 3.4 else ("sad" if not D and lt > 4.0 else "calm"), t), alpha=1 - leave)
     hx, hy = jd["head"]
     cr.set_source_rgba(*CYAN, 1 - leave); cr.rectangle(hx - 36, hy - 26, 72, 13); cr.fill()
     lab(cr, hx - 20, hy - 140, S["names"][1], CYAN, ss(0.4, 1.0, t) * (1 - leave), 44)

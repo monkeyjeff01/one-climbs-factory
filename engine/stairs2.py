@@ -4,6 +4,7 @@ Fates: win | burnout (bleeds, collapses) | quit (sits down) | phone (stops, star
 """
 import json, math, sys, os, subprocess
 import numpy as np, cv2, cairocffi as cairo
+from hands import emo
 from stairs import (FW, FH, FPS, W, H, DEP, N, build_bg, proj, tread, walk_pose, ik, draw_figure,
                     label, text_block, hexrgb, clamp, smooth, lerp)
 
@@ -169,7 +170,8 @@ def render(cfg, out_dir, stills=None):
         for ci in sorted(range(len(chars)), key=lambda j: -chars[j]["lane"]):
             ch = chars[ci]; fate = ch["fate"]; te = ch.get("t_event", 99)
             col = hexrgb(ch.get("color", "#f4f4f2")); a = 1.0; wounds = []
-            face = {'brow': 3, 'mouth': 0}
+            face = emo('calm' if t < T * 0.6 else 'smile', t)
+            if fate == 'win' and ch['track'][i] >= N: face = emo('joy', t)
             mode, w, lean, swing = "walk", 0.0, ch.get("lean", 0.12), ch.get("swing", 0.55)
             if fate == "burnout":
                 hurt = smooth((t - ch["t_wound"]) / (te - ch["t_wound"]))
@@ -177,28 +179,29 @@ def render(cfg, out_dir, stills=None):
                 wounds = [(sg, u, off, 22 * smooth((t - ts) / 1.2) + 4 * math.sin(t * 3 + u * 9), size)
                           for (ts, sg, u, off, size) in ch["wounds"] if t > ts]
                 mode, w = "collapse", smooth((t - te) / 1.1); lean = lean + 0.2 * hurt; swing *= (1 - hurt * .6)
-                face = {'brow': 6 + 4 * hurt, 'mouth': 4 * hurt, 'sweat': hurt}
+                face = emo('anxious' if hurt < 0.5 else ('despair' if t > te else 'tired'), t)
             elif fate == "relapse":
                 hurt = smooth((t - ch["t_wound"]) / (te - ch["t_wound"]))
                 col = tuple(lerp(v, g, hurt * .35) for v, g in zip(col, (0.75, 0.66, 0.66)))
                 wounds = [(sg, u, off, 22 * smooth((t - ts) / 1.2) + 4 * math.sin(t * 3 + u * 9), size)
                           for (ts, sg, u, off, size) in ch["wounds"] if t > ts]
                 mode, w = "collapse", fallw(ch, t); lean = lean + 0.2 * hurt; swing *= (1 - hurt * .5)
-                face = {'brow': 6 + 4 * hurt, 'mouth': 4 * hurt, 'sweat': hurt}
+                face = emo('anxious' if hurt < 0.5 else ('despair' if t > te else 'tired'), t)
             elif fate == "obsessed":
                 hurt = smooth((t - ch["t_wound"]) / (T * 0.75 - ch["t_wound"]))
                 col = tuple(lerp(v, g, hurt * .3) for v, g in zip(col, (0.78, 0.66, 0.66)))
                 wounds = [(sg, u, off, 22 * smooth((t - ts) / 1.2) + 4 * math.sin(t * 3 + u * 9), size)
                           for (ts, sg, u, off, size) in ch["wounds"] if t > ts]
                 mode, w = "collapse", fallw(ch, t); lean = lean + 0.25 * hurt; swing *= (1 - hurt * .4)
-                face = {'brow': 8 + 4 * hurt, 'mouth': 2 * hurt, 'sweat': 0.4 + 0.6 * hurt}
+                face = emo('crying' if w > 0.3 else ('angry' if hurt > 0.5 else 'frustrated'), t)
+                if ch['track'][i] >= N: face = emo('proud', t)
             elif fate == "lag":
                 slow = smooth(t / te); lean = lean + 0.25 * slow; swing *= (1 - 0.6 * slow)
-                face = {'brow': -4 * slow, 'mouth': 3 * slow}
+                face = emo('tired' if slow > 0.4 else 'doubt', t)
             elif fate == "quit":
-                mode, w = "sit", smooth((t - te - 0.5) / 1.0); face = {'brow': -4 * w, 'mouth': 3 * w}
+                mode, w = "sit", smooth((t - te - 0.5) / 1.0); face = emo('joy' if t < te - 0.5 else ('sad' if t < te + 4 else 'envy'), t)
             elif fate == "phone":
-                mode, w = "phone", smooth((t - te - 0.3) / 0.8); face = {'brow': -2 * w, 'mouth': -2 * w}
+                mode, w = "phone", smooth((t - te - 0.3) / 0.8); face = emo('love' if w > 0.5 else 'smile', t)
             if fate not in ("win", "lag", "obsessed"): a = 1 - 0.45 * smooth((t - te - 1.5) / 2)
             P = points(ch["track"][i], ch["lane"], cam, lean, swing, mode, w)
             sc = cam[2]; hx, hy = P['hip']

@@ -150,15 +150,78 @@ def draw_figure(c, P, body, col, lean, face, swing, wounds, alpha):
     ex, ey = hx + 17, hy - 4
     c.set_source_rgba(0.95, 0.55, 0.55, alpha * 0.22)
     c.arc(hx + 14, hy + 12, 8, 0, 2 * math.pi); c.fill()
-    c.set_source_rgba(0.08, 0.08, 0.1, alpha)
-    c.arc(ex, ey, 5.5, 0, 2 * math.pi); c.fill()
-    c.set_source_rgba(1, 1, 1, alpha * 0.9)
-    c.arc(ex + 1.8, ey - 2, 1.8, 0, 2 * math.pi); c.fill()
-    c.set_source_rgba(0.08, 0.08, 0.1, alpha)
     c.set_line_width(4.5); c.set_line_cap(cairo.LINE_CAP_ROUND)
+    if face.get('happy', 0) > 0.5:   # closed happy eye  ^
+        c.set_source_rgba(0.08, 0.08, 0.1, alpha)
+        c.move_to(ex - 7, ey + 2); c.line_to(ex, ey - 5); c.line_to(ex + 7, ey + 2); c.stroke()
+    else:
+        er = 5.5 * (1 + 0.45 * face.get('wide', 0))
+        c.set_source_rgba(0.08, 0.08, 0.1, alpha)
+        c.arc(ex, ey, er, 0, 2 * math.pi); c.fill()
+        c.set_source_rgba(1, 1, 1, alpha * 0.9)
+        c.arc(ex + 1.8, ey - 2, 1.8, 0, 2 * math.pi); c.fill()
+        if face.get('side', 0) > 0:   # envious side-eye: heavy lid
+            c.set_source_rgba(*col, alpha); c.rectangle(ex - 9, ey - 10, 18, 7 * face['side']); c.fill()
+    c.set_source_rgba(0.08, 0.08, 0.1, alpha)
     tilt = face['brow']
     c.move_to(ex - 13, ey - 12 - tilt); c.line_to(ex + 10, ey - 12 + tilt); c.stroke()
-    c.move_to(hx + 8, hy + 20); c.line_to(hx + 24, hy + 20 + face['mouth']); c.stroke()
+    if 'smile' in face:   # curved mouth: +1 big smile, -1 deep frown; 'open' opens it
+        k = face['smile']; mx, my = hx + 16, hy + 21
+        c.move_to(mx - 12, my - 4 * k); c.curve_to(mx - 4, my + 9 * k, mx + 6, my + 9 * k, mx + 13, my - 4 * k)
+        if face.get('open', 0) > 0:
+            c.close_path(); c.fill_preserve()
+        c.stroke()
+    else:
+        c.move_to(hx + 8, hy + 20); c.line_to(hx + 24, hy + 20 + face['mouth']); c.stroke()
+    tt = face.get('t', 0.0)
+    if face.get('tears', 0) > 0:      # streams down the cheek + falling drops
+        ta = alpha * min(1, face['tears'])
+        c.set_source_rgba(0.45, 0.75, 1, ta); c.set_line_width(5)
+        c.move_to(ex - 2, ey + 6); c.curve_to(ex - 4, ey + 16, ex - 1, ey + 26, ex - 3, ey + 36); c.stroke()
+        for k in range(2):
+            u = (tt * 1.6 + k * 0.5) % 1
+            c.arc(ex - 3, ey + 38 + u * 60, 4.5 * (1 - 0.4 * u), 0, 2 * math.pi); c.fill()
+    sym = face.get('sym'); sa = alpha * face.get('sym_a', 1.0)
+    if sym and sa > 0:
+        sx, sy = hx + 46, hy - 50
+        c.set_line_width(5); c.set_line_cap(cairo.LINE_CAP_ROUND)
+        if sym == 'anger':       # pulsing cross-vein
+            k = 1 + 0.15 * math.sin(tt * 12)
+            c.set_source_rgba(0.95, 0.2, 0.2, sa)
+            for a_ in (0.3, 1.87, 3.44, 5.0):
+                c.move_to(sx + 6 * k * math.cos(a_), sy + 6 * k * math.sin(a_)); c.line_to(sx + 16 * k * math.cos(a_ + 0.4), sy + 16 * k * math.sin(a_ + 0.4)); c.stroke()
+        elif sym == 'anxiety':   # jittery lines + sweat drops
+            c.set_source_rgba(0.55, 0.8, 1, sa)
+            for k in range(3):
+                j = math.sin(tt * 30 + k) * 3
+                c.move_to(sx - 8 + k * 12 + j, sy + 4); c.line_to(sx - 2 + k * 12 + j, sy - 16); c.stroke()
+            c.arc(hx - 34, hy - 10 + (tt * 40) % 30, 6, 0, 2 * math.pi); c.fill()
+        elif sym == 'joy':       # sparkles
+            c.set_source_rgba(1, 0.85, 0.3, sa)
+            for k, (dx, dy) in enumerate(((0, 0), (26, 18), (-10, 30))):
+                r_ = 9 * (0.6 + 0.4 * math.sin(tt * 8 + k * 2))
+                c.move_to(sx + dx - r_, sy + dy); c.line_to(sx + dx + r_, sy + dy); c.move_to(sx + dx, sy + dy - r_); c.line_to(sx + dx, sy + dy + r_); c.stroke()
+        elif sym == 'despair':   # rain cloud over the head
+            cx_, cy_ = hx, hy - 95
+            c.set_source_rgba(0.35, 0.38, 0.45, sa)
+            for dx, r_ in ((-22, 18), (0, 24), (22, 18)):
+                c.arc(cx_ + dx, cy_, r_, 0, 2 * math.pi); c.fill()
+            c.set_source_rgba(0.45, 0.7, 1, sa); c.set_line_width(3)
+            for k in range(4):
+                u = (tt * 2 + k * 0.25) % 1
+                c.move_to(cx_ - 24 + k * 16, cy_ + 20 + u * 40); c.line_to(cx_ - 26 + k * 16, cy_ + 30 + u * 40); c.stroke()
+        elif sym == 'envy':      # green swirl
+            c.set_source_rgba(0.35, 0.85, 0.35, sa); c.set_line_width(4)
+            for k in range(3):
+                c.arc(sx + k * 10, sy - k * 8, 6 + k * 3, tt * 4 + k, tt * 4 + k + 4.5); c.stroke()
+        elif sym == 'love':
+            c.set_source_rgba(1, 0.4, 0.55, sa)
+            c.save(); c.translate(sx, sy - 10 * ((tt * 0.8) % 1)); c.scale(1.4, 1.4)
+            c.move_to(0, 6); c.curve_to(-14, -4, -8, -16, 0, -8); c.curve_to(8, -16, 14, -4, 0, 6); c.fill(); c.restore()
+        elif sym == 'question':
+            label(c, sx, sy, "?", (1, 1, 1), sa, 46)
+        elif sym == 'alert':
+            label(c, sx, sy, "!", (1, 0.85, 0.3), sa, 50)
     if face.get('sweat'):
         c.set_source_rgba(.6, .8, 1, alpha * face['sweat'])
         c.arc(hx - 18, hy - 12, 5, 0, 2 * math.pi); c.fill()

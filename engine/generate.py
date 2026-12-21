@@ -450,10 +450,12 @@ def make_tale(kind, seed, history=()):
          "seed": r.randrange(10 ** 6)}
     if kind == "shot":
         dur = 30.0
+        T["setting"] = r.choice(["court", "court", "gym", "park", "park_night", "street", "beach"])
         T.update(thoughts=r.choice(D["thoughts"]), days=r.choice([30, 60, 100]), accent="#ffcf5a",
                  caps=[(6.0, 9.0, D["caps"][0][0]), (13.5, 16.8, D["caps"][1][0])])
     elif kind == "crowd":
         dur = 30.0
+        T["setting"] = r.choice(["rooftop", "street", "park", "park_night", "club", "office", "beach"])
         tf = round(r.uniform(6.0, 7.5), 1)
         T.update(t_free=tf, accent="#ff5a6e",
                  caps=[(tf + 0.5, tf + 3.6, D["caps"][0][0]), (tf + 3.9, tf + 6.8, D["caps"][1][0]), (tf + 7.2, tf + 10.6, D["caps"][2][0])])
@@ -467,4 +469,71 @@ def make_tale(kind, seed, history=()):
            "hook": [h.strip(".") for h in T["hook"]], "ending": T["end"] + [T["q"]],
            "music": r.choice(["epic", "hope", "dark"]), "key": key}
     cfg["title"] = f"{T['names'][0].title().replace(chr(34), '')} vs {T['names'][1].title().replace(chr(34), '')} {D['emoji']} #shorts"
+    return cfg
+
+
+# ---------------------------------------------------------------- JOURNEY stories (journey.py): marathon / mountain / bike
+J_ACT = {
+    "marathon": dict(marks=["KM 10", "KM 21", "KM 30", "KM 42"], unit="KM", emoji="🏃",
+                     hooks=[["42 kilometers.", "Who finishes?"], ["Same race.", "Different mindset."], ["Everyone starts fast.", "Few finish."]]),
+    "mountain": dict(marks=["1000 m", "2000 m", "3000 m", "SUMMIT"], unit="m", emoji="🏔️",
+                     hooks=[["Same mountain.", "Who reaches the summit?"], ["The top is quiet.", "Few get there."], ["One mountain.", "Three climbers."]]),
+    "bike": dict(marks=["KM 20", "KM 50", "KM 80", "KM 100"], unit="KM", emoji="🚴",
+                 hooks=[["100 km race.", "Who crosses the line?"], ["Same bike.", "Different legs."], ["Fast start.", "Or strong finish?"]]),
+}
+J_STEADY = ["DISCIPLINE", "CONSISTENCY", "PATIENCE", "HABITS"]
+J_OTHERS = {"sprint": ["MOTIVATION", "HYPE", "EGO", "TALENT"], "quit": ["EXCUSES", "DOUBT", "FEAR", "LAZINESS"],
+            "phone": ["DISTRACTION", "SOCIAL MEDIA"], "fall": ["COMEBACK", "RESILIENCE"]}
+J_COL = {"sprint": "#ffd34d", "quit": "#9aa3ad", "phone": "#6fc3ff", "fall": "#ff9f43"}
+J_MID = {"sprint": "{m}: {n} burned out.", "quit": "{m}: {n} gave up.", "phone": "{m}: {n} stopped to scroll.",
+         "fall": "{m}: {n} fell... and got back up."}
+J_ENDS = [["Fast starts are easy.", "Finishing is rare."], ["It's not about speed.", "It's about not stopping."],
+          ["Slow is fine.", "Stopping is not."], ["The finish line doesn't care", "how fast you started."]]
+J_QS = ["Which one are you? 👇", "Where did you stop last time? 👇", "Be honest: 1, 2 or 3? 👇"]
+
+
+def make_journey(seed, history=()):
+    r = random.Random(f"journey-{seed}")
+    for _ in range(30):
+        act = r.choice(sorted(J_ACT))
+        fates = r.sample(["sprint", "quit", "phone", "fall"], r.choice([1, 2]))
+        st = r.choice(J_STEADY)
+        key = f"journey|{act}|{st}|{'-'.join(sorted(fates))}"
+        if key not in history: break
+    A = J_ACT[act]
+    dur = 30.0
+    L = 6000.0
+    v = round(L / (dur - 6.8), 1)
+    chars = [{"name": st, "fate": "steady", "speed": v, "label": "#ffffff", "depth": 0, "bike": "#38d6e6"}]
+    mids = []
+    for k, f in enumerate(fates):
+        nm = r.choice(J_OTHERS[f])
+        c = {"name": nm, "fate": f, "label": J_COL[f], "depth": -40 * (k + 1), "bike": J_COL[f], "x0": 0.0}
+        if f == "sprint":
+            te = round(r.uniform(11, 14), 1)
+            c.update(speed=round(v * 1.9, 1), t_tired=round(te - 4.5, 1), t_event=te)
+        elif f == "quit":
+            te = round(r.uniform(7, 10), 1); c.update(speed=round(v * 1.15, 1), t_event=te)
+        elif f == "phone":
+            te = round(r.uniform(8.5, 12), 1); c.update(speed=round(v * 1.25, 1), t_event=te)
+        else:
+            te = round(r.uniform(9, 12), 1); c.update(speed=round(v * 1.05, 1), t_event=te)
+        chars.append(c)
+        frac = min(0.95, (te - 0.6) * c["speed"] / L if f != "sprint" else ((c["t_tired"] - 0.6) * c["speed"] + 2.0 * c["speed"]) / L)
+        mark = A["marks"][max(0, min(len(A["marks"]) - 2, int(frac * len(A["marks"])) - 1))]
+        line = J_MID[f].format(m=mark, n=nm.capitalize())
+        head, rest = line.split(": ", 1)
+        mids.append([round(te + 0.3, 1), round(te + 3.6, 1), [head, rest], ["#ffffff", J_COL[f]]])
+    mids.sort(key=lambda m: m[0])
+    for j in range(1, len(mids)):   # never overlap two captions
+        if mids[j][0] < mids[j - 1][1] + 0.3:
+            mids[j][0] = round(mids[j - 1][1] + 0.3, 1); mids[j][1] = round(mids[j][0] + 3.2, 1)
+    ei, qi, hi = r.randrange(len(J_ENDS)), r.randrange(len(J_QS)), r.randrange(len(A["hooks"]))
+    J = {"activity": act, "chars": chars, "marks": A["marks"], "hook": A["hooks"][hi], "mids": mids,
+         "end": J_ENDS[ei], "q": J_QS[qi], "accent": "#ffcf5a", "length": L}
+    names = [c["name"].title() for c in chars]
+    cfg = {"scene": "journey", "duration": dur, "journey": J, "characters": [{"name": c["name"]} for c in chars],
+           "hook": [h.strip(".") for h in J["hook"]], "ending": J_ENDS[ei] + [J_QS[qi]],
+           "music": r.choice(["epic", "hope"]), "key": key}
+    cfg["title"] = " vs ".join(names) + f" {A['emoji']} #shorts"
     return cfg
