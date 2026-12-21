@@ -52,3 +52,24 @@ def send(text, video=None):
                  {"Content-Type": "application/json"})
     except Exception as e:  # noqa: BLE001
         print("Telegram no disponible:", e)
+
+
+def send_audio(path, caption=""):
+    """Sends an audio file (voice samples). Never breaks the factory."""
+    if not _token() or not os.path.exists(path):
+        return
+    try:
+        cid = _chat_id()
+        if cid is None:
+            return
+        b = uuid.uuid4().hex
+        parts = []
+        for k, v in (("chat_id", str(cid)), ("caption", caption[:1000])):
+            parts.append(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
+        name = os.path.basename(path)
+        parts.append(f'--{b}\r\nContent-Disposition: form-data; name="audio"; filename="{name}"\r\n'
+                     f'Content-Type: audio/mpeg\r\n\r\n'.encode() + open(path, "rb").read() + b"\r\n")
+        parts.append(f"--{b}--\r\n".encode())
+        _api("sendAudio", b"".join(parts), {"Content-Type": f"multipart/form-data; boundary={b}"})
+    except Exception as e:  # noqa: BLE001
+        print("Telegram no disponible:", e)

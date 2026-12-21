@@ -1,0 +1,44 @@
+name: One Climbs - muestras de voces (Chatterbox)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: |
+            3.12
+            3.11
+      - name: Kokoro (voces de referencia)
+        uses: actions/cache@v4
+        with:
+          path: ~/kokoro
+          key: kokoro-v1.0
+      - name: Referencias
+        run: |
+          mkdir -p ~/kokoro
+          for f in kokoro-v1.0.onnx voices-v1.0.bin; do
+            [ -s ~/kokoro/$f ] || curl -sSL -o ~/kokoro/$f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f
+          done
+          python3.12 -m pip install -q numpy soundfile kokoro-onnx
+          KOKORO_DIR=$HOME/kokoro python3.12 voices/make_refs.py
+      - name: Chatterbox (CPU)
+        run: |
+          python3.11 -m pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python3.11 -m pip install -q chatterbox-tts
+      - name: Muestras
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python3.11 voices/samples.py
+      - name: Guardar muestras
+        if: always()
+        run: |
+          git config user.name "one-climbs-bot"; git config user.email "bot@users.noreply.github.com"
+          git add voices/samples voices/refs || true
+          git diff --cached --quiet || git commit -m "Muestras de voces"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 5; done
