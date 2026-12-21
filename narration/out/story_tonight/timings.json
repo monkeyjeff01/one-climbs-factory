@@ -1,0 +1,52 @@
+{
+ "voice": "default",
+ "sr": 24000,
+ "lines": [
+  {
+   "i": 0,
+   "file": "00.wav",
+   "seconds": 2.32
+  },
+  {
+   "i": 1,
+   "file": "01.wav",
+   "seconds": 1.92
+  },
+  {
+   "i": 2,
+   "file": "02.wav",
+   "seconds": 3.12
+  },
+  {
+   "i": 3,
+   "file": "03.wav",
+   "seconds": 2.72
+  },
+  {
+   "i": 4,
+   "file": "04.wav",
+   "seconds": 2.96
+  },
+  {
+   "i": 5,
+   "file": "05.wav",
+   "seconds": 2.2
+  },
+  {
+   "i": 6,
+   "file": "06.wav",
+   "seconds": 2.48
+  },
+  {
+   "i": 7,
+   "file": "07.wav",
+   "seconds": 2.28
+  },
+  {
+   "i": 8,
+   "file": "08.wav",
+   "seconds": 2.68
+  }
+ ],
+ "took_s": 239
+}
