@@ -56,5 +56,7 @@
   "daily_max": {
     "youtube": 2
   },
-  "music_track": "assets/music/triumph.mp3"
+  "music_track": "assets/music/triumph.mp3",
+  "narrator_voice": "default",
+  "narrator_note": "Voz 1 de las muestras (Chatterbox default, masculina), elegida el 21-dic"
 }
