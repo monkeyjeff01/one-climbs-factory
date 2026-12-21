@@ -1,0 +1,67 @@
+{
+ "id": "whatif_sugar",
+ "title": "What If You Quit Sugar for 30 Days? 🍩 #shorts",
+ "lines": [
+  {
+   "text": "What if you quit sugar, completely, for thirty days?",
+   "scene": "hook",
+   "setting": "kitchen",
+   "emo": "surprised",
+   "label": "30 DAYS"
+  },
+  {
+   "text": "Day one. I didn't realize sugar was in everything.",
+   "scene": "talk",
+   "setting": "kitchen",
+   "emo": "surprised",
+   "label": "DAY 1"
+  },
+  {
+   "text": "Day three. Headache. Bad mood. I wanted a donut so badly.",
+   "scene": "sad",
+   "setting": "kitchen",
+   "emo": "angry",
+   "label": "DAY 3"
+  },
+  {
+   "text": "My friends ate cake right in front of me.",
+   "scene": "crowd",
+   "setting": "kitchen",
+   "emo": "envy"
+  },
+  {
+   "text": "Week two. The cravings got quieter.",
+   "scene": "walk",
+   "setting": "park",
+   "emo": "calm",
+   "label": "WEEK 2"
+  },
+  {
+   "text": "Fruit started tasting sweet again. Like, really sweet.",
+   "scene": "talk",
+   "setting": "kitchen",
+   "emo": "joy"
+  },
+  {
+   "text": "My energy stopped crashing every afternoon.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "proud",
+   "label": "DAY 21"
+  },
+  {
+   "text": "Day thirty. I didn't miss it the way I thought I would.",
+   "scene": "summit",
+   "setting": "rooftop",
+   "emo": "joy",
+   "label": "DAY 30"
+  },
+  {
+   "text": "The hardest part of change is the first week. Get through it.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "proud"
+  }
+ ],
+ "cta": "Could you quit sugar for 30 days? 👇"
+}

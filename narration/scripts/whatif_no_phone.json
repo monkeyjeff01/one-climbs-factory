@@ -1,0 +1,66 @@
+{
+ "id": "whatif_no_phone",
+ "title": "What If You Quit Your Phone for 30 Days? 📵 #shorts",
+ "lines": [
+  {
+   "text": "What if you put your phone in a drawer, for thirty days?",
+   "scene": "hook",
+   "setting": "bedroom",
+   "emo": "surprised",
+   "label": "30 DAYS"
+  },
+  {
+   "text": "Day one. I reached for it forty times before lunch.",
+   "scene": "phone",
+   "setting": "office",
+   "emo": "anxious",
+   "label": "DAY 1"
+  },
+  {
+   "text": "Every notification I couldn't see felt like an emergency.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "anxious"
+  },
+  {
+   "text": "By day five, the silence got loud. And then, it got peaceful.",
+   "scene": "talk",
+   "setting": "park",
+   "emo": "doubt",
+   "label": "DAY 5"
+  },
+  {
+   "text": "I started noticing things. The sky. People's faces. My own thoughts.",
+   "scene": "walk",
+   "setting": "park",
+   "emo": "smile"
+  },
+  {
+   "text": "Day fifteen. I finished a book. A whole book.",
+   "scene": "read",
+   "setting": "bedroom",
+   "emo": "proud",
+   "label": "DAY 15"
+  },
+  {
+   "text": "My friends thought I was gone. I was just finally here.",
+   "scene": "friends",
+   "setting": "street",
+   "emo": "smile"
+  },
+  {
+   "text": "Day thirty. I got my phone back, and I didn't want it.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "surprised",
+   "label": "DAY 30"
+  },
+  {
+   "text": "Your attention is your life. Spend it on purpose.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "proud"
+  }
+ ],
+ "cta": "Could you do 30 days? 👇"
+}

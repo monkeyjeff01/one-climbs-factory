@@ -1,0 +1,66 @@
+{
+ "id": "whatif_grateful",
+ "title": "What If You Wrote 3 Things You're Grateful For Every Night? 🙏 #shorts",
+ "lines": [
+  {
+   "text": "What if every night, you wrote down three things you're grateful for?",
+   "scene": "hook",
+   "setting": "bedroom",
+   "emo": "surprised",
+   "label": "3 THINGS"
+  },
+  {
+   "text": "Night one. I couldn't think of anything. My day was bad.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "sad",
+   "label": "NIGHT 1"
+  },
+  {
+   "text": "So I wrote small things. Hot coffee. A song. A text from my mom.",
+   "scene": "read",
+   "setting": "kitchen",
+   "emo": "smile"
+  },
+  {
+   "text": "Night ten. I caught myself looking for good things during the day.",
+   "scene": "walk",
+   "setting": "street",
+   "emo": "surprised",
+   "label": "NIGHT 10"
+  },
+  {
+   "text": "Problems didn't disappear. But they stopped being the whole story.",
+   "scene": "talk",
+   "setting": "park",
+   "emo": "calm"
+  },
+  {
+   "text": "Month two. My friends said I complained less.",
+   "scene": "friends",
+   "setting": "street",
+   "emo": "smile",
+   "label": "MONTH 2"
+  },
+  {
+   "text": "Three lines a night. That's all it took.",
+   "scene": "read",
+   "setting": "bedroom",
+   "emo": "proud"
+  },
+  {
+   "text": "Night one hundred. Same life. Brighter eyes.",
+   "scene": "summit",
+   "setting": "rooftop",
+   "emo": "joy",
+   "label": "NIGHT 100"
+  },
+  {
+   "text": "You see more of what you look for. Look for the good.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "love"
+  }
+ ],
+ "cta": "Comment 3 things you're grateful for 👇"
+}

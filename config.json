@@ -41,7 +41,8 @@
     "tale_alarm": 0.07,
     "tale_support": 0.08,
     "tale_ring": 0.07,
-    "journey": 0.12
+    "journey": 0.12,
+    "narrated": 0.2
   },
   "factory_name": "One Climbs",
   "factory_emoji": "🪜",

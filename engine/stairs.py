@@ -138,8 +138,12 @@ def draw_figure(c, P, body, col, lean, face, swing, wounds, alpha):
     capsule(segs_back[0], LW, shade); capsule(segs_back[1], LW - 4, shade)
     capsule([P['hip'], P['sh']], 52, col)
     capsule(segs_front[0], LW, col)
-    # head
+    # head (cartoon stories draw it bigger: face['head_scale'])
     hx, hy = P['head']; r = 40
+    hsc = face.get('head_scale', 1.0)
+    c.save()
+    if hsc != 1.0:
+        c.translate(hx, hy - r * (hsc - 1) * 0.9); c.scale(hsc, hsc); c.translate(-hx, -hy)
     c.arc(hx, hy, r + 4.5, 0, 2 * math.pi); c.set_source_rgba(0, 0, 0, alpha); c.fill()
     hg = cairo.RadialGradient(hx - r * 0.35, hy - r * 0.4, r * 0.1, hx, hy, r * 1.05)
     hg.add_color_stop_rgba(0, *(min(1, v * 1.08 + 0.05) for v in col), alpha)
@@ -151,7 +155,10 @@ def draw_figure(c, P, body, col, lean, face, swing, wounds, alpha):
     c.set_source_rgba(0.95, 0.55, 0.55, alpha * 0.22)
     c.arc(hx + 14, hy + 12, 8, 0, 2 * math.pi); c.fill()
     c.set_line_width(4.5); c.set_line_cap(cairo.LINE_CAP_ROUND)
-    if face.get('happy', 0) > 0.5:   # closed happy eye  ^
+    if face.get('blink', 0) > 0.5:   # blink: a closed lid
+        c.set_source_rgba(0.08, 0.08, 0.1, alpha)
+        c.move_to(ex - 7, ey); c.line_to(ex + 7, ey); c.stroke()
+    elif face.get('happy', 0) > 0.5:   # closed happy eye  ^
         c.set_source_rgba(0.08, 0.08, 0.1, alpha)
         c.move_to(ex - 7, ey + 2); c.line_to(ex, ey - 5); c.line_to(ex + 7, ey + 2); c.stroke()
     else:
@@ -165,7 +172,15 @@ def draw_figure(c, P, body, col, lean, face, swing, wounds, alpha):
     c.set_source_rgba(0.08, 0.08, 0.1, alpha)
     tilt = face['brow']
     c.move_to(ex - 13, ey - 12 - tilt); c.line_to(ex + 10, ey - 12 + tilt); c.stroke()
-    if 'smile' in face:   # curved mouth: +1 big smile, -1 deep frown; 'open' opens it
+    if face.get('talk', 0) > 0.06:   # talking: the mouth opens with the voice
+        k = min(1.0, face['talk']); mx, my = hx + 17, hy + 22
+        c.save(); c.translate(mx, my); c.scale(1.0, 0.25 + 0.95 * k)
+        c.arc(0, 0, 10, 0, 2 * math.pi); c.restore()
+        c.set_source_rgba(0.25, 0.04, 0.06, alpha); c.fill()
+        c.save(); c.translate(mx, my + 5 * k); c.scale(1.0, 0.35 * k + 0.05)
+        c.arc(0, 0, 6, 0, math.pi); c.restore()
+        c.set_source_rgba(0.95, 0.45, 0.5, alpha); c.fill()
+    elif 'smile' in face:   # curved mouth: +1 big smile, -1 deep frown; 'open' opens it
         k = face['smile']; mx, my = hx + 16, hy + 21
         c.move_to(mx - 12, my - 4 * k); c.curve_to(mx - 4, my + 9 * k, mx + 6, my + 9 * k, mx + 13, my - 4 * k)
         if face.get('open', 0) > 0:
@@ -225,6 +240,7 @@ def draw_figure(c, P, body, col, lean, face, swing, wounds, alpha):
     if face.get('sweat'):
         c.set_source_rgba(.6, .8, 1, alpha * face['sweat'])
         c.arc(hx - 18, hy - 12, 5, 0, 2 * math.pi); c.fill()
+    c.restore()
     # wounds: slashes with drips, anchored along body segments
     for (seg, u, off, drip, size) in wounds:
         a, b = {'torso': (P['hip'], P['sh']), 'leg': (P['hip'], P['knee0']), 'shin': (P['knee0'], P['foot0']),

@@ -59,6 +59,8 @@ REFLECTIONS = {
                   "Motivation starts. Obsession pays. Discipline arrives.", "Choose the climb you can repeat tomorrow."],
     "stone": ["Progress is invisible until the day it isn't.", "The rock doesn't split on the last hit. It splits from all of them.",
               "Most people quit at 99. Be the one who swings at 100.", "No results yet doesn't mean no progress."],
+    "narrated": ["Small steps, every day. That's the whole secret.", "You don't need a new life. You need a new habit.",
+                 "Start before you feel ready.", "Consistency beats intensity."],
     "any": ["Small choices, repeated, become your life.", "Your future self is watching what you do today.",
             "Nobody is behind. Some people just haven't started.", "Progress is quiet. Results are loud.",
             "You don't need a new year. You need a new habit."],
@@ -77,7 +79,7 @@ def texts(cfg):
     scene = cfg.get("scene", "stairs")
     own = REFLECTIONS.get(scene, [])
     refl = r.choice(own if own and r.random() < 0.75 else REFLECTIONS["any"])
-    cta = q + " 👇" if r.random() < 0.4 else r.choice(CTAS)
+    cta = q + " 👇" if scene == "narrated" or r.random() < 0.4 else r.choice(CTAS)
     line = r.choice(CHANNEL_LINES)
     title = cfg["title"].replace(" #shorts", "")
     yt_parts = [[hook, refl, cta, line], [refl, hook, cta, line], [hook, cta, refl, line]][r.randrange(3)]
@@ -106,7 +108,8 @@ def _main():
         head = str(k).split("|")[0]
         return head if head in scenes else ("story" if head == "story" else "stairs")
     recent = {scene_of(k) for k in hist[-3:]}
-    pool = {n: w for n, w in scenes.items() if n not in recent} or scenes
+    ready = narrated_ready(hist)
+    pool = {n: w for n, w in scenes.items() if n not in recent and (n != "narrated" or ready)} or scenes
     pick = generate.random.Random(f"scene-{seed}").random() * sum(pool.values())
     acc, scene = 0.0, next(iter(pool))
     for name, w in pool.items():
@@ -132,6 +135,8 @@ def _main():
         cfg = generate.make_obsession(seed, set(hist[-60:]))
     elif scene == "journey":
         cfg = generate.make_journey(seed, set(hist[-60:]))
+    elif scene == "narrated" and ready:
+        cfg = make_narrated(generate.random.Random(f"narr-{seed}").choice(ready))
     elif scene.startswith("tale_"):
         cfg = generate.make_tale(scene[5:], seed, set(hist[-60:]))
     else:
@@ -141,6 +146,50 @@ def _main():
     json.dump(cfg, open(ep, "w"), indent=1)
     print("Episodio:", cfg["title"], f"({cfg['duration']} s)")
 
+    final = os.path.join(ROOT, "out", "one_climbs.mp4")
+    if cfg.get("scene") == "narrated":
+        render_narrated(cfg, final)
+    else:
+        render_scene(cfg, seed, final, ep)
+    hist.append(cfg["key"]); json.dump(hist[-500:], open(HIST, "w"))
+    if a.no_publish:
+        return
+    publish(cfg, final, a)
+
+
+def narrated_ready(hist):
+    """Narrated stories whose voice is already made (narration/out/<id>/timings.json) and that were never published."""
+    used = {k.split("|")[1] for k in hist if str(k).startswith("narrated|")}
+    sd = os.path.join(ROOT, "narration", "scripts")
+    return sorted(f[:-5] for f in os.listdir(sd) if f.endswith(".json") and f[:-5] not in used
+                  and os.path.exists(os.path.join(ROOT, "narration", "out", f[:-5], "timings.json")))
+
+
+def make_narrated(sid):
+    s = json.load(open(os.path.join(ROOT, "narration", "scripts", f"{sid}.json")))
+    secs = sum(l["seconds"] for l in json.load(open(os.path.join(ROOT, "narration", "out", sid, "timings.json")))["lines"])
+    return {"scene": "narrated", "key": f"narrated|{sid}", "id": sid, "title": s["title"],
+            "hook": [s["lines"][0]["text"]], "ending": [s["cta"].replace(" 👇", "").replace(" ❤️", "")],
+            "characters": [{"name": "What If"}, {"name": "Motivation"}],
+            "duration": round(secs / 0.9 + 0.35 * len(s["lines"]) + 3, 1)}
+
+
+def render_narrated(cfg, final):
+    """Chatterbox WAVs (float) -> 16-bit, a bit slower (the default voice talks fast) -> cartoon with a talking mouth."""
+    src = os.path.join(ROOT, "narration", "out", cfg["id"])
+    tmp = os.path.join(ROOT, "out", "narr")
+    os.makedirs(tmp, exist_ok=True)
+    for f in sorted(os.listdir(src)):
+        if f.endswith(".wav"):
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(src, f), "-af", "atempo=0.9",
+                            "-ar", "24000", "-ac", "1", "-sample_fmt", "s16", os.path.join(tmp, f)], check=True)
+    track = os.path.join(ROOT, CFG["music_track"]) if CFG.get("music_track") else ""
+    subprocess.run([sys.executable, "narrated.py", os.path.join(ROOT, "narration", "scripts", f"{cfg['id']}.json"), tmp, final]
+                   + ([track] if track and os.path.exists(track) else []), cwd=ENGINE, check=True)
+    print("Video listo:", final, os.path.getsize(final) // 1024, "KB")
+
+
+def render_scene(cfg, seed, final, ep):
     work = os.path.join(ROOT, "out", "render")
     script = {"bridge": "bridge.py", "ladder": "ladder.py", "boats": "boats.py", "karma": "karma.py", "story": "hands.py", "seeds": "seeds.py", "compound": "compound.py", "stone": "stonecutter.py", "tale_shot": "tales.py", "tale_crowd": "tales.py", "tale_alarm": "tales.py", "tale_support": "tales.py", "tale_ring": "tales.py", "journey": "journey.py"}.get(cfg.get("scene"), "stairs2.py")
     subprocess.run([sys.executable, script, ep, work], cwd=ENGINE, check=True)
@@ -159,7 +208,6 @@ def _main():
         print("Música: canción del canal desde", st, "s")
     else:
         subprocess.run([sys.executable, "music.py", str(cfg["duration"]), music, cfg.get("music", "dark")], cwd=ENGINE, check=True)
-    final = os.path.join(ROOT, "out", "one_climbs.mp4")
     afilter = []
     if cfg.get("music_cut"):  # the music really stops at the story's turning point
         c0, c1 = cfg["music_cut"]
@@ -169,11 +217,10 @@ def _main():
                     "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", final], check=True)
     print("Video listo:", final, os.path.getsize(final) // 1024, "KB")
 
-    hist.append(cfg["key"]); json.dump(hist[-500:], open(HIST, "w"))
-    if a.no_publish:
-        return
 
+def publish(cfg, final, a):
     import buffer
+    now = datetime.datetime.now(datetime.timezone.utc)
     orgs = buffer.organizations()
     org = orgs[0]["id"]
     chans = [c for c in buffer.channels(org) if c["service"] in CFG["platforms"]]

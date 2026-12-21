@@ -1,0 +1,67 @@
+{
+ "id": "whatif_kind",
+ "title": "What If You Did One Kind Thing Every Day? 🤝 #shorts",
+ "lines": [
+  {
+   "text": "What if you did one kind thing for a stranger, every single day?",
+   "scene": "hook",
+   "setting": "street",
+   "emo": "surprised",
+   "label": "1 A DAY"
+  },
+  {
+   "text": "Day one. I held a door. It felt silly.",
+   "scene": "walk",
+   "setting": "office",
+   "emo": "doubt",
+   "label": "DAY 1"
+  },
+  {
+   "text": "Day six. I paid for someone's coffee. They almost cried.",
+   "scene": "talk",
+   "setting": "kitchen",
+   "emo": "surprised",
+   "label": "DAY 6"
+  },
+  {
+   "text": "Some days nobody noticed. I did it anyway.",
+   "scene": "walk",
+   "setting": "street",
+   "emo": "calm"
+  },
+  {
+   "text": "Week five. I started looking for chances to help.",
+   "scene": "walk",
+   "setting": "park",
+   "emo": "smile",
+   "label": "WEEK 5"
+  },
+  {
+   "text": "Something strange happened. My own bad days got lighter.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "love"
+  },
+  {
+   "text": "One day, a stranger did something kind for me.",
+   "scene": "friends",
+   "setting": "street",
+   "emo": "surprised",
+   "label": "DAY 200"
+  },
+  {
+   "text": "Kindness doesn't cost much. It pays back more.",
+   "scene": "summit",
+   "setting": "rooftop",
+   "emo": "joy",
+   "label": "DAY 365"
+  },
+  {
+   "text": "Be the reason someone believes in people again.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "love"
+  }
+ ],
+ "cta": "What kind thing will you do today? 👇"
+}

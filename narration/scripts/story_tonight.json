@@ -1,0 +1,65 @@
+{
+ "id": "story_tonight",
+ "title": "The Night I Almost Gave Up #shorts",
+ "lines": [
+  {
+   "text": "There was a night I almost gave up on everything.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "despair",
+   "label": "THAT NIGHT"
+  },
+  {
+   "text": "No money. No plan. No one calling.",
+   "scene": "sad",
+   "setting": "kitchen",
+   "emo": "crying"
+  },
+  {
+   "text": "I sat on the floor and told myself: just get through tonight.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "sad"
+  },
+  {
+   "text": "The next morning, I did one small thing. I made my bed.",
+   "scene": "sit_up",
+   "setting": "bedroom",
+   "emo": "tired",
+   "label": "DAY 1"
+  },
+  {
+   "text": "Then I took a walk. Then I sent one message.",
+   "scene": "walk",
+   "setting": "street",
+   "emo": "doubt"
+  },
+  {
+   "text": "Small things. Every day. Nothing dramatic.",
+   "scene": "walk",
+   "setting": "park",
+   "emo": "calm",
+   "label": "WEEK 6"
+  },
+  {
+   "text": "A year later, I barely recognize that night.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "proud",
+   "label": "1 YEAR LATER"
+  },
+  {
+   "text": "If you're on the floor tonight, you're not finished.",
+   "scene": "talk",
+   "setting": "park_night",
+   "emo": "love"
+  },
+  {
+   "text": "Just get through tonight. Tomorrow, take one small step.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "proud"
+  }
+ ],
+ "cta": "If you needed this, comment ❤️"
+}

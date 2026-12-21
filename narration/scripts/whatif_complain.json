@@ -1,0 +1,66 @@
+{
+ "id": "whatif_complain",
+ "title": "What If You Stopped Complaining for 21 Days? 🤐 #shorts",
+ "lines": [
+  {
+   "text": "What if you stopped complaining, completely, for twenty one days?",
+   "scene": "hook",
+   "setting": "office",
+   "emo": "surprised",
+   "label": "21 DAYS"
+  },
+  {
+   "text": "Day one. I complained about the traffic before breakfast.",
+   "scene": "walk",
+   "setting": "street",
+   "emo": "angry",
+   "label": "DAY 1"
+  },
+  {
+   "text": "Every time I slipped, I started again from zero.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "frustrated"
+  },
+  {
+   "text": "Day four. I caught myself mid sentence. And stopped.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "surprised",
+   "label": "DAY 4"
+  },
+  {
+   "text": "Instead of complaining, I asked: what can I do about this?",
+   "scene": "talk",
+   "setting": "kitchen",
+   "emo": "doubt"
+  },
+  {
+   "text": "Week two. People liked being around me more.",
+   "scene": "friends",
+   "setting": "office",
+   "emo": "smile",
+   "label": "WEEK 2"
+  },
+  {
+   "text": "Problems got smaller when I stopped feeding them words.",
+   "scene": "walk",
+   "setting": "park",
+   "emo": "calm"
+  },
+  {
+   "text": "Day twenty one. Same problems. Different person facing them.",
+   "scene": "summit",
+   "setting": "rooftop",
+   "emo": "joy",
+   "label": "DAY 21"
+  },
+  {
+   "text": "Your words are seeds. Watch what you plant.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "proud"
+  }
+ ],
+ "cta": "Could you go 21 days? 👇"
+}

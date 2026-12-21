@@ -1,0 +1,67 @@
+{
+ "id": "whatif_read",
+ "title": "What If You Read 10 Pages Every Day for a Year? 📚 #shorts",
+ "lines": [
+  {
+   "text": "What if you read just ten pages a day, for one year?",
+   "scene": "hook",
+   "setting": "bedroom",
+   "emo": "surprised",
+   "label": "10 PAGES"
+  },
+  {
+   "text": "Day one. Ten pages felt like nothing. Easy.",
+   "scene": "read",
+   "setting": "bedroom",
+   "emo": "smile",
+   "label": "DAY 1"
+  },
+  {
+   "text": "Day nine. I was tired, and I almost skipped it.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "tired",
+   "label": "DAY 9"
+  },
+  {
+   "text": "But ten pages takes fifteen minutes. So I read anyway.",
+   "scene": "read",
+   "setting": "kitchen",
+   "emo": "doubt"
+  },
+  {
+   "text": "By month three, I had finished more books than in the last five years.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "surprised",
+   "label": "MONTH 3"
+  },
+  {
+   "text": "Ideas started showing up in my work. People noticed.",
+   "scene": "friends",
+   "setting": "office",
+   "emo": "proud"
+  },
+  {
+   "text": "Ten pages a day is more than three thousand pages a year.",
+   "scene": "talk",
+   "setting": "school",
+   "emo": "proud",
+   "label": "3,650 PAGES"
+  },
+  {
+   "text": "Same twenty four hours. Completely different mind.",
+   "scene": "summit",
+   "setting": "rooftop",
+   "emo": "joy",
+   "label": "DAY 365"
+  },
+  {
+   "text": "Small and every day beats big and someday.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "proud"
+  }
+ ],
+ "cta": "What book are you reading? 👇"
+}

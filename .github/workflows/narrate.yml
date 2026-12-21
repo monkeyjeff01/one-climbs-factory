@@ -1,31 +1,49 @@
-name: One Climbs - narrar guion (Chatterbox)
+name: One Climbs - narrar guiones (Chatterbox)
 on:
+  schedule:
+    # Cada día a las 07:17 UTC (3:17 a. m. en RD): narra hasta 3 guiones nuevos de narration/scripts.
+    - cron: "17 7 * * *"
   workflow_dispatch:
     inputs:
       script:
-        description: "Guion (ruta dentro de narration/scripts)"
+        description: "Guion (ruta en narration/scripts) o pending:N para los que faltan"
         required: true
-        default: "narration/scripts/whatif_5am.json"
+        default: "pending:3"
 permissions:
   contents: write
+concurrency:
+  group: one-climbs-narrate
+  cancel-in-progress: false
 jobs:
   narrate:
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
+      - name: Revisar si hay guiones sin voz
+        id: chk
+        run: |
+          ARG="${{ github.event.inputs.script }}"; [ -z "$ARG" ] && ARG="pending:3"
+          echo "arg=$ARG" >> "$GITHUB_OUTPUT"
+          n=0; for f in narration/scripts/*.json; do id=$(basename "$f" .json); [ -f "narration/out/$id/timings.json" ] || n=$((n+1)); done
+          echo "Pendientes: $n"
+          if [ "${ARG%%:*}" = "pending" ] && [ $n -eq 0 ]; then echo "run=false" >> "$GITHUB_OUTPUT"; else echo "run=true" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-python@v5
+        if: steps.chk.outputs.run == 'true'
         with:
           python-version: "3.11"
       - name: Chatterbox (CPU)
+        if: steps.chk.outputs.run == 'true'
         run: |
           python -m pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -q chatterbox-tts
       - name: Narrar
-        run: python narration/narrate.py "${{ github.event.inputs.script }}"
+        if: steps.chk.outputs.run == 'true'
+        run: python narration/narrate.py "${{ steps.chk.outputs.arg }}"
       - name: Guardar audio
+        if: always() && steps.chk.outputs.run == 'true'
         run: |
           git config user.name "one-climbs-bot"; git config user.email "bot@users.noreply.github.com"
           git add -f narration/out
-          git diff --cached --quiet || git commit -m "Narracion: ${{ github.event.inputs.script }}"
+          git diff --cached --quiet || git commit -m "Narracion: ${{ steps.chk.outputs.arg }}"
           for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 5; done

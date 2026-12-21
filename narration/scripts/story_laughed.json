@@ -1,0 +1,65 @@
+{
+ "id": "story_laughed",
+ "title": "They Laughed at My Dream. Here's What Happened. #shorts",
+ "lines": [
+  {
+   "text": "When I told them my dream, they laughed.",
+   "scene": "crowd",
+   "setting": "street",
+   "emo": "sad",
+   "label": "DAY 1"
+  },
+  {
+   "text": "Not mean laughs. Worse. The we feel sorry for you kind.",
+   "scene": "crowd",
+   "setting": "office",
+   "emo": "crying"
+  },
+  {
+   "text": "That night I almost gave up before I even started.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "despair"
+  },
+  {
+   "text": "Instead I made a rule. One small step. Every single day.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "angry"
+  },
+  {
+   "text": "Month one. Nothing. Month three. Still nothing.",
+   "scene": "walk",
+   "setting": "street",
+   "emo": "tired",
+   "label": "MONTH 3"
+  },
+  {
+   "text": "Month eight. One person believed in it. Then ten. Then a hundred.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "surprised",
+   "label": "MONTH 8"
+  },
+  {
+   "text": "The people who laughed started asking how I did it.",
+   "scene": "friends",
+   "setting": "street",
+   "emo": "smug"
+  },
+  {
+   "text": "I didn't prove them wrong. I proved myself right.",
+   "scene": "summit",
+   "setting": "rooftop",
+   "emo": "joy",
+   "label": "YEAR 2"
+  },
+  {
+   "text": "Let them laugh. Keep building.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "proud"
+  }
+ ],
+ "cta": "Who laughed at your dream? 👇"
+}

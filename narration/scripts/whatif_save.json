@@ -1,0 +1,67 @@
+{
+ "id": "whatif_save",
+ "title": "What If You Saved $5 Every Day for a Year? 💰 #shorts",
+ "lines": [
+  {
+   "text": "What if you saved just five dollars every day, for a year?",
+   "scene": "hook",
+   "setting": "kitchen",
+   "emo": "surprised",
+   "label": "$5 A DAY"
+  },
+  {
+   "text": "Day one. Five dollars. It felt pointless.",
+   "scene": "talk",
+   "setting": "kitchen",
+   "emo": "doubt",
+   "label": "DAY 1"
+  },
+  {
+   "text": "Day twenty. My friends bought new shoes. I bought nothing.",
+   "scene": "crowd",
+   "setting": "street",
+   "emo": "envy",
+   "label": "DAY 20"
+  },
+  {
+   "text": "It hurt a little. Then I looked at the jar.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "sad"
+  },
+  {
+   "text": "Month three. The jar was getting heavy.",
+   "scene": "talk",
+   "setting": "kitchen",
+   "emo": "surprised",
+   "label": "MONTH 3"
+  },
+  {
+   "text": "Then the car broke down. For once, I wasn't scared.",
+   "scene": "walk",
+   "setting": "street",
+   "emo": "calm"
+  },
+  {
+   "text": "Five dollars a day is more than eighteen hundred dollars a year.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "proud",
+   "label": "$1,825"
+  },
+  {
+   "text": "Day three sixty five. Same salary. Less fear.",
+   "scene": "summit",
+   "setting": "rooftop",
+   "emo": "joy",
+   "label": "DAY 365"
+  },
+  {
+   "text": "Rich isn't a number. It's a habit.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "proud"
+  }
+ ],
+ "cta": "Would you start a $5 jar? 👇"
+}

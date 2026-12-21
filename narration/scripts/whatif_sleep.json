@@ -1,0 +1,69 @@
+{
+ "id": "whatif_sleep",
+ "title": "What If You Slept at 10 PM for 30 Days? 😴 #shorts",
+ "lines": [
+  {
+   "text": "What if you went to bed at ten P.M., every night, for thirty days?",
+   "scene": "hook",
+   "setting": "bedroom",
+   "emo": "surprised",
+   "label": "10 PM",
+   "clock": "10:00"
+  },
+  {
+   "text": "Night one. I lay there scrolling. My brain refused to sleep.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "anxious",
+   "label": "NIGHT 1"
+  },
+  {
+   "text": "So I left the phone in the kitchen. It felt like losing a friend.",
+   "scene": "walk",
+   "setting": "kitchen",
+   "emo": "sad"
+  },
+  {
+   "text": "Night seven. I fell asleep before I even noticed.",
+   "scene": "alarm",
+   "setting": "bedroom",
+   "emo": "calm",
+   "label": "NIGHT 7",
+   "clock": "10:12"
+  },
+  {
+   "text": "Mornings stopped feeling like punishment.",
+   "scene": "wake_early",
+   "setting": "bedroom",
+   "emo": "smile",
+   "clock": "6:00"
+  },
+  {
+   "text": "At work, I could finally focus. No more third coffee.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "proud",
+   "label": "DAY 14"
+  },
+  {
+   "text": "My mood changed. My patience changed. My face changed.",
+   "scene": "friends",
+   "setting": "street",
+   "emo": "smile"
+  },
+  {
+   "text": "Day thirty. Same job. Same life. More energy than ever.",
+   "scene": "summit",
+   "setting": "rooftop",
+   "emo": "joy",
+   "label": "DAY 30"
+  },
+  {
+   "text": "Sleep isn't lazy. It's how you recharge your future.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "proud"
+  }
+ ],
+ "cta": "What time do you sleep? 👇"
+}

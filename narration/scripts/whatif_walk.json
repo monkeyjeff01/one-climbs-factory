@@ -1,0 +1,67 @@
+{
+ "id": "whatif_walk",
+ "title": "What If You Walked Every Single Day for a Year? 🚶 #shorts",
+ "lines": [
+  {
+   "text": "What if you went for a walk every single day, for a whole year?",
+   "scene": "hook",
+   "setting": "street",
+   "emo": "surprised",
+   "label": "365 WALKS"
+  },
+  {
+   "text": "Day one. Twenty minutes. My legs complained the whole time.",
+   "scene": "walk",
+   "setting": "street",
+   "emo": "tired",
+   "label": "DAY 1"
+  },
+  {
+   "text": "Day twelve. It rained. I went anyway.",
+   "scene": "walk",
+   "setting": "park_night",
+   "emo": "frustrated",
+   "label": "DAY 12"
+  },
+  {
+   "text": "Somewhere around week four, the walk stopped being a chore.",
+   "scene": "walk",
+   "setting": "park",
+   "emo": "smile",
+   "label": "WEEK 4"
+  },
+  {
+   "text": "It became the place where I thought. Where I planned. Where I breathed.",
+   "scene": "talk",
+   "setting": "park",
+   "emo": "calm"
+  },
+  {
+   "text": "Month six. I was sleeping better. I was calmer.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "proud",
+   "label": "MONTH 6"
+  },
+  {
+   "text": "People asked what I was doing. I said: I just walk.",
+   "scene": "friends",
+   "setting": "street",
+   "emo": "smile"
+  },
+  {
+   "text": "Day three sixty five. The same street. A different me.",
+   "scene": "summit",
+   "setting": "rooftop",
+   "emo": "joy",
+   "label": "DAY 365"
+  },
+  {
+   "text": "You don't need a miracle. You need a habit you keep.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "proud"
+  }
+ ],
+ "cta": "Comment WALK if you're starting today 👇"
+}

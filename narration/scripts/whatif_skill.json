@@ -1,0 +1,68 @@
+{
+ "id": "whatif_skill",
+ "title": "What If You Practiced a Skill 20 Minutes a Day? 🎯 #shorts",
+ "lines": [
+  {
+   "text": "What if you practiced one skill, for just twenty minutes a day?",
+   "scene": "hook",
+   "setting": "school",
+   "emo": "surprised",
+   "label": "20 MIN"
+  },
+  {
+   "text": "Day one. I was terrible. Embarrassingly terrible.",
+   "scene": "sad",
+   "setting": "school",
+   "emo": "crying",
+   "label": "DAY 1"
+  },
+  {
+   "text": "Twenty minutes felt too small to matter.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "doubt"
+  },
+  {
+   "text": "Week two. Terrible became just bad.",
+   "scene": "read",
+   "setting": "school",
+   "emo": "tired",
+   "label": "WEEK 2"
+  },
+  {
+   "text": "Month two. Bad became okay. Okay felt amazing.",
+   "scene": "talk",
+   "setting": "school",
+   "emo": "surprised",
+   "label": "MONTH 2"
+  },
+  {
+   "text": "Twenty minutes a day is more than one hundred twenty hours a year.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "proud",
+   "label": "120 HOURS"
+  },
+  {
+   "text": "Month ten. Someone asked me to teach them.",
+   "scene": "friends",
+   "setting": "school",
+   "emo": "proud",
+   "label": "MONTH 10"
+  },
+  {
+   "text": "I wasn't talented. I was just consistent.",
+   "scene": "summit",
+   "setting": "rooftop",
+   "emo": "joy",
+   "label": "DAY 365"
+  },
+  {
+   "text": "Twenty minutes today. A new you next year.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "proud"
+  }
+ ],
+ "cta": "What skill would you learn? 👇"
+}

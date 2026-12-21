@@ -1,0 +1,67 @@
+{
+ "id": "whatif_gym",
+ "title": "What If You Went to the Gym Every Day for 90 Days? 💪 #shorts",
+ "lines": [
+  {
+   "text": "What if you went to the gym every single day, for ninety days?",
+   "scene": "hook",
+   "setting": "gym",
+   "emo": "surprised",
+   "label": "90 DAYS"
+  },
+  {
+   "text": "Day one. I didn't know any machine. Everyone looked strong but me.",
+   "scene": "crowd",
+   "setting": "gym",
+   "emo": "anxious",
+   "label": "DAY 1"
+  },
+  {
+   "text": "Day three. Everything hurt. Even laughing hurt.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "crying",
+   "label": "DAY 3"
+  },
+  {
+   "text": "I wanted to quit. I went back anyway.",
+   "scene": "walk",
+   "setting": "street",
+   "emo": "frustrated"
+  },
+  {
+   "text": "Week three. The weights didn't get lighter. I got stronger.",
+   "scene": "lift",
+   "setting": "gym",
+   "emo": "angry",
+   "label": "WEEK 3"
+  },
+  {
+   "text": "Day forty. The guy who laughed at me asked for advice.",
+   "scene": "crowd",
+   "setting": "gym",
+   "emo": "smug",
+   "label": "DAY 40"
+  },
+  {
+   "text": "The mirror changed slowly. The person inside changed faster.",
+   "scene": "talk",
+   "setting": "gym",
+   "emo": "proud"
+  },
+  {
+   "text": "Day ninety. I didn't find motivation. I built discipline.",
+   "scene": "summit",
+   "setting": "rooftop",
+   "emo": "joy",
+   "label": "DAY 90"
+  },
+  {
+   "text": "Nobody is born strong. They just don't stop showing up.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "proud"
+  }
+ ],
+ "cta": "What day are you on? 👇"
+}
