@@ -29,6 +29,7 @@ jobs:
           KOKORO_DIR=$HOME/kokoro python3.12 voices/make_refs.py
       - name: Chatterbox (CPU)
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           python3.11 -m pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           python3.11 -m pip install -q chatterbox-tts
       - name: Muestras
