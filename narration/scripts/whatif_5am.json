@@ -1,0 +1,16 @@
+{
+ "id": "whatif_5am",
+ "title": "What If You Woke Up at 5 AM for 365 Days? ⏰ #shorts",
+ "lines": [
+  {"text": "What if you woke up at five A.M. every single day, for a whole year?", "scene": "hook", "setting": "bedroom", "emo": "surprised", "label": "5:00 AM x 365"},
+  {"text": "Day one. The alarm screams, and my bed has never felt this warm.", "scene": "alarm", "setting": "bedroom", "emo": "tired", "label": "DAY 1"},
+  {"text": "I almost hit snooze. Then I remembered why I started.", "scene": "sit_up", "setting": "bedroom", "emo": "doubt"},
+  {"text": "Week one was brutal. Tired at work. Yawning at lunch.", "scene": "desk", "setting": "office", "emo": "tired", "label": "DAY 7"},
+  {"text": "But by day twenty one, something strange happened. I woke up before the alarm.", "scene": "wake_early", "setting": "bedroom", "emo": "surprised", "label": "DAY 21"},
+  {"text": "Those quiet hours became mine. I read. I trained. I planned.", "scene": "run", "setting": "park", "emo": "proud", "label": "5:00 AM"},
+  {"text": "Day one hundred. My friends kept asking what changed.", "scene": "friends", "setting": "street", "emo": "smile", "label": "DAY 100"},
+  {"text": "Day three hundred sixty five. Same alarm. Completely different person.", "scene": "summit", "setting": "rooftop", "emo": "joy", "label": "DAY 365"},
+  {"text": "The morning doesn't change your life. What you do with it does.", "scene": "closing", "setting": "rooftop", "emo": "proud"}
+ ],
+ "cta": "Would you try it? Comment 5AM"
+}
