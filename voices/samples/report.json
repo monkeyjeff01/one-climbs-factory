@@ -1,0 +1,72 @@
+[
+ {
+  "n": 1,
+  "voice": "default",
+  "desc": "Chatterbox default",
+  "audio_s": 10.4,
+  "took_s": 100
+ },
+ {
+  "n": 2,
+  "voice": "am_michael",
+  "desc": "US male, warm narrator",
+  "audio_s": 15.3,
+  "took_s": 146
+ },
+ {
+  "n": 3,
+  "voice": "am_onyx",
+  "desc": "US male, deep",
+  "audio_s": 13.5,
+  "took_s": 128
+ },
+ {
+  "n": 4,
+  "voice": "am_fenrir",
+  "desc": "US male, strong",
+  "audio_s": 15.4,
+  "took_s": 145
+ },
+ {
+  "n": 5,
+  "voice": "am_adam",
+  "desc": "US male, young",
+  "audio_s": 14.6,
+  "took_s": 138
+ },
+ {
+  "n": 6,
+  "voice": "bm_george",
+  "desc": "British male, mature",
+  "audio_s": 17.1,
+  "took_s": 162
+ },
+ {
+  "n": 7,
+  "voice": "bm_lewis",
+  "desc": "British male, calm",
+  "audio_s": 17.2,
+  "took_s": 162
+ },
+ {
+  "n": 8,
+  "voice": "af_heart",
+  "desc": "US female, warm",
+  "audio_s": 14.3,
+  "took_s": 137
+ },
+ {
+  "n": 9,
+  "voice": "af_bella",
+  "desc": "US female, bright",
+  "audio_s": 14.9,
+  "took_s": 142
+ },
+ {
+  "n": 10,
+  "voice": "bf_emma",
+  "desc": "British female, elegant",
+  "audio_s": 17.2,
+  "took_s": 165
+ }
+]
