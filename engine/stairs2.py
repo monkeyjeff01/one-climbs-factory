@@ -1,5 +1,6 @@
 """Multi-character stair episode. Usage: python3 stairs2.py episode.json out_dir [--stills t1,t2]
 Fates: win | burnout (bleeds, collapses) | quit (sits down) | phone (stops, stares at phone)
+       | obsessed (sprints, falls again and again, crawls, gets up and keeps going, battered)
 """
 import json, math, sys, os, subprocess
 import numpy as np, cv2, cairocffi as cairo
@@ -27,6 +28,8 @@ def track(ch, T):
         elif fate == "relapse":
             nf = sum(1 for tf in ch["falls"] if t > tf + 1.9)
             v = v0 * (0.82 ** nf) * (1 - fallw(ch, t)) * (1 - smooth((t - ch["t_event"]) / 0.5))
+        elif fate == "obsessed":  # never stops: crawls through every fall
+            v = v0 * (1 - 0.7 * fallw(ch, t))
         elif fate == "lag":
             v = v0 * (1 - 0.75 * smooth((t - 0.4) / ch.get("t_event", T)))
         elif fate == "burnout":
@@ -108,11 +111,11 @@ def render(cfg, out_dir, stills=None):
     win = next(c for c in chars if c["fate"] == "win")
     rng = np.random.default_rng(7)
     for ch in chars:
-        if ch["fate"] in ("burnout", "relapse"):
+        if ch["fate"] in ("burnout", "relapse", "obsessed"):
             ch["wounds"] = [(ch["t_wound"] + j * 0.6, ['torso', 'leg', 'arm', 'shin', 'torso', 'thigh2', 'leg', 'torso', 'arm'][j],
                              0.15 + 0.7 * rng.random(), rng.uniform(-14, 14), 10 + 6 * rng.random()) for j in range(9)]
     # camera
-    t_follow = max(c.get("t_event", 0) for c in chars if c["fate"] not in ("win", "lag")) + 1.2
+    t_follow = max([c.get("t_event", 0) for c in chars if c["fate"] not in ("win", "lag", "obsessed")] or [T]) + 1.2
     cams, cur = [], None
     for i in range(n):
         t = i / FPS
@@ -122,6 +125,11 @@ def render(cfg, out_dir, stills=None):
         wl = 1 - smooth((t - t_follow) / 2.5)
         mx = sum(p[0] for p in pts) / len(pts); my = sum(p[1] for p in pts) / len(pts)
         cx, cy = lerp(pw[0], mx, wl), lerp(pw[1], my, wl)
+        foc = next((c for c in chars if c["name"] == cfg.get("cam_focus")), None)
+        if foc is not None:  # keep the star of the episode near the centre
+            fi = foc["track"][i]
+            pf = proj(min(fi, N + 4) * W, (min(fi, N) + 1) * H + 120, foc["lane"])
+            cx, cy = lerp(cx, pf[0], 0.45), lerp(cy, pf[1], 0.45)
         sep = max(math.hypot(a[0] - b[0], a[1] - b[1]) for a in pts for b in pts) * wl
         z = clamp(1000 / (sep + 600), cfg.get("min_zoom", 0.66), cfg.get("max_zoom", 1.08))
         if t > T - 3.2: z = lerp(z, 0.95, smooth((t - (T - 3.2)) / 1.5))
@@ -141,7 +149,7 @@ def render(cfg, out_dir, stills=None):
     for i in range(n):
         t = i / FPS
         for ci, ch in enumerate(chars):
-            if ch["fate"] in ("burnout", "relapse") and t > ch["t_wound"]:
+            if ch["fate"] in ("burnout", "relapse", "obsessed") and t > ch["t_wound"]:
                 k = int(ch["track"][i])
                 if last_k.get(ci) != k and k < N:
                     splats.append((ch["lane"], k, rng.uniform(-30, 30), rng.uniform(.6, 1.2), t)); last_k[ci] = k
@@ -177,6 +185,13 @@ def render(cfg, out_dir, stills=None):
                           for (ts, sg, u, off, size) in ch["wounds"] if t > ts]
                 mode, w = "collapse", fallw(ch, t); lean = lean + 0.2 * hurt; swing *= (1 - hurt * .5)
                 face = {'brow': 6 + 4 * hurt, 'mouth': 4 * hurt, 'sweat': hurt}
+            elif fate == "obsessed":
+                hurt = smooth((t - ch["t_wound"]) / (T * 0.75 - ch["t_wound"]))
+                col = tuple(lerp(v, g, hurt * .3) for v, g in zip(col, (0.78, 0.66, 0.66)))
+                wounds = [(sg, u, off, 22 * smooth((t - ts) / 1.2) + 4 * math.sin(t * 3 + u * 9), size)
+                          for (ts, sg, u, off, size) in ch["wounds"] if t > ts]
+                mode, w = "collapse", fallw(ch, t); lean = lean + 0.25 * hurt; swing *= (1 - hurt * .4)
+                face = {'brow': 8 + 4 * hurt, 'mouth': 2 * hurt, 'sweat': 0.4 + 0.6 * hurt}
             elif fate == "lag":
                 slow = smooth(t / te); lean = lean + 0.25 * slow; swing *= (1 - 0.6 * slow)
                 face = {'brow': -4 * slow, 'mouth': 3 * slow}
@@ -184,7 +199,7 @@ def render(cfg, out_dir, stills=None):
                 mode, w = "sit", smooth((t - te - 0.5) / 1.0); face = {'brow': -4 * w, 'mouth': 3 * w}
             elif fate == "phone":
                 mode, w = "phone", smooth((t - te - 0.3) / 0.8); face = {'brow': -2 * w, 'mouth': -2 * w}
-            if fate not in ("win", "lag"): a = 1 - 0.45 * smooth((t - te - 1.5) / 2)
+            if fate not in ("win", "lag", "obsessed"): a = 1 - 0.45 * smooth((t - te - 1.5) / 2)
             P = points(ch["track"][i], ch["lane"], cam, lean, swing, mode, w)
             sc = cam[2]; hx, hy = P['hip']
             c.save(); c.translate(hx, hy); c.scale(sc, sc); c.translate(-hx, -hy)

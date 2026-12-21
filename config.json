@@ -26,15 +26,19 @@
     }
   },
   "scenes": {
-    "stairs": 0.07,
-    "bridge": 0.06,
-    "ladder": 0.05,
-    "boats": 0.09,
-    "karma": 0.15,
-    "story": 0.15,
-    "seeds": 0.15,
-    "compound": 0.14,
-    "stone": 0.14
+    "stairs": 0.05,
+    "bridge": 0.04,
+    "ladder": 0.04,
+    "boats": 0.06,
+    "karma": 0.1,
+    "story": 0.1,
+    "seeds": 0.1,
+    "compound": 0.09,
+    "stone": 0.09,
+    "obsession": 0.1,
+    "tale_shot": 0.08,
+    "tale_crowd": 0.08,
+    "tale_alarm": 0.08
   },
   "factory_name": "One Climbs",
   "factory_emoji": "🪜",

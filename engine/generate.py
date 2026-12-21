@@ -359,3 +359,112 @@ def make_stone(seed, history=()):
            "music": r.choice(["epic", "hope", "dark"]), "key": key}
     cfg["title"] = f"{t0.title()} {t1.title()} 🪨 #shorts"
     return cfg
+
+
+# ---------------------------------------------------------------- OBSESSION vs DISCIPLINE vs MOTIVATION (one staircase)
+OB_THIRD = [("MOTIVATION", "#ffd34d"), ("TALENT", "#6fc3ff"), ("EXCUSES", "#9aa3ad"), ("HYPE", "#fd79a8")]
+OB_STEADY = ["DISCIPLINE", "CONSISTENCY", "HABITS", "PATIENCE"]
+OB_HOOKS = [["Obsession falls.", "And keeps climbing."], ["3 ways to climb.", "Only 2 make it."],
+            ["Who reaches the top?", "Look at the cost."], ["Same stairs.", "Very different price."]]
+OB_ENDS = [["{o} bleeds.", "{d} walks.", "{m} never arrives."],
+           ["{o} got there first... broken.", "{d} got there whole.", "{m} is still sitting."],
+           ["{o} falls 100 times.", "{d} never needs to.", "{m} stopped at step 4."]]
+OB_QS = ["Which one are you? 1, 2 or 3 👇", "Be honest: 1, 2 or 3?", "Which one got you here? 👇"]
+
+
+def _fw(t, falls):
+    sm = lambda x: max(0.0, min(1.0, x)) ** 2 * (3 - 2 * max(0.0, min(1.0, x)))
+    return max([sm((t - tf) / 0.45) * (1 - sm((t - tf - 1.3) / 0.6)) for tf in falls] or [0.0])
+
+
+def make_obsession(seed, history=()):
+    r = random.Random(f"obsession-{seed}")
+    for _ in range(30):
+        di, mi, hi, ei, qi = (r.randrange(len(x)) for x in (OB_STEADY, OB_THIRD, OB_HOOKS, OB_ENDS, OB_QS))
+        key = f"obsession|{di}|{mi}|{ei}"
+        if key not in history: break
+    d, (m, mcol) = OB_STEADY[di], OB_THIRD[mi]
+    T, steps = float(r.choice([24, 26, 28])), 18
+    ride = T - 5.5
+    nf = r.choice([4, 5])
+    t_top = ride * r.uniform(0.80, 0.86)              # obsession arrives first, battered
+    falls = [round(1.6 + (t_top - 2.6) * (i + 0.5) / nf + r.uniform(-0.3, 0.3), 2) for i in range(nf)]
+    # speed so that, crawling through every fall, obsession reaches the top at t_top
+    lost = sum(0.7 * _fw(i / 30, falls) for i in range(int(t_top * 30))) / 30
+    v_o = round(steps / (t_top - 0.4 - lost), 3)
+    chars = [{"name": "OBSESSION", "fate": "obsessed", "speed": v_o, "falls": falls, "t_wound": round(falls[0] - 0.2, 2),
+              "lean": 0.32, "swing": 0.95, "label": "#ff4b3e"},
+             {"name": d, "fate": "win", "speed": round(steps / ride, 3), "label": "#ffffff"},
+             {"name": m, "fate": "quit", "speed": round(steps / ride * 1.9, 3), "t_event": round(ride * r.uniform(.2, .3), 1),
+              "decel": 0.9, "label": mcol}]
+    names = dict(o="Obsession", d=d.capitalize(), m=m.capitalize())
+    ending = [x.format(**names) for x in OB_ENDS[ei]] + [OB_QS[qi]]
+    cfg = {"scene": "obsession", "duration": T, "steps": steps, "characters": chars,
+           "hook": OB_HOOKS[hi], "hook_colors": ["#ff4b3e", "#ffffff"],
+           "ending": ending, "ending_colors": ["#ff4b3e", "#ffffff", mcol, "#ffd34d"],
+           "midtexts": [{"t": round(falls[1] + 0.2, 1), "lines": ["It falls.", "It gets back up."], "colors": ["#ff4b3e", "#ffffff"]}],
+           "min_zoom": round(r.uniform(.44, .5), 2), "max_zoom": round(r.uniform(.85, 1.0), 2), "cam_focus": "OBSESSION",
+           "step_labels": {"0": "DAY 1", "3": "DAY 7", "6": "DAY 30", "9": "DAY 90", "12": "DAY 180", "15": "DAY 300", "17": "DAY 365"},
+           "characters_names": ["OBSESSION", d, m], "music": r.choice(["epic", "dark"]), "key": key}
+    cfg["title"] = f"Obsession vs {d.title()} vs {m.title()}: Who Reaches The Top? 🪜 #shorts"
+    cfg["description"] = f"{OB_HOOKS[hi][0]} {OB_HOOKS[hi][1]} Which one are you? Comment 1, 2 or 3.\n#discipline #obsession #mindset #motivation #selfimprovement"
+    return cfg
+
+
+# ---------------------------------------------------------------- STORY SCENES (tales.py): shot / crowd / alarm
+TALE = {
+    "shot": dict(names=[["OVERTHINKS", "ACTS"], ["WAITS", "SHOOTS"], ["PLANS FOREVER", "STARTS NOW"]],
+                 hooks=[["Same court.", "Same ball."], ["One thinks.", "One shoots."], ["Who scores more?", "Watch till the end."]],
+                 thoughts=[["What if I miss?", "Not ready yet...", "People are watching", "Maybe tomorrow"],
+                           ["I need a better plan", "What will they say?", "Wait for the perfect shot", "Next week, for sure"]],
+                 caps=[[["He misses.", "Again. And again."]], [["Every miss", "teaches him something."]]],
+                 ends=[["0 misses.", "0 points."], ["He missed more than anyone.", "That's why he scored."],
+                       ["Perfect plans score nothing.", "Imperfect shots do."]],
+                 qs=["Which one are you? 👇", "What shot are you scared to take?", "Shoot or wait? 👇"], emoji="🏀"),
+    "crowd": dict(names=[["THE CROWD", "YOU"], ["EVERYONE", "ONE MIND"], ["\"NORMAL\"", "COURAGE"]],
+                  hooks=[["Everyone walks the same way.", "Nobody is looking."], ["They all follow.", "Nobody asks where."]],
+                  caps=[[["One of them", "took the blindfold off."]], [["Walking the other way", "feels wrong..."]],
+                        [["...until someone", "follows you."]]],
+                  ends=[["Don't follow the crowd.", "Build your own path."], ["The crowd isn't always right.", "Open your eyes."],
+                        ["Being different is lonely...", "for a while."]],
+                  qs=["Have you taken yours off? 👇", "Are you still following? 👇", "Who opened your eyes? 👇"], emoji="🙈"),
+    "alarm": dict(names=[["COMFORT", "DISCIPLINE", "YOU"], ["THE BED", "DISCIPLINE", "YOU"], ["\"5 MORE MIN\"", "YOUR GOALS", "YOU"]],
+                  hooks=[["5:00 AM.", "Two voices."], ["The alarm rings.", "Who wins today?"]],
+                  days=[["DAY 1", "DAY 7", "DAY 21", "DAY 90"], ["MONDAY", "TUESDAY", "WEDNESDAY", "3 MONTHS LATER"]],
+                  win_c=["Comfort wins.", "Comfort wins again.", "Just 5 more minutes..."],
+                  win_d=["Discipline wins.", "This time, you got up.", "One morning changed everything."],
+                  ends=[["Comfort feels good today.", "Discipline feels good forever."], ["Every morning is a vote", "for who you become."],
+                        ["Win the morning.", "Win the day."]],
+                  qs=["Who won your morning today? 👇", "What time did you wake up? 👇", "Comfort or Discipline? 👇"], emoji="⏰"),
+}
+
+
+def make_tale(kind, seed, history=()):
+    r = random.Random(f"tale-{kind}-{seed}")
+    D = TALE[kind]
+    for _ in range(30):
+        ni, hi, ei, qi = (r.randrange(len(D[x])) for x in ("names", "hooks", "ends", "qs"))
+        key = f"tale_{kind}|{ni}|{hi}|{ei}"
+        if key not in history: break
+    T = {"kind": kind, "names": D["names"][ni], "hook": D["hooks"][hi], "end": D["ends"][ei], "q": D["qs"][qi],
+         "seed": r.randrange(10 ** 6)}
+    if kind == "shot":
+        dur = 30.0
+        T.update(thoughts=r.choice(D["thoughts"]), days=r.choice([30, 60, 100]), accent="#ffcf5a",
+                 caps=[(6.0, 9.0, D["caps"][0][0]), (13.5, 16.8, D["caps"][1][0])])
+    elif kind == "crowd":
+        dur = 30.0
+        tf = round(r.uniform(6.0, 7.5), 1)
+        T.update(t_free=tf, accent="#ff5a6e",
+                 caps=[(tf + 0.5, tf + 3.6, D["caps"][0][0]), (tf + 3.9, tf + 6.8, D["caps"][1][0]), (tf + 7.2, tf + 10.6, D["caps"][2][0])])
+    else:
+        days = r.choice(D["days"])
+        rounds = [[3.4, days[0], "comfort"], [9.4, days[1], "comfort"], [15.4, days[2], "discipline"]]
+        dur = 31.0
+        T.update(rounds=rounds, accent="#38d6e6", win_c=r.choice(D["win_c"]), win_d=r.choice(D["win_d"]))
+    cfg = {"scene": f"tale_{kind}", "duration": dur, "tale": T,
+           "characters": [{"name": n} for n in T["names"][:2]],
+           "hook": [h.strip(".") for h in T["hook"]], "ending": T["end"] + [T["q"]],
+           "music": r.choice(["epic", "hope", "dark"]), "key": key}
+    cfg["title"] = f"{T['names'][0].title().replace(chr(34), '')} vs {T['names'][1].title().replace(chr(34), '')} {D['emoji']} #shorts"
+    return cfg
