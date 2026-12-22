@@ -42,7 +42,8 @@
    "scene": "talk",
    "setting": "bedroom",
    "emo": "angry",
-   "shot": "extreme"
+   "shot": "extreme",
+   "speaker": "sam"
   },
   {
    "text": "Sounds easy, right? It almost destroyed him.",
@@ -464,7 +465,8 @@
    "text": "Come on, they say. One night won't hurt.",
    "scene": "crowd",
    "setting": "club",
-   "emo": "smug"
+   "emo": "smug",
+   "speaker": "other"
   },
   {
    "text": "Sam looks at his watch.",
@@ -616,7 +618,8 @@
    "scene": "hook",
    "setting": "bedroom",
    "emo": "angry",
-   "label": "NEVER MISS TWICE"
+   "label": "NEVER MISS TWICE",
+   "speaker": "sam"
   },
   {
    "text": "He puts on his shoes.",
@@ -746,14 +749,16 @@
    "text": "Look who thinks he's an athlete now, someone jokes.",
    "scene": "crowd",
    "setting": "office",
-   "emo": "smug"
+   "emo": "smug",
+   "speaker": "other"
   },
   {
    "text": "Everybody laughs.",
    "scene": "crowd",
    "setting": "office",
    "emo": "smug",
-   "shot": "wide"
+   "shot": "wide",
+   "speaker": "other"
   },
   {
    "text": "Sam laughs too. But inside, it hurts.",
@@ -772,7 +777,8 @@
    "text": "Running won't fix your life, man.",
    "scene": "crowd",
    "setting": "kitchen",
-   "emo": "smug"
+   "emo": "smug",
+   "speaker": "other"
   },
   {
    "text": "That night, Sam can't sleep.",
@@ -1158,7 +1164,8 @@
    "scene": "friends",
    "setting": "park",
    "emo": "love",
-   "shot": "close"
+   "shot": "close",
+   "speaker": "sam"
   },
   {
    "text": "Day three hundred sixty five.",
@@ -1257,73 +1264,85 @@
    "scene": "closing",
    "setting": "rooftop",
    "emo": "calm",
-   "chapter": "THE LESSON"
+   "chapter": "THE LESSON",
+   "speaker": "sam"
   },
   {
    "text": "Sam didn't change his life with motivation.",
    "scene": "closing",
    "setting": "rooftop",
-   "emo": "proud"
+   "emo": "proud",
+   "speaker": "sam"
   },
   {
    "text": "Motivation left on day twenty one.",
    "scene": "closing",
    "setting": "rooftop",
-   "emo": "doubt"
+   "emo": "doubt",
+   "speaker": "sam"
   },
   {
    "text": "He changed it with one small promise. Kept again and again.",
    "scene": "closing",
    "setting": "rooftop",
-   "emo": "proud"
+   "emo": "proud",
+   "speaker": "sam"
   },
   {
    "text": "He failed. He missed a day. He got sick. He lost his job.",
    "scene": "closing",
    "setting": "rooftop",
-   "emo": "sad"
+   "emo": "sad",
+   "speaker": "sam"
   },
   {
    "text": "But he never missed twice.",
    "scene": "closing",
    "setting": "rooftop",
-   "emo": "angry"
+   "emo": "angry",
+   "speaker": "sam"
   },
   {
    "text": "You don't need a new year. You don't need a perfect plan.",
    "scene": "closing",
    "setting": "rooftop",
-   "emo": "calm"
+   "emo": "calm",
+   "speaker": "sam"
   },
   {
    "text": "You need one promise. Small enough to keep tomorrow.",
    "scene": "closing",
    "setting": "rooftop",
-   "emo": "proud"
+   "emo": "proud",
+   "speaker": "sam"
   },
   {
    "text": "So here's my question.",
    "scene": "closing",
    "setting": "rooftop",
-   "emo": "surprised"
+   "emo": "surprised",
+   "speaker": "sam"
   },
   {
    "text": "What is your one promise?",
    "scene": "closing",
    "setting": "rooftop",
-   "emo": "love"
+   "emo": "love",
+   "speaker": "sam"
   },
   {
    "text": "Write it in the comments. Then go keep it.",
    "scene": "closing",
    "setting": "rooftop",
-   "emo": "joy"
+   "emo": "joy",
+   "speaker": "sam"
   },
   {
    "text": "I'll see you in the next climb.",
    "scene": "closing",
    "setting": "rooftop",
-   "emo": "smile"
+   "emo": "smile",
+   "speaker": "sam"
   }
  ]
 }

@@ -73,3 +73,21 @@ def send_audio(path, caption=""):
         _api("sendAudio", b"".join(parts), {"Content-Type": f"multipart/form-data; boundary={b}"})
     except Exception as e:  # noqa: BLE001
         print("Telegram no disponible:", e)
+
+
+def send_photo(path, caption=""):
+    """Sends a picture (thumbnails). Never breaks the factory."""
+    if not _token() or not os.path.exists(path):
+        return
+    try:
+        cid = _chat_id()
+        if cid is None:
+            return
+        b = uuid.uuid4().hex
+        parts = [f'--{b}\r\nContent-Disposition: form-data; name="chat_id"\r\n\r\n{cid}\r\n'.encode(),
+                 f'--{b}\r\nContent-Disposition: form-data; name="caption"\r\n\r\n{caption[:1000]}\r\n'.encode(),
+                 f'--{b}\r\nContent-Disposition: form-data; name="photo"; filename="thumb.png"\r\nContent-Type: image/png\r\n\r\n'.encode()
+                 + open(path, "rb").read() + b"\r\n", f"--{b}--\r\n".encode()]
+        _api("sendPhoto", b"".join(parts), {"Content-Type": f"multipart/form-data; boundary={b}"})
+    except Exception as e:  # noqa: BLE001
+        print("Telegram no disponible:", e)

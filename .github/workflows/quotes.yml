@@ -1,0 +1,63 @@
+name: One Climbs - frases en Facebook
+
+on:
+  schedule:
+    # 2 frases al día: 14:13 y 00:13 UTC = 10:13 a. m. y 8:13 p. m. en RD
+    - cron: "13 14,0 * * *"
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publicar en Facebook"
+        type: choice
+        options: ["si", "no (solo hacer la imagen)"]
+        default: "si"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: one-climbs-quotes
+  cancel-in-progress: false
+
+jobs:
+  quote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar programas
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libcairo2 fontconfig > /dev/null
+          mkdir -p ~/.local/share/fonts
+          curl -sSL -o ~/.local/share/fonts/InstrumentSerif-Regular.ttf https://github.com/google/fonts/raw/main/ofl/instrumentserif/InstrumentSerif-Regular.ttf
+          curl -sSL -o ~/.local/share/fonts/InstrumentSerif-Italic.ttf https://github.com/google/fonts/raw/main/ofl/instrumentserif/InstrumentSerif-Italic.ttf
+          curl -sSL -o ~/.local/share/fonts/Inter.ttf "https://github.com/google/fonts/raw/main/ofl/inter/Inter%5Bopsz,wght%5D.ttf"
+          fc-cache -f > /dev/null
+          pip install -q cairocffi
+      - name: Hacer la imagen y publicar
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ "${{ github.event.inputs.publish }}" = "no (solo hacer la imagen)" ]; then python factory/quotes.py make --no-publish
+          else python factory/quotes.py make; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frase-${{ github.run_number }}
+          path: out/quote.png
+          retention-days: 3
+          if-no-files-found: ignore
+      - name: Guardar historial
+        if: success()
+        run: |
+          git config user.name "one-climbs-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add state/ factory/quotes_bank.json
+          git diff --cached --quiet || git commit -m "Frase $(date -u +%F-%H)"
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push && break; sleep 7; done

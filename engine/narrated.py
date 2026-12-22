@@ -91,7 +91,7 @@ def lying(cr, x, y, sc, face):
 
 
 # ------------------------------------------------------------------ scenes
-def scene(cr, seg, t, talk, blink):
+def scene(cr, seg, t, talk, blink, bg=True):
     lt = t - seg["t0"]; u = min(1.0, max(0.0, lt / max(0.1, seg["dur"])))
     sc_name = seg["scene"]
     face = emo(seg.get("emo", "calm"), t)
@@ -100,7 +100,8 @@ def scene(cr, seg, t, talk, blink):
     face["head_scale"] = 1.55
     if talk > 0.06:
         face.pop("smile", None)
-    backdrops.draw(cr, seg.get("setting", "bedroom"), t, G)
+    if bg:
+        backdrops.draw(cr, seg.get("setting", "bedroom"), t, G)
     head = None
     ck = seg.get("clock")
     if sc_name == "hook":
@@ -143,7 +144,7 @@ def scene(cr, seg, t, talk, blink):
     elif sc_name == "crowd":
         for k, fx in enumerate((760, 900, 1030)):
             arms = lambda sh: dict(elb0=(sh[0] + 50, sh[1] + 40), hand0=(sh[0] + 110, sh[1] + 20), elb1=(sh[0] - 10, sh[1] + 85), hand1=(sh[0], sh[1] + 165))
-            draw(cr, walk(0, amp=0, arms=arms), fx, G, scale=0.9, mirror=True, col=(0.7, 0.72, 0.78), face=emo("smug", t))
+            draw(cr, walk(0, amp=0, arms=arms), fx, G, scale=0.9, mirror=True, col=(0.7, 0.72, 0.78), face=dict(emo("smug", t), talk=seg.get("otalk", 0.0) * (1.0 if k == 1 else 0.0)))
         head = draw(cr, walk(0, amp=0), 380, G, scale=1.15, col=WHITE, face=face)["head"]
     elif sc_name == "alarm":
         bed(cr); clock(cr, 800, 900, ck or "5:00", 1.0, t)
@@ -173,7 +174,7 @@ def scene(cr, seg, t, talk, blink):
         head = draw(cr, P, x, G, scale=1.05, col=WHITE, face=face)["head"]
     elif sc_name == "friends":
         for k, fx in enumerate((790, 960)):
-            draw(cr, walk(0, amp=0), fx, G, scale=0.95, mirror=True, col=(0.72, 0.74, 0.8), face=emo("surprised" if lt > 0.8 else "doubt", t))
+            draw(cr, walk(0, amp=0), fx, G, scale=0.95, mirror=True, col=(0.72, 0.74, 0.8), face=dict(emo("surprised" if lt > 0.8 else "doubt", t), talk=seg.get("otalk", 0.0) * (1.0 if k == 0 else 0.0)))
         head = draw(cr, walk(0, amp=0), 400, G, scale=1.15, col=WHITE, face=face)["head"]
     elif sc_name == "summit":
         sunrise(cr, ss(0, 1.2, lt))

@@ -37,19 +37,35 @@ def hexc(h):
 
 
 # ------------------------------------------------------------------ poses (local coords, feet at 0,0, facing right)
+# When LIVE["t"] is set (the long videos set it every frame), every figure breathes, sways and lets its arms
+# and head trail a little behind the body, so nobody is ever frozen like a statue.
+LIVE = {"t": None}
+
+
+def alive(P, t, seed):
+    br = math.sin(t * 2 * math.pi / 3.3 + seed)            # breathing
+    sw = math.sin(t * 0.9 + seed * 1.7)                     # slow weight shift
+    up = {"sh": (2.0 * sw, -4.0 * br), "head": (4.0 * sw + 3 * math.sin(t * 1.3 + seed), -5.5 * br - 1.5 * math.sin(t * 2.6 + seed)),
+          "elb0": (3.0 * math.sin(t * 1.6 + seed), -3.0 * br), "elb1": (3.0 * math.sin(t * 1.5 + seed + 1), -3.0 * br),
+          "hand0": (5.0 * math.sin(t * 1.6 + seed - 0.5), -2.0 * br), "hand1": (5.0 * math.sin(t * 1.5 + seed + 0.5), -2.0 * br),
+          "hip": (1.5 * sw, -1.0 * br)}
+    return {k: ((v[0] + up[k][0], v[1] + up[k][1]) if k in up else v) for k, v in P.items()}
+
+
 def walk(ph, amp=1.0, lean=0.0, arms=None, bob=True):
-    by = -abs(math.sin(ph)) * 8 * amp if bob else 0
+    by = -abs(math.sin(ph)) * 11 * amp if bob else 0
     hip = (0, -175 + by)
     sh = (40 * lean, -330 + by)
-    head = (60 * lean + 4, -405 + by)
+    head = (60 * lean + 4 - 3 * math.cos(ph) * amp, -405 + by * 0.75 - 2 * amp)
     f0 = (34 * math.sin(ph) * amp, -max(0, math.cos(ph)) * 14 * amp)
     f1 = (-34 * math.sin(ph) * amp, -max(0, -math.cos(ph)) * 14 * amp)
     P = dict(hip=hip, sh=sh, head=head, foot0=f0, foot1=f1,
              knee0=((hip[0] + f0[0]) / 2 + 14, (hip[1] + f0[1]) / 2), knee1=((hip[0] + f1[0]) / 2 + 14, (hip[1] + f1[1]) / 2))
     if arms is None:
         a = 30 * math.sin(ph) * amp
-        P.update(elb0=(sh[0] - a * 0.5, sh[1] + 85), hand0=(sh[0] - a, sh[1] + 165),
-                 elb1=(sh[0] + a * 0.5, sh[1] + 85), hand1=(sh[0] + a, sh[1] + 165))
+        al = 34 * math.sin(ph - 0.45) * amp                 # hands trail the elbows
+        P.update(elb0=(sh[0] - a * 0.5, sh[1] + 85), hand0=(sh[0] - al, sh[1] + 162 - abs(al) * 0.15),
+                 elb1=(sh[0] + a * 0.5, sh[1] + 85), hand1=(sh[0] + al, sh[1] + 162 - abs(al) * 0.15))
     else:
         P.update(arms(sh))
     return P
@@ -86,6 +102,8 @@ def blend(A, B, t):
 def draw(cr, P, x, g, scale=1.0, mirror=False, col=WHITE, face=None, alpha=1.0, hair=False):
     """P in local coords (feet at 0,0, facing right). Returns joints in screen coords."""
     sx = -scale if mirror else scale
+    if LIVE["t"] is not None:
+        P = alive(P, LIVE["t"], (x * 0.013) % 6.28)
     cr.save()
     cr.translate(x, g)
     cr.scale(sx, scale)

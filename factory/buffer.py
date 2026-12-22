@@ -59,16 +59,16 @@ def upload_video(path, org_id):
     return asset["id"], asset.get("status", "processing")
 
 
-def create_post(channel, text, asset_id, title, draft=False, ai_generated=False):
+def create_post(channel, text, asset_id, title, draft=False, ai_generated=False, long=False, thumb_ms=1500):
     service = channel["service"]
     meta = {}
     if service == "youtube":
-        meta = {"youtube": {"title": title[:100], "privacy": "public", "type": "short", "madeForKids": False,
+        meta = {"youtube": {"title": title[:100], "privacy": "public", "type": "regularVideo" if long else "short", "madeForKids": False,
                             "categoryId": "22", "notifySubscribers": True, "isAiGenerated": ai_generated}}
     elif service == "tiktok":
         meta = {"tiktok": {"title": title[:90], "isAiGenerated": ai_generated}}
     elif service == "facebook":
-        meta = {"facebook": {"type": "reel"}}
+        meta = {"facebook": {"type": "post" if long else "reel"}}
     q = """mutation CreatePost($input: CreatePostInput!) {
       createPost(input: $input) {
         ... on PostActionSuccess { post { id } }
@@ -76,7 +76,7 @@ def create_post(channel, text, asset_id, title, draft=False, ai_generated=False)
       }
     }"""
     inp = {"text": text, "channelId": channel["id"], "schedulingType": "automatic", "mode": "shareNow",
-           "assets": [{"video": {"id": asset_id, "metadata": {"thumbnailOffset": 1500}}}], "metadata": meta}
+           "assets": [{"video": {"id": asset_id, "metadata": {"thumbnailOffset": thumb_ms}}}], "metadata": meta}
     if draft:
         inp["saveToDraft"] = True; inp["mode"] = "addToQueue"
     # the asset may still be processing: retry with growing waits (5 s, 10 s, ... max 60 s)
@@ -94,3 +94,31 @@ def create_post(channel, text, asset_id, title, draft=False, ai_generated=False)
                 raise
         time.sleep(wait); wait = min(wait * 2, 60)
     raise RuntimeError("El video no terminó de procesarse en Buffer.")
+
+
+def upload_image(path, org_id):
+    """Same tus upload as the videos; returns the asset id."""
+    aid, _ = upload_video(path, org_id)
+    return aid
+
+
+def create_image_post(channel, text, asset_id, alt):
+    q = """mutation CreatePost($input: CreatePostInput!) {
+      createPost(input: $input) {
+        ... on PostActionSuccess { post { id } }
+        ... on MutationError { message }
+      }
+    }"""
+    inp = {"text": text, "channelId": channel["id"], "schedulingType": "automatic", "mode": "shareNow",
+           "assets": [{"image": {"id": asset_id, "metadata": {"altText": alt[:400]}}}],
+           "metadata": {"facebook": {"type": "post"}}}
+    wait = 5
+    for attempt in range(10):
+        res = gql(q, {"input": inp})["createPost"]
+        if "post" in res:
+            return res["post"]["id"]
+        msg = res.get("message", "")
+        if "process" not in msg.lower() and "ready" not in msg.lower():
+            raise RuntimeError(msg)
+        time.sleep(wait); wait = min(wait * 2, 60)
+    raise RuntimeError("La imagen no terminó de procesarse en Buffer.")
