@@ -39,7 +39,7 @@ def card(q, path, seed=0):
     cr.set_source_rgb(*bg); cr.paint()
     q = dict(q, main=q["main"].replace("'", "’"), lead=q.get("lead", "").replace("'", "’"))
     em = {w.lower().strip(".,;:!?") for w in q.get("em", "").split()}
-    words = [(w, w.lower().strip(".,;:!?") in em) for w in q["main"].split()]
+    words = [(w, w.lower().strip(".,;:!?’") in em) for w in q["main"].split()]
     x0, maxw = 210, 660
     size = 64
     while True:
@@ -67,6 +67,81 @@ def card(q, path, seed=0):
     cr.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL); cr.set_font_size(20)
     cr.set_source_rgba(*lead_c, 0.55); cr.move_to(x0, H - 90); cr.show_text("One Climbs")
     surf.write_to_png(path)
+
+
+def layout(cr, q, x0, maxw, size0, max_lines):
+    words = [(w, w.lower().strip(".,;:!?’'") in q["_em"]) for w in q["main"].split()]
+    size = size0
+    while True:
+        cr.set_font_size(size)
+        lines = wrap(cr, words, maxw)
+        if len(lines) <= max_lines or size <= 40:
+            return lines, size
+        size -= 4
+
+
+def reel(q, path, seed=0):
+    """9:16 animated version (~10-13 s): lead line fades in, then the quote appears word by word, holds, fades out.
+    Music: a random part of the channel song, at a calm level."""
+    import subprocess
+    r = random.Random(seed)
+    bg, lead_c, main_c = r.choices([t[:3] for t in THEMES], weights=[t[3] for t in THEMES])[0]
+    q = dict(q, main=q["main"].replace("'", "’"), lead=q.get("lead", "").replace("'", "’"))
+    q["_em"] = {w.lower().strip(".,;:!?") for w in q.get("em", "").split()}
+    RW, RH, FPS = 1080, 1920, 30
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, RW, RH); cr = cairo.Context(surf)
+    cr.select_font_face("Instrument Serif", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
+    x0, maxw = 120, 840
+    lines, size = layout(cr, q, x0, maxw, 84, 6)
+    lh = size * 1.14; lead_size = max(30, int(size * 0.4))
+    block = lead_size * 3.4 + lh * len(lines)
+    y_lead = RH / 2 - block / 2 + lead_size
+    nwords = sum(len(l) for l in lines)
+    t_words = 1.3; step = 0.2
+    total = round(t_words + nwords * step + 4.5, 2)
+    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{RW}x{RH}", "-r", str(FPS),
+                           "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", path + ".v.mp4"],
+                          stdin=subprocess.PIPE)
+    ease = lambda u: 1 - (1 - max(0, min(1, u))) ** 3
+    for i in range(int(total * FPS)):
+        t = i / FPS
+        z = 1 + 0.03 * t / total                       # very slow push-in
+        cr.save(); cr.set_source_rgb(*bg); cr.paint()
+        cr.translate(RW / 2, RH / 2); cr.scale(z, z); cr.translate(-RW / 2, -RH / 2)
+        if q.get("lead"):
+            a = ease(t / 0.8)
+            cr.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL); cr.set_font_size(lead_size)
+            cr.set_source_rgba(*lead_c, a); cr.move_to(x0, y_lead + 12 * (1 - a)); cr.show_text(q["lead"])
+        y = y_lead + lead_size * 3.4; k = 0
+        for ln in lines:
+            x = x0
+            for j, (w, it) in enumerate(ln):
+                a = ease((t - t_words - k * step) / 0.45)
+                cr.select_font_face("Instrument Serif", cairo.FONT_SLANT_ITALIC if it else cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
+                cr.set_font_size(size)
+                txt = w + (" " if j < len(ln) - 1 else "")
+                if a > 0:
+                    cr.set_source_rgba(*main_c, a); cr.move_to(x, y + 18 * (1 - a)); cr.show_text(txt)
+                x += cr.text_extents(txt)[4]; k += 1
+            y += lh
+        cr.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL); cr.set_font_size(30)
+        cr.set_source_rgba(*lead_c, 0.55 * ease((t - 1.0) / 1.0)); cr.move_to(x0, RH - 220); cr.show_text("One Climbs")
+        cr.restore()
+        fo = max(0.0, (t - (total - 0.6)) / 0.6)
+        if fo > 0:
+            cr.set_source_rgba(0, 0, 0, min(1, fo)); cr.paint()
+        surf.flush(); ff.stdin.write(bytes(surf.get_data()))
+    ff.stdin.close(); ff.wait()
+    track = os.path.join(ROOT, json.load(open(os.path.join(ROOT, "config.json"))).get("music_track", ""))
+    if os.path.isfile(track):
+        st = r.choice(range(0, 160, 4))
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path + ".v.mp4", "-ss", str(st), "-i", track, "-map", "0:v", "-map", "1:a",
+                        "-af", f"volume=0.8,afade=t=in:d=0.8,afade=t=out:st={total - 1.5:.2f}:d=1.5,loudnorm=I=-14:TP=-1.5",
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-t", f"{total:.2f}", "-movflags", "+faststart", path], check=True)
+        os.remove(path + ".v.mp4")
+    else:
+        os.replace(path + ".v.mp4", path)
+    return total
 
 
 def refill(bank):
@@ -105,8 +180,15 @@ def make(publish=True):
     if not left:
         used = used[-20:]; left = [q for q in bank if q["main"] not in used]
     q = random.Random().choice(left)
-    path = os.path.join(OUT, "quote.png")
-    card(q, path, seed=len(used))
+    fmt = json.load(open(os.path.join(ROOT, "config.json"))).get("quote_reel_until", "")
+    as_reel = bool(fmt) and __import__("datetime").datetime.utcnow().strftime("%Y-%m-%d") <= fmt
+    if as_reel:
+        path = os.path.join(OUT, "quote.mp4")
+        secs = reel(q, path, seed=len(used))
+        print(f"Reel de {secs} s")
+    else:
+        path = os.path.join(OUT, "quote.png")
+        card(q, path, seed=len(used))
     print("Frase:", q["lead"], "|", q["main"])
     if not publish:
         return
@@ -115,10 +197,14 @@ def make(publish=True):
     chans = [c for c in buffer.channels(org) if c["service"] == "facebook"]
     if not chans:
         raise SystemExit("No hay página de Facebook conectada en Buffer.")
-    asset = buffer.upload_image(path, org)
     text = f"{q['lead']} {q['main']}".strip() + "\n\n#oneclimbs #mindset #discipline"
     for ch in chans:
-        pid = buffer.create_image_post(ch, text, asset, q["main"])
+        if as_reel:
+            asset, _ = buffer.upload_video(path, org)
+            pid = buffer.create_post(ch, text, asset, q["main"][:90], thumb_ms=8000)
+        else:
+            asset = buffer.upload_image(path, org)
+            pid = buffer.create_image_post(ch, text, asset, q["main"])
         print(f"✅ facebook: post {pid}")
     used.append(q["main"]); json.dump(used[-1000:], open(USED, "w"), indent=0, ensure_ascii=False)
     notify.send(f"🖼 One Climbs publicó una frase en Facebook:\n{q['lead']} {q['main']}")

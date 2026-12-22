@@ -59,5 +59,8 @@
   },
   "music_track": "assets/music/triumph.mp3",
   "narrator_voice": "default",
-  "narrator_note": "Voz 1 de las muestras (Chatterbox default, masculina), elegida el 21-dic"
+  "narrator_note": "Voz 1 de las muestras (Chatterbox default, masculina), elegida el 21-dic",
+  "short_max": {"seconds": 29, "until": "2026-12-28"},
+  "quote_reel_until": "2026-12-28",
+  "long_platforms": ["youtube"]
 }

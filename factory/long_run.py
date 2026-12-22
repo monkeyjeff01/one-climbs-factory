@@ -74,7 +74,7 @@ def render(publish=True):
     import buffer, notify
     now = datetime.datetime.now(datetime.timezone.utc)
     org = buffer.organizations()[0]["id"]
-    chans = [c for c in buffer.channels(org) if c["service"] in ("youtube", "facebook")]
+    chans = [c for c in buffer.channels(org) if c["service"] in CFG.get("long_platforms", ["youtube"])]
     asset, _ = buffer.upload_video(final, org)
     log = json.load(open(LOG)) if os.path.exists(LOG) else []
     status, errors = [], []

@@ -31,7 +31,7 @@ jobs:
       - name: Instalar programas
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq libcairo2 fontconfig > /dev/null
+          sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig > /dev/null
           mkdir -p ~/.local/share/fonts
           curl -sSL -o ~/.local/share/fonts/InstrumentSerif-Regular.ttf https://github.com/google/fonts/raw/main/ofl/instrumentserif/InstrumentSerif-Regular.ttf
           curl -sSL -o ~/.local/share/fonts/InstrumentSerif-Italic.ttf https://github.com/google/fonts/raw/main/ofl/instrumentserif/InstrumentSerif-Italic.ttf
@@ -50,7 +50,9 @@ jobs:
         if: always()
         with:
           name: frase-${{ github.run_number }}
-          path: out/quote.png
+          path: |
+            out/quote.png
+            out/quote.mp4
           retention-days: 3
           if-no-files-found: ignore
       - name: Guardar historial

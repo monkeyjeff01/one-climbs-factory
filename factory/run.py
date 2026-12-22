@@ -107,40 +107,50 @@ def _main():
     def scene_of(k):
         head = str(k).split("|")[0]
         return head if head in scenes else ("story" if head == "story" else "stairs")
-    recent = {scene_of(k) for k in hist[-3:]}
-    ready = narrated_ready(hist)
-    pool = {n: w for n, w in scenes.items() if n not in recent and (n != "narrated" or ready)} or scenes
-    pick = generate.random.Random(f"scene-{seed}").random() * sum(pool.values())
-    acc, scene = 0.0, next(iter(pool))
-    for name, w in pool.items():
-        acc += w
-        if pick < acc: scene = name; break
-    if scene == "bridge":
-        cfg = generate.make_bridge(seed, set(hist[-60:]))
-    elif scene == "ladder":
-        cfg = generate.make_ladder(seed, set(hist[-60:]))
-    elif scene == "boats":
-        cfg = generate.make_boats(seed, set(hist[-60:]))
-    elif scene == "karma":
-        cfg = generate.make_karma(seed, set(hist[-60:]))
-    elif scene == "story":
-        cfg = generate.make_story(seed, set(hist[-60:]))
-    elif scene == "seeds":
-        cfg = generate.make_seeds(seed, set(hist[-60:]))
-    elif scene == "compound":
-        cfg = generate.make_compound(seed, set(hist[-60:]))
-    elif scene == "stone":
-        cfg = generate.make_stone(seed, set(hist[-60:]))
-    elif scene == "obsession":
-        cfg = generate.make_obsession(seed, set(hist[-60:]))
-    elif scene == "journey":
-        cfg = generate.make_journey(seed, set(hist[-60:]))
-    elif scene == "narrated" and ready:
-        cfg = make_narrated(generate.random.Random(f"narr-{seed}").choice(ready))
-    elif scene.startswith("tale_"):
-        cfg = generate.make_tale(scene[5:], seed, set(hist[-60:]))
-    else:
-        cfg = generate.make(seed, set(hist[-60:]))
+    # Temporary length cap (config short_max: {"seconds": 29, "until": "YYYY-MM-DD"}): keep choosing until it fits
+    cap = CFG.get("short_max") or {}
+    cap_s = float(cap["seconds"]) if cap.get("seconds") and now.strftime("%Y-%m-%d") <= cap.get("until", "9999") else None
+    base_seed = seed
+    for attempt in range(25 if cap_s else 1):
+        tag = f"-r{attempt}" if attempt else ""
+        seed = base_seed + tag
+        recent = {scene_of(k) for k in hist[-3:]}
+        ready = narrated_ready(hist) if not cap_s else []
+        pool = {n: w for n, w in scenes.items() if n not in recent and (n != "narrated" or ready)} or scenes
+        pick = generate.random.Random(f"scene-{seed}{tag}").random() * sum(pool.values())
+        acc, scene = 0.0, next(iter(pool))
+        for name, w in pool.items():
+            acc += w
+            if pick < acc: scene = name; break
+        if scene == "bridge":
+            cfg = generate.make_bridge(seed, set(hist[-60:]))
+        elif scene == "ladder":
+            cfg = generate.make_ladder(seed, set(hist[-60:]))
+        elif scene == "boats":
+            cfg = generate.make_boats(seed, set(hist[-60:]))
+        elif scene == "karma":
+            cfg = generate.make_karma(seed, set(hist[-60:]))
+        elif scene == "story":
+            cfg = generate.make_story(seed, set(hist[-60:]))
+        elif scene == "seeds":
+            cfg = generate.make_seeds(seed, set(hist[-60:]))
+        elif scene == "compound":
+            cfg = generate.make_compound(seed, set(hist[-60:]))
+        elif scene == "stone":
+            cfg = generate.make_stone(seed, set(hist[-60:]))
+        elif scene == "obsession":
+            cfg = generate.make_obsession(seed, set(hist[-60:]))
+        elif scene == "journey":
+            cfg = generate.make_journey(seed, set(hist[-60:]))
+        elif scene == "narrated" and ready:
+            cfg = make_narrated(generate.random.Random(f"narr-{seed}").choice(ready))
+        elif scene.startswith("tale_"):
+            cfg = generate.make_tale(scene[5:], seed, set(hist[-60:]))
+        else:
+            cfg = generate.make(seed, set(hist[-60:]))
+        if not cap_s or float(cfg["duration"]) <= cap_s:
+            break
+        print(f"Descartado ({cfg['duration']} s > {cap_s} s):", cfg["title"])
     os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
     ep = os.path.join(ROOT, "out", "episode.json")
     json.dump(cfg, open(ep, "w"), indent=1)
