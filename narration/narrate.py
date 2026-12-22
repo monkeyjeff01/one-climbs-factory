@@ -10,8 +10,11 @@ import torchaudio as ta
 from chatterbox.tts import ChatterboxTTS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-arg = sys.argv[1]
-voice = sys.argv[2] if len(sys.argv) > 2 else json.load(open(os.path.join(ROOT, "config.json"))).get("narrator_voice", "default")
+args = [a for a in sys.argv[1:] if not a.startswith("--shard=")]
+shard = next((a.split("=")[1] for a in sys.argv[1:] if a.startswith("--shard=")), "")   # "i/n": only lines k with k % n == i
+si, sn = (int(x) for x in shard.split("/")) if shard else (0, 1)
+arg = args[0]
+voice = args[1] if len(args) > 1 else json.load(open(os.path.join(ROOT, "config.json"))).get("narrator_voice", "default")
 SDIR = os.path.join(ROOT, "narration", "scripts")
 if arg.startswith("pending"):   # "pending" or "pending:3": every script (or the first N) that has no narration yet
     n = int(arg.split(":")[1]) if ":" in arg else 999
@@ -31,11 +34,14 @@ for sp in todo:
     timings = []
     t0 = time.time()
     for i, ln in enumerate(script["lines"]):
+        if i % sn != si or os.path.exists(os.path.join(out, f"{i:03d}.wav" if len(script["lines"]) > 99 else f"{i:02d}.wav")):
+            continue
         torch.manual_seed(1234 + i)   # same text -> same delivery when it is made again
         wav = model.generate(ln["text"], exaggeration=ln.get("exaggeration", 0.6), cfg_weight=ln.get("cfg", 0.4), **kw)
-        p = os.path.join(out, f"{i:02d}.wav")
+        name = f"{i:03d}.wav" if len(script["lines"]) > 99 else f"{i:02d}.wav"
+        p = os.path.join(out, name)
         ta.save(p, wav, model.sr)
-        timings.append({"i": i, "file": f"{i:02d}.wav", "seconds": round(wav.shape[-1] / model.sr, 3)})
+        timings.append({"i": i, "file": name, "seconds": round(wav.shape[-1] / model.sr, 3)})
         print(script["id"], i, timings[-1]["seconds"], "s", ln["text"][:50], flush=True)
-    json.dump({"voice": voice, "sr": model.sr, "lines": timings, "took_s": round(time.time() - t0)}, open(os.path.join(out, "timings.json"), "w"), indent=1)
+    json.dump({"voice": voice, "sr": model.sr, "lines": timings, "took_s": round(time.time() - t0)}, open(os.path.join(out, f"timings_{si}of{sn}.json" if shard else "timings.json"), "w"), indent=1)
     print(script["id"], "total", sum(t["seconds"] for t in timings), "s of audio in", round(time.time() - t0), "s", flush=True)

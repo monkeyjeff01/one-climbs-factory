@@ -1,0 +1,1329 @@
+{
+ "id": "long_one_promise",
+ "format": "16:9",
+ "title": "What If You Kept ONE Promise to Yourself for 365 Days?",
+ "cta": "What is your one promise? 👇",
+ "lines": [
+  {
+   "text": "This is Sam.",
+   "scene": "talk",
+   "setting": "street",
+   "emo": "calm",
+   "shot": "wide"
+  },
+  {
+   "text": "Thirty two years old. Tired. Stuck.",
+   "scene": "walk",
+   "setting": "street",
+   "emo": "tired"
+  },
+  {
+   "text": "And tonight, Sam is about to make a promise that will change everything.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "doubt",
+   "shot": "close"
+  },
+  {
+   "text": "Not a big promise. A tiny one.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "surprised"
+  },
+  {
+   "text": "Twenty minutes. Every morning. For one whole year.",
+   "scene": "hook",
+   "setting": "bedroom",
+   "emo": "surprised",
+   "label": "365 DAYS"
+  },
+  {
+   "text": "No matter what.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "angry",
+   "shot": "extreme"
+  },
+  {
+   "text": "Sounds easy, right? It almost destroyed him.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "despair"
+  },
+  {
+   "text": "This is what happens when you keep one promise to yourself, for three hundred and sixty five days.",
+   "scene": "summit",
+   "setting": "rooftop",
+   "emo": "proud"
+  },
+  {
+   "text": "Let's go back to the night it started.",
+   "scene": "desk",
+   "setting": "office",
+   "emo": "tired",
+   "label": "THE NIGHT BEFORE",
+   "chapter": "CHAPTER 1 · ROCK BOTTOM"
+  },
+  {
+   "text": "Eleven P.M. Sam is still at the office.",
+   "scene": "desk",
+   "setting": "office",
+   "emo": "tired"
+  },
+  {
+   "text": "Same desk. Same screen. Same feeling that life is passing him by.",
+   "scene": "desk",
+   "setting": "office",
+   "emo": "sad"
+  },
+  {
+   "text": "His phone buzzes. A photo from an old friend.",
+   "scene": "phone",
+   "setting": "office",
+   "emo": "surprised"
+  },
+  {
+   "text": "Running a marathon. Smiling. Alive.",
+   "scene": "crowd",
+   "setting": "street",
+   "emo": "envy"
+  },
+  {
+   "text": "Sam stares at it for a long time.",
+   "scene": "phone",
+   "setting": "office",
+   "emo": "envy",
+   "shot": "close"
+  },
+  {
+   "text": "Then he looks at his own reflection in the dark window.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "sad",
+   "shot": "extreme"
+  },
+  {
+   "text": "And he doesn't like who he sees.",
+   "scene": "sad",
+   "setting": "office",
+   "emo": "crying"
+  },
+  {
+   "text": "He walks home in the rain.",
+   "scene": "walk",
+   "setting": "park_night",
+   "emo": "sad",
+   "shot": "wide"
+  },
+  {
+   "text": "Every step feels heavy.",
+   "scene": "walk",
+   "setting": "park_night",
+   "emo": "despair"
+  },
+  {
+   "text": "At home, he sits on the floor. Doesn't even turn on the light.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "despair"
+  },
+  {
+   "text": "He's tried before. New diets. Gym memberships. Big plans.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "frustrated"
+  },
+  {
+   "text": "They all lasted about a week.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "crying"
+  },
+  {
+   "text": "But tonight, something is different.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "doubt",
+   "shot": "close"
+  },
+  {
+   "text": "Tonight, he doesn't make a big plan.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "He makes a small one.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "surprised",
+   "shot": "extreme"
+  },
+  {
+   "text": "He grabs a pen and writes on the wall.",
+   "scene": "read",
+   "setting": "bedroom",
+   "emo": "angry"
+  },
+  {
+   "text": "Twenty minutes of running. Every morning. No excuses.",
+   "scene": "hook",
+   "setting": "bedroom",
+   "emo": "angry",
+   "label": "THE PROMISE"
+  },
+  {
+   "text": "Then he sets the alarm. Five thirty A.M.",
+   "scene": "alarm",
+   "setting": "bedroom",
+   "emo": "tired"
+  },
+  {
+   "text": "Five thirty. The alarm screams.",
+   "scene": "alarm",
+   "setting": "bedroom",
+   "emo": "anxious",
+   "label": "DAY 1",
+   "chapter": "CHAPTER 2 · DAY ONE"
+  },
+  {
+   "text": "Sam's whole body says: no.",
+   "scene": "alarm",
+   "setting": "bedroom",
+   "emo": "angry",
+   "shot": "close"
+  },
+  {
+   "text": "The bed is warm. The room is cold.",
+   "scene": "alarm",
+   "setting": "bedroom",
+   "emo": "tired"
+  },
+  {
+   "text": "Five more minutes, says the voice in his head.",
+   "scene": "alarm",
+   "setting": "bedroom",
+   "emo": "doubt"
+  },
+  {
+   "text": "But then he sees the words on the wall.",
+   "scene": "sit_up",
+   "setting": "bedroom",
+   "emo": "surprised"
+  },
+  {
+   "text": "He gets up.",
+   "scene": "sit_up",
+   "setting": "bedroom",
+   "emo": "angry",
+   "shot": "medium"
+  },
+  {
+   "text": "Old shoes. Old shorts. No plan.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "tired"
+  },
+  {
+   "text": "He steps outside. The street is empty and dark.",
+   "scene": "walk",
+   "setting": "street",
+   "emo": "anxious",
+   "shot": "wide"
+  },
+  {
+   "text": "And he starts to run.",
+   "scene": "run",
+   "setting": "street",
+   "emo": "angry"
+  },
+  {
+   "text": "Thirty seconds in, his lungs are on fire.",
+   "scene": "run",
+   "setting": "street",
+   "emo": "frustrated",
+   "shot": "close"
+  },
+  {
+   "text": "Two minutes in, he has to stop.",
+   "scene": "sad",
+   "setting": "street",
+   "emo": "despair"
+  },
+  {
+   "text": "A man walking his dog looks at him like he's crazy.",
+   "scene": "crowd",
+   "setting": "street",
+   "emo": "smug"
+  },
+  {
+   "text": "Sam wants to go home.",
+   "scene": "sad",
+   "setting": "street",
+   "emo": "crying",
+   "shot": "extreme"
+  },
+  {
+   "text": "But the promise wasn't run fast. It was twenty minutes.",
+   "scene": "talk",
+   "setting": "street",
+   "emo": "angry"
+  },
+  {
+   "text": "So he walks. Then jogs. Then walks again.",
+   "scene": "walk",
+   "setting": "street",
+   "emo": "tired"
+  },
+  {
+   "text": "Twenty minutes later, he's soaked in sweat.",
+   "scene": "run",
+   "setting": "park",
+   "emo": "tired"
+  },
+  {
+   "text": "He didn't run far. He didn't run well.",
+   "scene": "talk",
+   "setting": "park",
+   "emo": "calm"
+  },
+  {
+   "text": "But he did it.",
+   "scene": "summit",
+   "setting": "park",
+   "emo": "joy",
+   "label": "DAY 1 DONE"
+  },
+  {
+   "text": "One down. Three hundred sixty four to go.",
+   "scene": "talk",
+   "setting": "park",
+   "emo": "smile",
+   "shot": "close"
+  },
+  {
+   "text": "Day two. Everything hurts.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "crying",
+   "label": "DAY 2",
+   "chapter": "CHAPTER 3 · THE FIRST WEEK"
+  },
+  {
+   "text": "His legs feel like wood. Stairs are a nightmare.",
+   "scene": "walk",
+   "setting": "office",
+   "emo": "frustrated"
+  },
+  {
+   "text": "Day three. Worse.",
+   "scene": "alarm",
+   "setting": "bedroom",
+   "emo": "despair",
+   "label": "DAY 3"
+  },
+  {
+   "text": "He almost turns off the alarm and goes back to sleep.",
+   "scene": "alarm",
+   "setting": "bedroom",
+   "emo": "doubt",
+   "shot": "close"
+  },
+  {
+   "text": "Almost.",
+   "scene": "sit_up",
+   "setting": "bedroom",
+   "emo": "angry",
+   "shot": "extreme"
+  },
+  {
+   "text": "Day four. It's raining.",
+   "scene": "walk",
+   "setting": "park_night",
+   "emo": "frustrated",
+   "label": "DAY 4"
+  },
+  {
+   "text": "He runs anyway, with water in his shoes.",
+   "scene": "run",
+   "setting": "park_night",
+   "emo": "angry"
+  },
+  {
+   "text": "Day five. His coworkers notice he looks different.",
+   "scene": "friends",
+   "setting": "office",
+   "emo": "surprised",
+   "label": "DAY 5"
+  },
+  {
+   "text": "Tired, but different.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "smile"
+  },
+  {
+   "text": "Day six. He runs one minute without stopping.",
+   "scene": "run",
+   "setting": "park",
+   "emo": "surprised",
+   "label": "DAY 6"
+  },
+  {
+   "text": "One whole minute. He laughs out loud like an idiot.",
+   "scene": "summit",
+   "setting": "park",
+   "emo": "joy"
+  },
+  {
+   "text": "Day seven. A full week.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "proud",
+   "label": "DAY 7"
+  },
+  {
+   "text": "He draws seven small marks on the wall.",
+   "scene": "read",
+   "setting": "bedroom",
+   "emo": "smile"
+  },
+  {
+   "text": "Seven tiny wins. That's all.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "proud",
+   "shot": "close"
+  },
+  {
+   "text": "But for the first time in years, Sam kept a promise to himself.",
+   "scene": "summit",
+   "setting": "rooftop",
+   "emo": "love"
+  },
+  {
+   "text": "Here's what nobody tells you about new habits.",
+   "scene": "talk",
+   "setting": "street",
+   "emo": "doubt",
+   "shot": "close",
+   "chapter": "CHAPTER 4 · THE WALL"
+  },
+  {
+   "text": "The excitement dies.",
+   "scene": "sad",
+   "setting": "street",
+   "emo": "sad"
+  },
+  {
+   "text": "Around day twenty one, the wall arrives.",
+   "scene": "walk",
+   "setting": "street",
+   "emo": "tired",
+   "label": "DAY 21"
+  },
+  {
+   "text": "No more pain. No more novelty. Just boredom.",
+   "scene": "run",
+   "setting": "street",
+   "emo": "tired"
+  },
+  {
+   "text": "Same street. Same cold. Same voice saying: why bother?",
+   "scene": "run",
+   "setting": "street",
+   "emo": "frustrated"
+  },
+  {
+   "text": "The scale hasn't moved. The mirror looks the same.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "frustrated",
+   "shot": "close"
+  },
+  {
+   "text": "Three weeks of suffering. For what?",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "angry"
+  },
+  {
+   "text": "His friends invite him out on a Friday night.",
+   "scene": "friends",
+   "setting": "club",
+   "emo": "smile",
+   "label": "DAY 26"
+  },
+  {
+   "text": "Music. Laughter. Drinks until two A.M.",
+   "scene": "crowd",
+   "setting": "club",
+   "emo": "joy"
+  },
+  {
+   "text": "Come on, they say. One night won't hurt.",
+   "scene": "crowd",
+   "setting": "club",
+   "emo": "smug"
+  },
+  {
+   "text": "Sam looks at his watch.",
+   "scene": "phone",
+   "setting": "club",
+   "emo": "anxious",
+   "shot": "close"
+  },
+  {
+   "text": "If he stays, there is no way he runs tomorrow.",
+   "scene": "talk",
+   "setting": "club",
+   "emo": "anxious"
+  },
+  {
+   "text": "He goes home at ten.",
+   "scene": "walk",
+   "setting": "park_night",
+   "emo": "sad",
+   "shot": "wide"
+  },
+  {
+   "text": "His friends call him boring.",
+   "scene": "crowd",
+   "setting": "street",
+   "emo": "smug"
+  },
+  {
+   "text": "It stings more than he expected.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "crying",
+   "shot": "extreme"
+  },
+  {
+   "text": "But the next morning, while everyone else is asleep, Sam runs.",
+   "scene": "run",
+   "setting": "park",
+   "emo": "calm",
+   "label": "DAY 27"
+  },
+  {
+   "text": "Day forty three.",
+   "scene": "alarm",
+   "setting": "bedroom",
+   "emo": "tired",
+   "label": "DAY 43",
+   "chapter": "CHAPTER 5 · THE FALL"
+  },
+  {
+   "text": "Sam wakes up with a fever.",
+   "scene": "alarm",
+   "setting": "bedroom",
+   "emo": "despair"
+  },
+  {
+   "text": "His head is pounding. His body is shaking.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "crying",
+   "shot": "close"
+  },
+  {
+   "text": "He tries to stand. The room spins.",
+   "scene": "sit_up",
+   "setting": "bedroom",
+   "emo": "anxious"
+  },
+  {
+   "text": "And for the first time, he doesn't run.",
+   "scene": "alarm",
+   "setting": "bedroom",
+   "emo": "sad",
+   "shot": "extreme"
+  },
+  {
+   "text": "He stays in bed all day, staring at the marks on the wall.",
+   "scene": "alarm",
+   "setting": "bedroom",
+   "emo": "despair"
+  },
+  {
+   "text": "Forty two marks. And now a gap.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "crying",
+   "shot": "close"
+  },
+  {
+   "text": "The voice comes back. Louder than ever.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "anxious"
+  },
+  {
+   "text": "See? You always quit. You always will.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "despair",
+   "shot": "extreme"
+  },
+  {
+   "text": "This is the moment where most people stop.",
+   "scene": "talk",
+   "setting": "street",
+   "emo": "calm",
+   "shot": "close"
+  },
+  {
+   "text": "Not because they fail once.",
+   "scene": "talk",
+   "setting": "street",
+   "emo": "sad"
+  },
+  {
+   "text": "But because they believe one failure means they are a failure.",
+   "scene": "sad",
+   "setting": "street",
+   "emo": "crying"
+  },
+  {
+   "text": "Two days later, the fever breaks.",
+   "scene": "sit_up",
+   "setting": "bedroom",
+   "emo": "tired",
+   "label": "DAY 45"
+  },
+  {
+   "text": "Sam looks at the wall for a long time.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "doubt",
+   "shot": "close"
+  },
+  {
+   "text": "Then he picks up the pen.",
+   "scene": "read",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "Under the gap, he writes a new rule.",
+   "scene": "read",
+   "setting": "bedroom",
+   "emo": "angry"
+  },
+  {
+   "text": "Never miss twice.",
+   "scene": "hook",
+   "setting": "bedroom",
+   "emo": "angry",
+   "label": "NEVER MISS TWICE"
+  },
+  {
+   "text": "He puts on his shoes.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "proud"
+  },
+  {
+   "text": "And he runs. Slow. Weak. But he runs.",
+   "scene": "run",
+   "setting": "street",
+   "emo": "angry",
+   "shot": "wide"
+  },
+  {
+   "text": "Month two. Something strange starts happening.",
+   "scene": "walk",
+   "setting": "park",
+   "emo": "surprised",
+   "label": "MONTH 2",
+   "chapter": "CHAPTER 6 · SMALL CHANGES"
+  },
+  {
+   "text": "Sam stops hating the alarm.",
+   "scene": "wake_early",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "Some days, he wakes up before it.",
+   "scene": "wake_early",
+   "setting": "bedroom",
+   "emo": "surprised",
+   "shot": "close"
+  },
+  {
+   "text": "Twenty minutes becomes twenty five. Then thirty.",
+   "scene": "run",
+   "setting": "park",
+   "emo": "smile"
+  },
+  {
+   "text": "Not because he has to. Because he wants to.",
+   "scene": "run",
+   "setting": "park",
+   "emo": "joy"
+  },
+  {
+   "text": "He starts noticing the sunrise.",
+   "scene": "summit",
+   "setting": "rooftop",
+   "emo": "love",
+   "shot": "wide"
+  },
+  {
+   "text": "The old man who feeds the birds every morning.",
+   "scene": "friends",
+   "setting": "park",
+   "emo": "smile"
+  },
+  {
+   "text": "They start waving at each other.",
+   "scene": "friends",
+   "setting": "park",
+   "emo": "joy"
+  },
+  {
+   "text": "At work, his afternoons change.",
+   "scene": "desk",
+   "setting": "office",
+   "emo": "surprised",
+   "label": "MONTH 3"
+  },
+  {
+   "text": "No more three P.M. crash. No more third coffee.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "proud"
+  },
+  {
+   "text": "His boss asks him to lead a new project.",
+   "scene": "friends",
+   "setting": "office",
+   "emo": "surprised"
+  },
+  {
+   "text": "Sam is shocked. Nobody ever asked him to lead anything.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "surprised",
+   "shot": "extreme"
+  },
+  {
+   "text": "He starts eating better. Not because of a diet.",
+   "scene": "talk",
+   "setting": "kitchen",
+   "emo": "calm"
+  },
+  {
+   "text": "Because junk food makes the morning run feel terrible.",
+   "scene": "talk",
+   "setting": "kitchen",
+   "emo": "frustrated"
+  },
+  {
+   "text": "He sleeps earlier. Because he wants the morning.",
+   "scene": "alarm",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "One small promise is quietly pulling his whole life forward.",
+   "scene": "walk",
+   "setting": "park",
+   "emo": "proud",
+   "shot": "wide"
+  },
+  {
+   "text": "Not everyone is happy about the new Sam.",
+   "scene": "crowd",
+   "setting": "office",
+   "emo": "smug",
+   "label": "MONTH 4",
+   "chapter": "CHAPTER 7 · THE DOUBTERS"
+  },
+  {
+   "text": "Look who thinks he's an athlete now, someone jokes.",
+   "scene": "crowd",
+   "setting": "office",
+   "emo": "smug"
+  },
+  {
+   "text": "Everybody laughs.",
+   "scene": "crowd",
+   "setting": "office",
+   "emo": "smug",
+   "shot": "wide"
+  },
+  {
+   "text": "Sam laughs too. But inside, it hurts.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "sad",
+   "shot": "close"
+  },
+  {
+   "text": "At a family dinner, his brother rolls his eyes.",
+   "scene": "crowd",
+   "setting": "kitchen",
+   "emo": "smug"
+  },
+  {
+   "text": "Running won't fix your life, man.",
+   "scene": "crowd",
+   "setting": "kitchen",
+   "emo": "smug"
+  },
+  {
+   "text": "That night, Sam can't sleep.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "anxious"
+  },
+  {
+   "text": "What if they're right? What if this is pointless?",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "despair",
+   "shot": "extreme"
+  },
+  {
+   "text": "He opens his phone and scrolls through old photos.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "doubt"
+  },
+  {
+   "text": "The guy from four months ago. Tired. Gray. Lost.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "sad",
+   "shot": "close"
+  },
+  {
+   "text": "And he realizes something.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "surprised",
+   "shot": "extreme"
+  },
+  {
+   "text": "The doubters aren't seeing his life. They're seeing their own.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "He doesn't need them to believe.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "proud"
+  },
+  {
+   "text": "He just needs to show up tomorrow.",
+   "scene": "run",
+   "setting": "street",
+   "emo": "angry",
+   "label": "DAY 131"
+  },
+  {
+   "text": "Month six. Sam signs up for his first race.",
+   "scene": "talk",
+   "setting": "street",
+   "emo": "anxious",
+   "label": "MONTH 6",
+   "chapter": "CHAPTER 8 · THE RACE"
+  },
+  {
+   "text": "Just five kilometers. But his hands are shaking.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "anxious",
+   "shot": "close"
+  },
+  {
+   "text": "Race day. Hundreds of runners.",
+   "scene": "crowd",
+   "setting": "street",
+   "emo": "anxious",
+   "label": "RACE DAY"
+  },
+  {
+   "text": "Fit people. Fast people. People who look like real runners.",
+   "scene": "crowd",
+   "setting": "street",
+   "emo": "envy"
+  },
+  {
+   "text": "Sam feels like an impostor.",
+   "scene": "talk",
+   "setting": "street",
+   "emo": "anxious",
+   "shot": "extreme"
+  },
+  {
+   "text": "The gun goes off.",
+   "scene": "run",
+   "setting": "street",
+   "emo": "surprised",
+   "shot": "wide"
+  },
+  {
+   "text": "Everyone shoots forward. Sam gets left behind.",
+   "scene": "run",
+   "setting": "street",
+   "emo": "frustrated"
+  },
+  {
+   "text": "Kilometer two. His side cramps.",
+   "scene": "run",
+   "setting": "street",
+   "emo": "despair"
+  },
+  {
+   "text": "Kilometer three. People are passing him.",
+   "scene": "run",
+   "setting": "street",
+   "emo": "frustrated",
+   "shot": "close"
+  },
+  {
+   "text": "He wants to walk. He wants to quit.",
+   "scene": "sad",
+   "setting": "street",
+   "emo": "crying"
+  },
+  {
+   "text": "Then he remembers the fever. The gap on the wall. Never miss twice.",
+   "scene": "talk",
+   "setting": "street",
+   "emo": "angry",
+   "shot": "extreme"
+  },
+  {
+   "text": "He keeps going.",
+   "scene": "run",
+   "setting": "street",
+   "emo": "angry"
+  },
+  {
+   "text": "Kilometer four. He finds his rhythm.",
+   "scene": "run",
+   "setting": "street",
+   "emo": "calm"
+  },
+  {
+   "text": "Kilometer five. He sees the finish line.",
+   "scene": "run",
+   "setting": "street",
+   "emo": "surprised",
+   "shot": "wide"
+  },
+  {
+   "text": "And he sprints. Everything he has.",
+   "scene": "run",
+   "setting": "street",
+   "emo": "angry",
+   "shot": "close"
+  },
+  {
+   "text": "He crosses the line.",
+   "scene": "summit",
+   "setting": "street",
+   "emo": "joy",
+   "label": "FINISHED"
+  },
+  {
+   "text": "Not first. Not even close.",
+   "scene": "talk",
+   "setting": "street",
+   "emo": "smile"
+  },
+  {
+   "text": "But a stranger hands him a medal.",
+   "scene": "friends",
+   "setting": "street",
+   "emo": "surprised"
+  },
+  {
+   "text": "And Sam cries in the middle of the street.",
+   "scene": "sad",
+   "setting": "street",
+   "emo": "crying",
+   "shot": "extreme"
+  },
+  {
+   "text": "Not from pain. From pride.",
+   "scene": "summit",
+   "setting": "street",
+   "emo": "love"
+  },
+  {
+   "text": "Month eight. Life hits hard.",
+   "scene": "walk",
+   "setting": "street",
+   "emo": "sad",
+   "label": "MONTH 8",
+   "chapter": "CHAPTER 9 · THE STORM"
+  },
+  {
+   "text": "Sam loses his job. The company is cutting costs.",
+   "scene": "desk",
+   "setting": "office",
+   "emo": "despair"
+  },
+  {
+   "text": "He carries a box of his things to the car.",
+   "scene": "walk",
+   "setting": "street",
+   "emo": "crying",
+   "shot": "wide"
+  },
+  {
+   "text": "Rent is due. Savings are low.",
+   "scene": "sad",
+   "setting": "kitchen",
+   "emo": "anxious"
+  },
+  {
+   "text": "The old Sam would have fallen apart.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "despair",
+   "shot": "close"
+  },
+  {
+   "text": "Stayed in bed for weeks. Blamed everyone.",
+   "scene": "alarm",
+   "setting": "bedroom",
+   "emo": "sad"
+  },
+  {
+   "text": "But the next morning, at five thirty, Sam wakes up.",
+   "scene": "wake_early",
+   "setting": "bedroom",
+   "emo": "calm",
+   "label": "DAY 241"
+  },
+  {
+   "text": "And he runs.",
+   "scene": "run",
+   "setting": "park",
+   "emo": "calm",
+   "shot": "wide"
+  },
+  {
+   "text": "Because if he can keep this promise, he can keep going.",
+   "scene": "run",
+   "setting": "park",
+   "emo": "angry"
+  },
+  {
+   "text": "During the runs, he thinks clearly.",
+   "scene": "run",
+   "setting": "park",
+   "emo": "calm",
+   "shot": "close"
+  },
+  {
+   "text": "He makes a plan. Calls people. Sends applications.",
+   "scene": "phone",
+   "setting": "kitchen",
+   "emo": "proud"
+  },
+  {
+   "text": "Remember the old man who feeds the birds?",
+   "scene": "friends",
+   "setting": "park",
+   "emo": "smile"
+  },
+  {
+   "text": "Turns out his daughter runs a company.",
+   "scene": "friends",
+   "setting": "park",
+   "emo": "surprised"
+  },
+  {
+   "text": "He tells her about the guy who never misses a morning.",
+   "scene": "friends",
+   "setting": "park",
+   "emo": "love"
+  },
+  {
+   "text": "She hires Sam two weeks later.",
+   "scene": "friends",
+   "setting": "office",
+   "emo": "joy",
+   "label": "NEW JOB"
+  },
+  {
+   "text": "Not because of his resume.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "calm"
+  },
+  {
+   "text": "Because of his consistency.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "proud",
+   "shot": "extreme"
+  },
+  {
+   "text": "Month ten. Sam barely recognizes himself.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "surprised",
+   "label": "MONTH 10",
+   "chapter": "CHAPTER 10 · WHO HE BECAME"
+  },
+  {
+   "text": "He's lighter. Stronger. Calmer.",
+   "scene": "lift",
+   "setting": "gym",
+   "emo": "proud"
+  },
+  {
+   "text": "But the biggest change isn't in his body.",
+   "scene": "talk",
+   "setting": "park",
+   "emo": "calm",
+   "shot": "close"
+  },
+  {
+   "text": "It's in his head.",
+   "scene": "talk",
+   "setting": "park",
+   "emo": "smile",
+   "shot": "extreme"
+  },
+  {
+   "text": "He trusts himself now.",
+   "scene": "talk",
+   "setting": "park",
+   "emo": "proud"
+  },
+  {
+   "text": "When he says he'll do something, he does it.",
+   "scene": "run",
+   "setting": "street",
+   "emo": "calm"
+  },
+  {
+   "text": "And people start to notice.",
+   "scene": "friends",
+   "setting": "office",
+   "emo": "surprised"
+  },
+  {
+   "text": "His brother calls him one night.",
+   "scene": "phone",
+   "setting": "kitchen",
+   "emo": "surprised"
+  },
+  {
+   "text": "Hey. Could I run with you tomorrow?",
+   "scene": "phone",
+   "setting": "kitchen",
+   "emo": "love",
+   "shot": "close"
+  },
+  {
+   "text": "The next morning, two people are on the street at five thirty.",
+   "scene": "friends",
+   "setting": "street",
+   "emo": "joy",
+   "shot": "wide"
+  },
+  {
+   "text": "Then three. Then five.",
+   "scene": "crowd",
+   "setting": "park",
+   "emo": "joy"
+  },
+  {
+   "text": "Even the coworker who made jokes shows up one day.",
+   "scene": "crowd",
+   "setting": "park",
+   "emo": "surprised"
+  },
+  {
+   "text": "Sam doesn't say I told you so.",
+   "scene": "talk",
+   "setting": "park",
+   "emo": "calm"
+  },
+  {
+   "text": "He just says: welcome.",
+   "scene": "friends",
+   "setting": "park",
+   "emo": "love",
+   "shot": "close"
+  },
+  {
+   "text": "Day three hundred sixty five.",
+   "scene": "wake_early",
+   "setting": "bedroom",
+   "emo": "calm",
+   "label": "DAY 365",
+   "chapter": "CHAPTER 11 · DAY 365"
+  },
+  {
+   "text": "Sam wakes up before the alarm. Of course.",
+   "scene": "wake_early",
+   "setting": "bedroom",
+   "emo": "smile"
+  },
+  {
+   "text": "He looks at the wall.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "surprised",
+   "shot": "close"
+  },
+  {
+   "text": "Three hundred sixty four marks. One gap.",
+   "scene": "read",
+   "setting": "bedroom",
+   "emo": "love"
+  },
+  {
+   "text": "He decided to leave the gap there.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "Because the gap is part of the story.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "proud",
+   "shot": "extreme"
+  },
+  {
+   "text": "He puts on his shoes. The same old shoes. Worn out now.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "smile"
+  },
+  {
+   "text": "Outside, his friends are waiting.",
+   "scene": "crowd",
+   "setting": "street",
+   "emo": "joy",
+   "shot": "wide"
+  },
+  {
+   "text": "They run together as the sun comes up.",
+   "scene": "run",
+   "setting": "park",
+   "emo": "joy"
+  },
+  {
+   "text": "At the top of the hill, Sam stops.",
+   "scene": "summit",
+   "setting": "rooftop",
+   "emo": "proud",
+   "shot": "wide"
+  },
+  {
+   "text": "He looks at the city waking up.",
+   "scene": "summit",
+   "setting": "rooftop",
+   "emo": "love"
+  },
+  {
+   "text": "One year ago, he couldn't run two minutes.",
+   "scene": "talk",
+   "setting": "rooftop",
+   "emo": "surprised",
+   "shot": "close"
+  },
+  {
+   "text": "Today, he ran a marathon of mornings.",
+   "scene": "summit",
+   "setting": "rooftop",
+   "emo": "joy",
+   "label": "365 / 365"
+  },
+  {
+   "text": "Three hundred sixty four mornings, to be exact.",
+   "scene": "talk",
+   "setting": "rooftop",
+   "emo": "smile"
+  },
+  {
+   "text": "Here's the truth.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "calm",
+   "chapter": "THE LESSON"
+  },
+  {
+   "text": "Sam didn't change his life with motivation.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "proud"
+  },
+  {
+   "text": "Motivation left on day twenty one.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "doubt"
+  },
+  {
+   "text": "He changed it with one small promise. Kept again and again.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "proud"
+  },
+  {
+   "text": "He failed. He missed a day. He got sick. He lost his job.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "sad"
+  },
+  {
+   "text": "But he never missed twice.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "angry"
+  },
+  {
+   "text": "You don't need a new year. You don't need a perfect plan.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "calm"
+  },
+  {
+   "text": "You need one promise. Small enough to keep tomorrow.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "proud"
+  },
+  {
+   "text": "So here's my question.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "surprised"
+  },
+  {
+   "text": "What is your one promise?",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "love"
+  },
+  {
+   "text": "Write it in the comments. Then go keep it.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "joy"
+  },
+  {
+   "text": "I'll see you in the next climb.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "smile"
+  }
+ ]
+}
