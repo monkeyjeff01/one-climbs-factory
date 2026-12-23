@@ -1,0 +1,180 @@
+"""Habla Dios: reel de solo letras (sin voz). Cielo de amanecer con luz y partículas doradas;
+el mensaje aparece palabra por palabra, la palabra clave en dorado. Música suave de fondo.
+Uso: text_reel.py indice salida.mp4 [--stills t1,t2,...]"""
+import json, math, os, random, subprocess, sys
+import cairocffi as cairo
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+W, H, FPS = 1080, 1920, 30
+SERIF = "Instrument Serif"
+SANS = "Inter"
+
+# (arriba, medio, horizonte, luz)
+PALETTES = [
+    ((0.05, 0.07, 0.16), (0.30, 0.20, 0.32), (0.95, 0.62, 0.34), (1.00, 0.86, 0.58)),   # amanecer dorado
+    ((0.07, 0.05, 0.14), (0.42, 0.20, 0.30), (0.96, 0.52, 0.42), (1.00, 0.80, 0.66)),   # atardecer rosado
+    ((0.02, 0.05, 0.12), (0.08, 0.18, 0.32), (0.42, 0.58, 0.72), (0.90, 0.94, 1.00)),   # noche con luz
+]
+GOLD = (1.0, 0.82, 0.42)
+
+
+def ease(u):
+    u = max(0.0, min(1.0, u))
+    return 1 - (1 - u) ** 3
+
+
+def mix(a, b, t):
+    return tuple(x + (y - x) * t for x, y in zip(a, b))
+
+
+def layout(cr, msg):
+    """Cada frase del mensaje -> renglones de palabras, con tamaño que quepa."""
+    maxw = 860
+    for size in range(92, 50, -4):
+        cr.select_font_face(SERIF, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
+        cr.set_font_size(size)
+        sp = cr.text_extents("a a")[4] - cr.text_extents("aa")[4]
+        blocks = []
+        for text, key in msg["lines"]:
+            text = text.replace("...", "…")
+            rows, row, rw = [], [], 0
+            for w in text.split():
+                is_key = key and key.lower() in w.lower().strip(".,;:!?¿¡…")
+                cr.select_font_face(SERIF, cairo.FONT_SLANT_ITALIC if is_key else cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
+                ww = cr.text_extents(w)[4]
+                if row and rw + sp + ww > maxw:
+                    rows.append((row, rw)); row, rw = [], 0
+                rw += (sp if row else 0) + ww
+                row.append((w, is_key, ww))
+            rows.append((row, rw))
+            blocks.append(rows)
+        n = sum(len(b) for b in blocks)
+        if n * size * 1.18 + (len(blocks) - 1) * size * 0.55 < 1000:
+            return blocks, size, sp
+    return blocks, size, sp
+
+
+def render(idx, out, stills=None):
+    msgs = json.load(open(os.path.join(HERE, "mensajes_video.json"), encoding="utf-8"))
+    msg = msgs[idx % len(msgs)]
+    rnd = random.Random(idx * 7 + 3)
+    top, mid, hor, light = PALETTES[idx % len(PALETTES)]
+    parts = [(rnd.uniform(0, W), rnd.uniform(0, H), rnd.uniform(1.5, 4.5), rnd.uniform(0.2, 0.7), rnd.uniform(0, 6.28)) for _ in range(70)]
+
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    cr = cairo.Context(surf)
+    blocks, size, sp = layout(cr, msg)
+    lh = size * 1.18
+    gap = size * 0.55
+    total_h = sum(len(b) for b in blocks) * lh + (len(blocks) - 1) * gap
+    y0 = H * 0.47 - total_h / 2 + size * 0.8
+
+    # tiempos: cada frase entra palabra por palabra; pausa para leer entre frases
+    step, t = 0.16, 0.9
+    timing = []
+    for b in blocks:
+        nw = sum(len(r) for r, _ in b)
+        timing.append(t)
+        t += nw * step + max(1.6, nw * 0.32)
+    dur = round(t + 2.6, 2)
+
+    def frame(t):
+        # cielo
+        g = cairo.LinearGradient(0, 0, 0, H)
+        rise = ease(t / dur)
+        g.add_color_stop_rgb(0, *top)
+        g.add_color_stop_rgb(0.55, *mix(mid, hor, 0.15 * rise))
+        g.add_color_stop_rgb(1, *mix(hor, light, 0.25 * rise))
+        cr.set_source(g); cr.paint()
+        # sol / luz que sube despacio
+        sy = H * (1.02 - 0.08 * rise)
+        for r, a in ((900, 0.35), (520, 0.35), (240, 0.45)):
+            rg = cairo.RadialGradient(W / 2, sy, 0, W / 2, sy, r)
+            rg.add_color_stop_rgba(0, *light, a)
+            rg.add_color_stop_rgba(1, *light, 0)
+            cr.set_source(rg); cr.paint()
+        # rayos suaves
+        cr.save(); cr.translate(W / 2, sy)
+        for k in range(14):
+            ang = -math.pi / 2 + (k - 6.5) * 0.17 + 0.03 * math.sin(t * 0.3 + k)
+            cr.move_to(0, 0)
+            cr.arc(0, 0, 2400, ang - 0.035, ang + 0.035)
+            cr.close_path()
+            cr.set_source_rgba(*light, 0.035)
+            cr.fill()
+        cr.restore()
+        # partículas doradas que flotan
+        for x, y, r, a, ph in parts:
+            yy = (y - t * 22 * r) % (H + 40) - 20
+            xx = x + 14 * math.sin(t * 0.6 + ph)
+            tw = 0.6 + 0.4 * math.sin(t * 1.7 + ph)
+            rg = cairo.RadialGradient(xx, yy, 0, xx, yy, r * 3)
+            rg.add_color_stop_rgba(0, *GOLD, a * tw)
+            rg.add_color_stop_rgba(1, *GOLD, 0)
+            cr.set_source(rg); cr.arc(xx, yy, r * 3, 0, 6.29); cr.fill()
+        # oscurecer detrás del texto para que se lea bien
+        vg = cairo.RadialGradient(W / 2, H * 0.47, 100, W / 2, H * 0.47, 900)
+        vg.add_color_stop_rgba(0, 0, 0, 0, 0.32)
+        vg.add_color_stop_rgba(1, 0, 0, 0, 0)
+        cr.set_source(vg); cr.paint()
+        # texto
+        y = y0
+        for bi, b in enumerate(blocks):
+            k = 0
+            for row, rw in b:
+                x = (W - rw) / 2
+                for w, is_key, ww in row:
+                    a = ease((t - timing[bi] - k * step) / 0.5)
+                    if a > 0:
+                        cr.select_font_face(SERIF, cairo.FONT_SLANT_ITALIC if is_key else cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
+                        cr.set_font_size(size)
+                        dy = 22 * (1 - a)
+                        cr.move_to(x + 3, y + dy + 4); cr.set_source_rgba(0, 0, 0, 0.35 * a); cr.show_text(w)
+                        cr.move_to(x, y + dy)
+                        cr.set_source_rgba(*(GOLD if is_key else (1, 1, 1)), a)
+                        cr.show_text(w)
+                    x += ww + sp; k += 1
+                y += lh
+            y += gap
+        # firma
+        a = 0.85 * ease((t - 0.3) / 1.0)
+        cr.select_font_face(SANS, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+        cr.set_font_size(34)
+        txt = "HABLA DIOS"
+        e = cr.text_extents(txt)
+        cr.move_to((W - e[4]) / 2, 250); cr.set_source_rgba(1, 1, 1, a * 0.8); cr.show_text(txt)
+        cr.set_source_rgba(*GOLD, a * 0.8); cr.rectangle(W / 2 - 40, 280, 80, 3); cr.fill()
+        # fundidos
+        fade = max(ease(1 - t / 0.5), ease((t - (dur - 0.8)) / 0.8))
+        if fade > 0:
+            cr.set_source_rgba(0, 0, 0, fade); cr.paint()
+        surf.flush()
+
+    if stills:
+        for s in stills:
+            frame(s)
+            surf.write_to_png(f"{out}_{s:05.2f}.png")
+        return dur
+    raw = out + ".v.mp4"
+    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}",
+                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                           "-pix_fmt", "yuv420p", raw], stdin=subprocess.PIPE)
+    for i in range(int(dur * FPS)):
+        frame(i / FPS)
+        ff.stdin.write(bytes(surf.get_data()))
+    ff.stdin.close(); ff.wait()
+    music = out + ".m.wav"
+    subprocess.run([sys.executable, os.path.join(ROOT, "engine", "music.py"), str(dur), music, "hope"], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-i", music, "-map", "0:v", "-map", "1:a",
+                    "-af", f"afade=t=in:d=1,afade=t=out:st={dur - 2:.2f}:d=2,loudnorm=I=-18:TP=-2",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-t", f"{dur:.2f}", "-movflags", "+faststart", out], check=True)
+    os.remove(raw); os.remove(music)
+    return dur
+
+
+if __name__ == "__main__":
+    st = None
+    if "--stills" in sys.argv:
+        st = [float(x) for x in sys.argv[sys.argv.index("--stills") + 1].split(",")]
+    print(render(int(sys.argv[1]), sys.argv[2], st))

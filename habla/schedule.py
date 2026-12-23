@@ -141,7 +141,8 @@ def check():
 def caption_video(m):
     text = " ".join(l[0] for l in m["lines"]).replace("... ...", " ").replace("...", "…")
     cta = CFG["video_ctas"][hash(text) % len(CFG["video_ctas"])]
-    return f"{text}\n\n{cta}\n\n" + " ".join(CFG["hashtags"])
+    follow = CFG.get("follow_line")
+    return f"{text}\n\n{cta}" + (f"\n{follow}" if follow else "") + "\n\n" + " ".join(CFG["hashtags"])
 
 
 def run(test=False):
@@ -173,10 +174,12 @@ def run(test=False):
             else:
                 if vids >= CFG["max_videos_per_run"]:
                     continue
-                import make_video
+                import text_reel
                 idx = s["next_video"]
+                os.makedirs(os.path.join(ROOT, "out", "habla"), exist_ok=True)
                 out = os.path.join(ROOT, "out", "habla", f"video_{idx}.mp4")
-                m = make_video.build(idx, out)
+                text_reel.render(idx, out)
+                m = json.load(open(os.path.join(HERE, "mensajes_video.json"), encoding="utf-8"))[idx]
                 title = m["lines"][0][0].rstrip(".…")
                 r = http("POST", f"{GRAPH}/{pid}/videos",
                          {"title": title[:90], "description": caption_video(m), "published": "false",
