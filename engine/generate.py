@@ -634,6 +634,7 @@ def make_race(seed, history=()):
     chars = [chars[k] for k in order]
     sp_t = next(c["stop"] for c in chars if c["role"] == "sprinter")
     cfg = {"scene": "race", "duration": 26.0, "characters": chars,
+           "view": "persp" if r.random() < 0.45 else "lanes",       # sometimes a 3/4 camera that follows the runners
            "hook": r.choice(RACE_HOOKS), "hook_colors": ["#ffffff", "#ffd34d"],
            "mid": [{"t": sp_t + 0.8, "lines": [sp[0].title(), r.choice(["ran out of breath.", "burned out.", "couldn't keep up."])],
                     "colors": ["#ffffff", sp[1]], "dur": 3.0},

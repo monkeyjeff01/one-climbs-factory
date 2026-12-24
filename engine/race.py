@@ -80,6 +80,91 @@ def comfort_stand(c, x, g, a=1.0):
     c.restore()
 
 
+VP = (700, 560)          # vanishing point of the 3/4 camera
+Z0, Z1 = 1.12, 5.6       # depth of the start line (near) and the finish line (far)
+
+
+def proj(lat, z):
+    """Ground point of lane position `lat` (0 = left edge, 4 = right edge) at depth z -> screen."""
+    return VP[0] + (lat - 2.6) * 300 / z, VP[1] + 1250 / z
+
+
+DEPTH = 34.0             # length of the race in ground units (3/4 camera)
+
+
+def persp_track(c, cam):
+    """Dark track seen at a 3/4 angle from a camera that follows the leader."""
+    p0, p1, p2, p3 = proj(0, 0.95), proj(4, 0.95), proj(4, 40), proj(0, 40)
+    c.move_to(*p0); c.line_to(*p1); c.line_to(*p2); c.line_to(*p3); c.close_path()
+    tg = cairo.LinearGradient(0, VP[1], 0, FH); tg.add_color_stop_rgb(0, .04, .04, .045); tg.add_color_stop_rgb(1, .13, .13, .14)
+    c.set_source(tg); c.fill()
+    for lat in range(5):
+        a, b = proj(lat, 0.95), proj(lat, 40)
+        c.move_to(*a); c.line_to(*b); c.set_source_rgba(.85, .68, .32, .85); c.set_line_width(5); c.stroke()
+    k0 = math.floor(cam)                       # distance marks sliding past = speed
+    for k in range(k0, k0 + 30, 2):
+        z = k - cam
+        if z < 0.95: continue
+        a, b = proj(0, z), proj(-0.25, z)
+        c.move_to(*a); c.line_to(*b); c.set_source_rgba(.85, .68, .32, .6); c.set_line_width(max(1.5, 6 / z)); c.stroke()
+    zf = DEPTH - cam                            # finish line
+    if zf > 0.95:
+        fa, fb = proj(0, zf), proj(4, zf)
+        for k in range(16):
+            u0, u1 = k / 16, (k + 1) / 16
+            c.move_to(lerp(fa[0], fb[0], u0), fa[1]); c.line_to(lerp(fa[0], fb[0], u1), fa[1])
+            c.set_source_rgb(*((1, 1, 1) if k % 2 else (.15, .15, .15))); c.set_line_width(max(3, 18 / zf)); c.stroke()
+
+
+def render_persp_frame(c, cfg, chars, tracks, stops, i, t, T):
+    g = cairo.LinearGradient(0, 0, 0, FH)
+    g.add_color_stop_rgb(0, .03, .03, .035); g.add_color_stop_rgb(1, .06, .06, .065); c.set_source(g); c.paint()
+    lg = cairo.RadialGradient(VP[0], VP[1] + 120, 0, VP[0], VP[1] + 120, 700)
+    lg.add_color_stop_rgba(0, 1, .9, .7, .16); lg.add_color_stop_rgba(1, 1, .9, .7, 0); c.set_source(lg); c.paint()
+    dep = lambda x: clamp((x - X0) / (XEND - X0)) * DEPTH
+    wi = next(k for k, ch in enumerate(chars) if ch["role"] == "winner")
+    cam = min(dep(tracks[wi][i]), DEPTH) - 2.4     # follow the leader, stop at the finish
+    persp_track(c, cam)
+    items = []
+    for li, (ch, xs) in enumerate(zip(chars, tracks)):
+        role = ch["role"]; x = xs[i]; stop = stops[role]
+        items.append((dep(x) - cam, li, ch, role, x, stop))
+        if role == "comfort":
+            items.append((dep(X0 + 58 * (stop - 0.6) + 60) - cam + 0.3, li, None, "stand", 0, 0))
+    labs = []
+    for z, li, ch, role, x, stop in sorted(items, key=lambda it: -it[0]):
+        if z < 0.75:            # fell behind the camera
+            continue
+        lat = li + 0.5
+        if role == "stand":
+            sx, sy = proj(lat + 0.95, z)
+            c.save(); c.translate(sx, sy); c.scale(2.2 / z, 2.2 / z); comfort_stand(c, 0, 0); c.restore()
+            continue
+        sx, sy = proj(lat, z)
+        state = "run"
+        if role == "sprinter" and t > stop + 0.8: state = "tired" if t < stop + 4 else "sit"
+        if role == "distracted" and t > stop: state = "phone"
+        if role == "comfort" and t > stop + 0.3: state = "sit"
+        if role == "winner" and x >= XEND - 5: state = "stand"
+        global SC
+        keep = SC; SC = 1.6 / z
+        hd = runner(c, sx, sy, t, role, state, HERO if role == "winner" else GREY, li)
+        SC = keep
+        labs.append((hd[0], hd[1] - 70 / z, ch["name"].title(), hexrgb(ch["label"]), 1.0, max(22, min(54, int(96 / z)))))
+    for x, y, txt, col, a, sz in labs:
+        label(c, x, y, txt, col, a, sz)
+
+
+def draw_texts(c, cfg, t, T):
+    ha = smooth(t / .4) * (1 - smooth((t - 2.6) / .3))
+    if ha > 0: text_block(c, cfg["hook"], 230, 68, ha, [hexrgb(x) for x in cfg["hook_colors"]])
+    for m in cfg.get("mid", []):
+        ma = smooth((t - m["t"]) / .3) * (1 - smooth((t - m["t"] - m.get("dur", 3.0)) / .4))
+        if ma > 0: text_block(c, m["lines"], 230, 62, ma, [hexrgb(x) for x in m["colors"]])
+    ea = smooth((t - (T - 3.8)) / .6)
+    if ea > 0: text_block(c, cfg["ending"], 200, 56, ea, [hexrgb(x) for x in cfg["ending_colors"]])
+
+
 def render(cfg, out, stills=None):
     os.makedirs(out, exist_ok=True)
     T = cfg["duration"]; n = int(T * FPS)
@@ -98,6 +183,13 @@ def render(cfg, out, stills=None):
         frame = np.zeros((FH, FW, 4), np.uint8)
         s = cairo.ImageSurface.create_for_data(memoryview(frame.reshape(-1)), cairo.FORMAT_ARGB32, FW, FH, FW * 4)
         c = cairo.Context(s)
+        if cfg.get("view") == "persp":
+            render_persp_frame(c, cfg, chars, tracks, stops, i, t, T)
+            draw_texts(c, cfg, t, T)
+            s.flush()
+            if stills: cv2.imwrite(os.path.join(out, f"still_{t:05.2f}.jpg"), frame[:, :, :3], [cv2.IMWRITE_JPEG_QUALITY, 88])
+            else: ff.stdin.write(frame.tobytes())
+            continue
         g = cairo.LinearGradient(0, 0, 0, FH)
         g.add_color_stop_rgb(0, .07, .07, .08); g.add_color_stop_rgb(1, .02, .02, .025); c.set_source(g); c.paint()
         # stadium lights
@@ -136,13 +228,7 @@ def render(cfg, out, stills=None):
                     c.arc(XEND + math.cos(a_) * (40 + ft * 40), gy - 140 + math.sin(a_) * (30 + ft * 30), 4, 0, 6.29)
                     c.set_source_rgba(1, .85, .4, max(0, 1 - ft / 3)); c.fill()
         for x, y, txt, col, a in labs: label(c, x, y, txt, col, a, 30)
-        ha = smooth(t / .4) * (1 - smooth((t - 2.6) / .3))
-        if ha > 0: text_block(c, cfg["hook"], 230, 68, ha, [hexrgb(x) for x in cfg["hook_colors"]])
-        for m in cfg.get("mid", []):
-            ma = smooth((t - m["t"]) / .3) * (1 - smooth((t - m["t"] - m.get("dur", 3.0)) / .4))
-            if ma > 0: text_block(c, m["lines"], 230, 62, ma, [hexrgb(x) for x in m["colors"]])
-        ea = smooth((t - (T - 3.8)) / .6)
-        if ea > 0: text_block(c, cfg["ending"], 200, 56, ea, [hexrgb(x) for x in cfg["ending_colors"]])
+        draw_texts(c, cfg, t, T)
         s.flush()
         if stills: cv2.imwrite(os.path.join(out, f"still_{t:05.2f}.jpg"), frame[:, :, :3], [cv2.IMWRITE_JPEG_QUALITY, 88])
         else: ff.stdin.write(frame.tobytes())
