@@ -1,0 +1,1039 @@
+{
+ "id": "long_say_no",
+ "format": "16:9",
+ "title": "What If You Said NO for 30 Days?",
+ "cta": "What do you need to say no to? 👇",
+ "thumb": {
+  "left": "YES TO ALL",
+  "right": "30 DAYS OF NO",
+  "text": "JUST SAY NO",
+  "left_emo": "despair",
+  "right_emo": "joy",
+  "left_set": "office",
+  "right_set": "rooftop",
+  "left_scene": "sad",
+  "right_scene": "summit"
+ },
+ "lines": [
+  {
+   "text": "This is Sam.",
+   "scene": "talk",
+   "setting": "street",
+   "emo": "calm",
+   "shot": "wide"
+  },
+  {
+   "text": "And Sam has a problem nobody can see.",
+   "scene": "walk",
+   "setting": "street",
+   "emo": "tired"
+  },
+  {
+   "text": "Sam can't say no.",
+   "scene": "talk",
+   "setting": "street",
+   "emo": "anxious",
+   "shot": "close"
+  },
+  {
+   "text": "Not to his boss. Not to his friends. Not to anyone.",
+   "scene": "hook",
+   "setting": "office",
+   "emo": "surprised",
+   "label": "YES TO ALL"
+  },
+  {
+   "text": "Can you stay late? Yes.",
+   "scene": "crowd",
+   "setting": "office",
+   "emo": "anxious"
+  },
+  {
+   "text": "Can you cover my shift? Yes.",
+   "scene": "crowd",
+   "setting": "office",
+   "emo": "anxious"
+  },
+  {
+   "text": "Can you lend me some money? Of course.",
+   "scene": "friends",
+   "setting": "street",
+   "emo": "tired"
+  },
+  {
+   "text": "And every night, Sam falls into bed with nothing left for himself.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "despair"
+  },
+  {
+   "text": "So tonight, Sam makes a strange decision.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "doubt",
+   "shot": "close"
+  },
+  {
+   "text": "For thirty days, he is going to practice one tiny word.",
+   "scene": "hook",
+   "setting": "bedroom",
+   "emo": "surprised",
+   "label": "30 DAYS"
+  },
+  {
+   "text": "No.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "angry",
+   "shot": "extreme",
+   "speaker": "sam"
+  },
+  {
+   "text": "What happens next surprised everyone. Especially Sam.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "Let me show you a normal Monday in Sam's life.",
+   "scene": "desk",
+   "setting": "office",
+   "emo": "tired",
+   "chapter": "CHAPTER 1 · THE YES MACHINE"
+  },
+  {
+   "text": "Six a.m. The alarm screams.",
+   "scene": "alarm",
+   "setting": "bedroom",
+   "emo": "tired"
+  },
+  {
+   "text": "Before his feet touch the floor, there are twelve messages.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "anxious"
+  },
+  {
+   "text": "A friend needs a ride. A coworker needs a favor. His cousin needs help moving. Again.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "anxious"
+  },
+  {
+   "text": "Sam says yes to all of them.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "tired"
+  },
+  {
+   "text": "He drives across town for the ride.",
+   "scene": "walk",
+   "setting": "street",
+   "emo": "tired"
+  },
+  {
+   "text": "He finishes his coworker's report before his own.",
+   "scene": "desk",
+   "setting": "office",
+   "emo": "frustrated"
+  },
+  {
+   "text": "At lunch, his boss drops a new project on his desk.",
+   "scene": "crowd",
+   "setting": "office",
+   "emo": "smug"
+  },
+  {
+   "text": "You don't mind, right? You're always so helpful.",
+   "scene": "crowd",
+   "setting": "office",
+   "emo": "smug"
+  },
+  {
+   "text": "Sam smiles. That smile is starting to hurt.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "smile",
+   "shot": "close"
+  },
+  {
+   "text": "He works until nine p.m.",
+   "scene": "desk",
+   "setting": "office",
+   "emo": "tired"
+  },
+  {
+   "text": "On the way home he remembers he promised to help his cousin tonight too.",
+   "scene": "walk",
+   "setting": "park_night",
+   "emo": "tired"
+  },
+  {
+   "text": "He eats cold pasta standing up, at eleven p.m.",
+   "scene": "sad",
+   "setting": "kitchen",
+   "emo": "despair"
+  },
+  {
+   "text": "Sam used to paint. He used to run. He used to call his mom on Sundays.",
+   "scene": "talk",
+   "setting": "kitchen",
+   "emo": "sad"
+  },
+  {
+   "text": "Now he doesn't do any of it.",
+   "scene": "sad",
+   "setting": "kitchen",
+   "emo": "sad"
+  },
+  {
+   "text": "Because there is no time left for Sam.",
+   "scene": "talk",
+   "setting": "kitchen",
+   "emo": "doubt",
+   "shot": "close"
+  },
+  {
+   "text": "Here is the thing about saying yes to everything.",
+   "scene": "read",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "Every yes to someone else is a no to something in your own life.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "Sam had been saying no to himself for years. He just never heard it.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "sad"
+  },
+  {
+   "text": "Then came a Thursday Sam will never forget.",
+   "scene": "alarm",
+   "setting": "bedroom",
+   "emo": "tired",
+   "chapter": "CHAPTER 2 · THE BREAKING POINT"
+  },
+  {
+   "text": "He had been awake for twenty hours.",
+   "scene": "desk",
+   "setting": "office",
+   "emo": "tired"
+  },
+  {
+   "text": "His phone buzzed. It was his mom.",
+   "scene": "phone",
+   "setting": "office",
+   "emo": "anxious"
+  },
+  {
+   "text": "Are you coming to dinner Sunday? You missed the last three.",
+   "scene": "phone",
+   "setting": "office",
+   "emo": "sad"
+  },
+  {
+   "text": "And at that exact moment his boss walked in.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "tired",
+   "shot": "close"
+  },
+  {
+   "text": "I need you here this weekend. Big deadline.",
+   "scene": "crowd",
+   "setting": "office",
+   "emo": "smug",
+   "speaker": "other"
+  },
+  {
+   "text": "Sam opened his mouth to say yes. Like always.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "anxious"
+  },
+  {
+   "text": "But nothing came out.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "crying",
+   "shot": "extreme"
+  },
+  {
+   "text": "His hands were shaking. His heart was racing.",
+   "scene": "sad",
+   "setting": "office",
+   "emo": "despair"
+  },
+  {
+   "text": "That night, Sam ended up at the clinic with chest pain.",
+   "scene": "talk",
+   "setting": "hospital",
+   "emo": "anxious"
+  },
+  {
+   "text": "It wasn't his heart. It was stress. Pure, crushing stress.",
+   "scene": "talk",
+   "setting": "hospital",
+   "emo": "calm"
+  },
+  {
+   "text": "The doctor looked at him and asked one question.",
+   "scene": "friends",
+   "setting": "hospital",
+   "emo": "calm",
+   "speaker": "other"
+  },
+  {
+   "text": "When was the last time you did something just for you?",
+   "scene": "friends",
+   "setting": "hospital",
+   "emo": "calm",
+   "speaker": "other"
+  },
+  {
+   "text": "Sam couldn't remember.",
+   "scene": "talk",
+   "setting": "hospital",
+   "emo": "doubt",
+   "shot": "close"
+  },
+  {
+   "text": "Not one single thing.",
+   "scene": "sad",
+   "setting": "hospital",
+   "emo": "sad"
+  },
+  {
+   "text": "He walked home in the dark, thinking.",
+   "scene": "walk",
+   "setting": "park_night",
+   "emo": "sad"
+  },
+  {
+   "text": "He didn't need a new job. He didn't need a vacation.",
+   "scene": "talk",
+   "setting": "park_night",
+   "emo": "doubt"
+  },
+  {
+   "text": "He needed a word. One word he had forgotten how to say.",
+   "scene": "talk",
+   "setting": "park_night",
+   "emo": "surprised",
+   "shot": "close"
+  },
+  {
+   "text": "That night Sam opened a notebook and wrote one rule.",
+   "scene": "read",
+   "setting": "bedroom",
+   "emo": "calm",
+   "chapter": "CHAPTER 3 · THE EXPERIMENT"
+  },
+  {
+   "text": "For thirty days, before every yes, wait ten seconds.",
+   "scene": "hook",
+   "setting": "bedroom",
+   "emo": "surprised",
+   "label": "THE RULE"
+  },
+  {
+   "text": "Then ask: do I really want to do this? Or am I just afraid to disappoint?",
+   "scene": "read",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "If the answer was fear, he would say no. Politely. Kindly. But clearly.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "It sounded easy.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "doubt"
+  },
+  {
+   "text": "It was the hardest thing Sam had ever tried.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "anxious",
+   "shot": "close"
+  },
+  {
+   "text": "Day one.",
+   "scene": "alarm",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "A message. Hey, can you drive me to the airport at five a.m.?",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "anxious"
+  },
+  {
+   "text": "Sam's thumb was already typing yes.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "anxious"
+  },
+  {
+   "text": "He stopped. One. Two. Three. All the way to ten.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "calm",
+   "shot": "extreme"
+  },
+  {
+   "text": "He typed: Sorry, I can't this time. But I hope you have a great trip.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "anxious"
+  },
+  {
+   "text": "His finger hovered over send for a full minute.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "anxious"
+  },
+  {
+   "text": "Then he pressed it.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "surprised"
+  },
+  {
+   "text": "And he waited for the world to end.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "anxious"
+  },
+  {
+   "text": "The reply came two minutes later.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "surprised"
+  },
+  {
+   "text": "No worries! I'll get a taxi.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "surprised"
+  },
+  {
+   "text": "That was it. No drama. No anger. Just, no worries.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "joy",
+   "shot": "close"
+  },
+  {
+   "text": "Sam stared at the screen. Had it always been this easy?",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "surprised"
+  },
+  {
+   "text": "Not every no went that smoothly.",
+   "scene": "walk",
+   "setting": "street",
+   "emo": "calm",
+   "chapter": "CHAPTER 4 · THE PUSHBACK"
+  },
+  {
+   "text": "On day four, his boss dropped another weekend project on him.",
+   "scene": "crowd",
+   "setting": "office",
+   "emo": "smug"
+  },
+  {
+   "text": "Sam counted to ten. His heart was pounding.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "anxious"
+  },
+  {
+   "text": "I can't take this one. My plate is full, and I want to do my current work well.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "calm",
+   "speaker": "sam"
+  },
+  {
+   "text": "The room went silent.",
+   "scene": "crowd",
+   "setting": "office",
+   "emo": "angry"
+  },
+  {
+   "text": "Excuse me?",
+   "scene": "crowd",
+   "setting": "office",
+   "emo": "angry",
+   "speaker": "other"
+  },
+  {
+   "text": "Sam wanted to take it back. Every cell in his body screamed, just say yes.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "anxious",
+   "shot": "close"
+  },
+  {
+   "text": "But he didn't.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "calm",
+   "shot": "extreme"
+  },
+  {
+   "text": "His boss stared at him for a long moment. Then shrugged and walked away.",
+   "scene": "crowd",
+   "setting": "office",
+   "emo": "doubt"
+  },
+  {
+   "text": "Sam spent the rest of the day sure he was getting fired.",
+   "scene": "sad",
+   "setting": "office",
+   "emo": "anxious"
+  },
+  {
+   "text": "He wasn't.",
+   "scene": "desk",
+   "setting": "office",
+   "emo": "surprised"
+  },
+  {
+   "text": "The project went to someone else. And the world kept turning.",
+   "scene": "desk",
+   "setting": "office",
+   "emo": "surprised"
+  },
+  {
+   "text": "His friends were harder.",
+   "scene": "crowd",
+   "setting": "street",
+   "emo": "smug"
+  },
+  {
+   "text": "You've changed, man. You used to be fun.",
+   "scene": "crowd",
+   "setting": "street",
+   "emo": "smug",
+   "speaker": "other"
+  },
+  {
+   "text": "That one hurt.",
+   "scene": "talk",
+   "setting": "street",
+   "emo": "sad"
+  },
+  {
+   "text": "Sam walked home wondering if he was becoming a bad person.",
+   "scene": "walk",
+   "setting": "street",
+   "emo": "sad"
+  },
+  {
+   "text": "Because when you've been the yes person your whole life, saying no feels like betrayal.",
+   "scene": "talk",
+   "setting": "park",
+   "emo": "sad"
+  },
+  {
+   "text": "But it isn't. It's just honesty.",
+   "scene": "talk",
+   "setting": "park",
+   "emo": "calm"
+  },
+  {
+   "text": "And honesty always costs something at first.",
+   "scene": "talk",
+   "setting": "park",
+   "emo": "calm",
+   "shot": "close"
+  },
+  {
+   "text": "Day ten.",
+   "scene": "alarm",
+   "setting": "bedroom",
+   "emo": "calm",
+   "label": "DAY 10",
+   "chapter": "CHAPTER 5 · THE TIME COMES BACK"
+  },
+  {
+   "text": "Something strange happened. Sam woke up before his alarm.",
+   "scene": "wake_early",
+   "setting": "bedroom",
+   "emo": "smile"
+  },
+  {
+   "text": "He felt rested. For the first time in months.",
+   "scene": "sit_up",
+   "setting": "bedroom",
+   "emo": "surprised"
+  },
+  {
+   "text": "He had said no eleven times in ten days.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "smile"
+  },
+  {
+   "text": "And those eleven nos had given him back almost fifteen hours.",
+   "scene": "hook",
+   "setting": "bedroom",
+   "emo": "joy",
+   "label": "+15 HOURS"
+  },
+  {
+   "text": "Fifteen hours. What do you do with fifteen free hours?",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "At first, Sam didn't know.",
+   "scene": "read",
+   "setting": "kitchen",
+   "emo": "calm"
+  },
+  {
+   "text": "He actually sat on the floor feeling guilty for doing nothing.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "doubt"
+  },
+  {
+   "text": "Then he saw his old paint brushes in the corner, covered in dust.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "He picked one up.",
+   "scene": "read",
+   "setting": "bedroom",
+   "emo": "smile"
+  },
+  {
+   "text": "He painted for two hours. Badly. Happily.",
+   "scene": "read",
+   "setting": "bedroom",
+   "emo": "joy"
+  },
+  {
+   "text": "The next morning he went for a short run. Just ten minutes.",
+   "scene": "run",
+   "setting": "park",
+   "emo": "smile"
+  },
+  {
+   "text": "The morning after that, fifteen.",
+   "scene": "run",
+   "setting": "park",
+   "emo": "joy"
+  },
+  {
+   "text": "And on Sunday he did something he hadn't done in months.",
+   "scene": "phone",
+   "setting": "kitchen",
+   "emo": "love"
+  },
+  {
+   "text": "He went to his mom's house for dinner.",
+   "scene": "friends",
+   "setting": "kitchen",
+   "emo": "love"
+  },
+  {
+   "text": "You look different, she said. You look like you again.",
+   "scene": "friends",
+   "setting": "kitchen",
+   "emo": "love",
+   "speaker": "other"
+  },
+  {
+   "text": "Sam had to step outside for a minute. So nobody would see him cry.",
+   "scene": "talk",
+   "setting": "kitchen",
+   "emo": "crying",
+   "shot": "close"
+  },
+  {
+   "text": "By week three, Sam noticed something else.",
+   "scene": "walk",
+   "setting": "street",
+   "emo": "calm",
+   "chapter": "CHAPTER 6 · THE REAL FRIENDS"
+  },
+  {
+   "text": "Some people stopped texting him.",
+   "scene": "phone",
+   "setting": "street",
+   "emo": "surprised"
+  },
+  {
+   "text": "The ones who only called when they needed a favor.",
+   "scene": "talk",
+   "setting": "street",
+   "emo": "doubt"
+  },
+  {
+   "text": "At first that hurt.",
+   "scene": "talk",
+   "setting": "street",
+   "emo": "sad"
+  },
+  {
+   "text": "Then Sam realized something.",
+   "scene": "talk",
+   "setting": "street",
+   "emo": "calm",
+   "shot": "close"
+  },
+  {
+   "text": "Those people weren't losing a friend. They were losing a free service.",
+   "scene": "talk",
+   "setting": "street",
+   "emo": "calm"
+  },
+  {
+   "text": "But other people stayed. And some of them came closer.",
+   "scene": "friends",
+   "setting": "park",
+   "emo": "smile"
+  },
+  {
+   "text": "His old friend Leo invited him for coffee. Just to talk.",
+   "scene": "friends",
+   "setting": "park",
+   "emo": "smile",
+   "speaker": "other"
+  },
+  {
+   "text": "No favor. No request. Just coffee.",
+   "scene": "friends",
+   "setting": "park",
+   "emo": "joy"
+  },
+  {
+   "text": "Leo said, Honestly, I always felt bad asking you for stuff. You never said no.",
+   "scene": "friends",
+   "setting": "park",
+   "emo": "love",
+   "speaker": "other"
+  },
+  {
+   "text": "I'm glad you finally have boundaries. It makes me trust you more.",
+   "scene": "friends",
+   "setting": "park",
+   "emo": "surprised",
+   "speaker": "other"
+  },
+  {
+   "text": "Trust him more?",
+   "scene": "talk",
+   "setting": "park",
+   "emo": "surprised",
+   "shot": "close"
+  },
+  {
+   "text": "Sam had always believed that saying yes made people love him.",
+   "scene": "talk",
+   "setting": "park",
+   "emo": "calm"
+  },
+  {
+   "text": "But it was the opposite.",
+   "scene": "talk",
+   "setting": "park",
+   "emo": "calm"
+  },
+  {
+   "text": "When your yes is automatic, it means nothing.",
+   "scene": "talk",
+   "setting": "park",
+   "emo": "joy"
+  },
+  {
+   "text": "When people know you can say no, your yes finally means something.",
+   "scene": "talk",
+   "setting": "park",
+   "emo": "proud",
+   "shot": "close"
+  },
+  {
+   "text": "Day twenty-four. The biggest test arrived.",
+   "scene": "desk",
+   "setting": "office",
+   "emo": "calm",
+   "label": "DAY 24",
+   "chapter": "CHAPTER 7 · THE BIG TEST"
+  },
+  {
+   "text": "His boss called him into the office.",
+   "scene": "crowd",
+   "setting": "office",
+   "emo": "smug"
+  },
+  {
+   "text": "We need someone to lead the new team. It means more hours. A lot more.",
+   "scene": "crowd",
+   "setting": "office",
+   "emo": "smug",
+   "speaker": "other"
+  },
+  {
+   "text": "The old Sam would have said yes before the sentence was finished.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "anxious"
+  },
+  {
+   "text": "The new Sam counted to ten.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "calm",
+   "shot": "extreme"
+  },
+  {
+   "text": "Then he asked a question he had never asked before.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "calm"
+  },
+  {
+   "text": "What would come off my plate if I take this on?",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "calm",
+   "speaker": "sam"
+  },
+  {
+   "text": "His boss blinked. Nobody had ever asked that.",
+   "scene": "crowd",
+   "setting": "office",
+   "emo": "surprised"
+  },
+  {
+   "text": "Well, I guess we could move the reports to someone else.",
+   "scene": "crowd",
+   "setting": "office",
+   "emo": "doubt",
+   "speaker": "other"
+  },
+  {
+   "text": "They talked. They negotiated. Sam set clear hours.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "proud"
+  },
+  {
+   "text": "I'll lead the team. But I leave at six. Every day.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "calm",
+   "speaker": "sam"
+  },
+  {
+   "text": "And his boss said yes.",
+   "scene": "crowd",
+   "setting": "office",
+   "emo": "smile"
+  },
+  {
+   "text": "Sam got the promotion. With a raise. And his evenings.",
+   "scene": "summit",
+   "setting": "office",
+   "emo": "joy"
+  },
+  {
+   "text": "Saying no didn't hurt his career. It saved it.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "proud",
+   "shot": "close"
+  },
+  {
+   "text": "Day thirty.",
+   "scene": "alarm",
+   "setting": "bedroom",
+   "emo": "calm",
+   "label": "DAY 30",
+   "chapter": "CHAPTER 8 · DAY 30"
+  },
+  {
+   "text": "Sam woke up at six. Rested.",
+   "scene": "wake_early",
+   "setting": "bedroom",
+   "emo": "smile"
+  },
+  {
+   "text": "He ran four kilometers before breakfast.",
+   "scene": "run",
+   "setting": "park",
+   "emo": "joy"
+  },
+  {
+   "text": "Three paintings were drying in his room.",
+   "scene": "read",
+   "setting": "bedroom",
+   "emo": "joy"
+  },
+  {
+   "text": "He had called his mom every Sunday.",
+   "scene": "phone",
+   "setting": "kitchen",
+   "emo": "love"
+  },
+  {
+   "text": "He had fewer friends than a month ago. But they were real.",
+   "scene": "friends",
+   "setting": "park",
+   "emo": "joy"
+  },
+  {
+   "text": "He was leading a team. And leaving at six.",
+   "scene": "desk",
+   "setting": "office",
+   "emo": "proud"
+  },
+  {
+   "text": "That night, Sam opened the notebook again and counted.",
+   "scene": "read",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "Forty-three nos in thirty days.",
+   "scene": "hook",
+   "setting": "bedroom",
+   "emo": "surprised",
+   "label": "43 NOS"
+  },
+  {
+   "text": "And how many disasters did those forty-three nos cause?",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "Zero.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "joy",
+   "shot": "extreme"
+  },
+  {
+   "text": "A few awkward moments. A few annoyed faces. That was all.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "smile"
+  },
+  {
+   "text": "Every fear Sam had about saying no turned out to be bigger in his head than in real life.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "proud"
+  },
+  {
+   "text": "He walked up to the rooftop and watched the city lights.",
+   "scene": "summit",
+   "setting": "rooftop",
+   "emo": "joy"
+  },
+  {
+   "text": "For the first time in years, his life felt like his own.",
+   "scene": "summit",
+   "setting": "rooftop",
+   "emo": "proud"
+  },
+  {
+   "text": "So here is what Sam learned. And what I want you to remember.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "smile",
+   "chapter": "THE LESSON",
+   "speaker": "sam"
+  },
+  {
+   "text": "Saying no is not selfish. It is how you protect the things that matter.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "calm",
+   "speaker": "sam"
+  },
+  {
+   "text": "Every time you say yes to something you don't want, you are saying no to your health, your dreams, the people you love.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "calm",
+   "speaker": "sam"
+  },
+  {
+   "text": "You don't need to be rude. You don't need to explain everything.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "calm",
+   "speaker": "sam"
+  },
+  {
+   "text": "Just stop. Count to ten. And ask yourself, do I want this, or am I afraid?",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "calm",
+   "speaker": "sam"
+  },
+  {
+   "text": "The people who really care about you will stay.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "smile",
+   "speaker": "sam"
+  },
+  {
+   "text": "And the ones who leave were only there for your yes.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "smile",
+   "speaker": "sam"
+  },
+  {
+   "text": "Try it this week. Say no once. Just once. Kindly.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "proud",
+   "speaker": "sam"
+  },
+  {
+   "text": "Then notice what you do with the time you get back.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "proud",
+   "speaker": "sam"
+  },
+  {
+   "text": "Tell me in the comments. What is one thing you need to say no to?",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "smile",
+   "speaker": "sam"
+  },
+  {
+   "text": "And I'll see you in the next climb.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "smile",
+   "speaker": "sam"
+  }
+ ]
+}
