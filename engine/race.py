@@ -89,11 +89,14 @@ def proj(lat, z):
     return VP[0] + (lat - 2.6) * 300 / z, VP[1] + 1250 / z
 
 
-DEPTH = 34.0             # length of the race in ground units (3/4 camera)
+DEPTH = 16.0             # length of the race in ground units (3/4 camera)
 
 
 def persp_track(c, cam):
     """Dark track seen at a 3/4 angle from a camera that follows the leader."""
+    for a0, a1, shade in ((-3.5, 0, .10), (4, 7.5, .10)):     # sidewalks on both sides
+        q = [proj(a0, 0.95), proj(a1, 0.95), proj(a1, 40), proj(a0, 40)]
+        c.move_to(*q[0]); [c.line_to(*v) for v in q[1:]]; c.close_path(); c.set_source_rgb(shade, shade, shade + .01); c.fill()
     p0, p1, p2, p3 = proj(0, 0.95), proj(4, 0.95), proj(4, 40), proj(0, 40)
     c.move_to(*p0); c.line_to(*p1); c.line_to(*p2); c.line_to(*p3); c.close_path()
     tg = cairo.LinearGradient(0, VP[1], 0, FH); tg.add_color_stop_rgb(0, .04, .04, .045); tg.add_color_stop_rgb(1, .13, .13, .14)
@@ -107,13 +110,141 @@ def persp_track(c, cam):
         if z < 0.95: continue
         a, b = proj(0, z), proj(-0.25, z)
         c.move_to(*a); c.line_to(*b); c.set_source_rgba(.85, .68, .32, .6); c.set_line_width(max(1.5, 6 / z)); c.stroke()
-    zf = DEPTH - cam                            # finish line
+    zf = DEPTH - cam                            # finish line + lit arch, visible from the start
     if zf > 0.95:
+        la, lb = proj(-0.15, zf), proj(4.15, zf)
+        hgt = 980 / zf
+        glow = cairo.RadialGradient((la[0] + lb[0]) / 2, la[1] - hgt * 0.8, 0, (la[0] + lb[0]) / 2, la[1] - hgt * 0.8, 1400 / zf)
+        glow.add_color_stop_rgba(0, 1, .85, .5, .35); glow.add_color_stop_rgba(1, 1, .85, .5, 0); c.set_source(glow); c.paint()
+        for px in (la[0], lb[0]):
+            c.move_to(px, la[1]); c.line_to(px, la[1] - hgt); c.set_source_rgb(.85, .85, .88); c.set_line_width(max(2, 26 / zf)); c.stroke()
+        bh = 230 / zf
+        c.rectangle(la[0], la[1] - hgt, lb[0] - la[0], bh); c.set_source_rgb(.1, .1, .11); c.fill_preserve()
+        c.set_source_rgb(1, .8, .3); c.set_line_width(max(1, 8 / zf)); c.stroke()
+        c.select_font_face("Poppins", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(max(8, 160 / zf))
+        e = c.text_extents("FINISH"); c.move_to((la[0] + lb[0]) / 2 - e[2] / 2 - e[0], la[1] - hgt + bh / 2 + e[3] / 2)
+        c.set_source_rgb(1, .85, .4); c.show_text("FINISH")
         fa, fb = proj(0, zf), proj(4, zf)
         for k in range(16):
             u0, u1 = k / 16, (k + 1) / 16
             c.move_to(lerp(fa[0], fb[0], u0), fa[1]); c.line_to(lerp(fa[0], fb[0], u1), fa[1])
             c.set_source_rgb(*((1, 1, 1) if k % 2 else (.15, .15, .15))); c.set_line_width(max(3, 18 / zf)); c.stroke()
+
+
+def _cap(c, pts, w, col):
+    c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND)
+    for lw, cc in ((w + 9, (0, 0, 0)), (w, col)):
+        c.move_to(*pts[0]); [c.line_to(*q) for q in pts[1:]]
+        c.set_line_width(lw); c.set_source_rgb(*cc); c.stroke()
+
+
+SIDE_KINDS = ["tree", "tree", "people", "stall", "bench", "tree", "people", "lamp"]
+STALL_NAMES = ["SNACKS", "COFFEE", "SALE", "FAST FOOD", "TV", "GAMES", "SODA"]
+
+
+def side_items(cam):
+    """Roadside things (trees, people, stalls, benches, lamps) every few metres on both sides, fixed in the world."""
+    out = []
+    for k in range(int(cam) - 1, int(cam) + 40):
+        for side in (0, 1):
+            r = (k * 7919 + side * 104729) % 1000 / 1000.0
+            kind = SIDE_KINDS[int(r * 997) % len(SIDE_KINDS)]
+            z = k * 0.9 + side * 0.45 - cam
+            if 1.05 < z < 30:
+                lat = (-0.9 - r * 0.8) if side == 0 else (4.9 + r * 0.8)
+                out.append((z, kind, lat, k * 2 + side))
+    return out
+
+
+def draw_side(c, kind, lat, z, seed, t):
+    x, y = proj(lat, z); sc = 1.9 / z
+    c.save(); c.translate(x, y); c.scale(sc, sc)
+    if kind == "tree":
+        c.move_to(-12, 0); c.line_to(-8, -260); c.line_to(8, -260); c.line_to(12, 0); c.close_path(); c.set_source_rgb(.16, .16, .17); c.fill()
+        sw = 6 * math.sin(t * 1.3 + seed)
+        for dx, dy, r in ((0, -330, 110), (-70, -270, 80), (70, -270, 80)):
+            c.arc(dx + sw, dy, r, 0, 6.29); c.set_source_rgb(.30, .31, .33); c.fill()
+        c.arc(-25 + sw, -360, 60, 0, 6.29); c.set_source_rgb(.38, .39, .41); c.fill()
+    elif kind == "lamp":
+        c.move_to(0, 0); c.line_to(0, -420); c.set_source_rgb(.2, .2, .22); c.set_line_width(10); c.stroke()
+        gg = cairo.RadialGradient(0, -420, 0, 0, -420, 120); gg.add_color_stop_rgba(0, 1, .9, .7, .7); gg.add_color_stop_rgba(1, 1, .9, .7, 0)
+        c.set_source(gg); c.arc(0, -420, 120, 0, 6.29); c.fill()
+    elif kind == "bench":
+        c.rectangle(-90, -70, 180, 16); c.set_source_rgb(.42, .42, .44); c.fill()
+        c.rectangle(-90, -120, 180, 14); c.fill()
+        for lx in (-80, 70): c.rectangle(lx, -70, 10, 70); c.fill()
+        if seed % 3 == 0:     # someone sitting and watching
+            draw(c, sit_floor(), -10, -60, scale=0.55, col=(0.66, 0.67, 0.7), face=emo("smile", t))
+    elif kind == "stall":
+        name = STALL_NAMES[seed % len(STALL_NAMES)]
+        c.rectangle(-110, -190, 220, 190); c.set_source_rgb(.24, .24, .26); c.fill()
+        for i in range(9):
+            c.rectangle(-125 + i * 28, -235, 28, 45); c.set_source_rgb(*((.85, .85, .88) if i % 2 else (.35, .35, .38))); c.fill()
+        gg = cairo.RadialGradient(0, -140, 0, 0, -140, 220); gg.add_color_stop_rgba(0, 1, .85, .55, .3); gg.add_color_stop_rgba(1, 1, .85, .55, 0)
+        c.set_source(gg); c.arc(0, -140, 220, 0, 6.29); c.fill()
+        c.select_font_face("Poppins", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(34)
+        e = c.text_extents(name); c.move_to(-e[2] / 2 - e[0], -250); c.set_source_rgb(1, .86, .55); c.show_text(name)
+        draw(c, walk(0, amp=0), 0, -20, scale=0.5, col=(0.6, 0.61, 0.64), face=emo("smile", t))
+    elif kind == "people":    # small crowd cheering on the runners
+        for j, dx in enumerate((-70, 0, 70)):
+            up = (seed + j) % 2 == 0
+            a = 30 * math.sin(t * 6 + seed + j)
+            arms = (lambda sh, a=a: dict(elb0=(sh[0] + 20, sh[1] - 40), hand0=(sh[0] + 30, sh[1] - 120 + a * 0.3),
+                                         elb1=(sh[0] - 20, sh[1] - 40), hand1=(sh[0] - 30, sh[1] - 120 - a * 0.3))) if up else None
+            draw(c, walk(0, amp=0, arms=arms), dx, 0, scale=0.55 + 0.05 * j, mirror=lat > 2, col=(0.62 + 0.04 * j, 0.63 + 0.04 * j, 0.66 + 0.04 * j),
+                 face=emo("joy" if up else "smile", t))
+    c.restore()
+
+
+def back_runner(c, x, g, sc, t, state, col, hero, k):
+    """Runner seen from behind, heading into the picture towards the finish line (3/4 camera)."""
+    c.save(); c.translate(x, g); c.scale(sc, sc)
+    ph = t * 2 * math.pi * 1.6 + k
+    shade = tuple(v * 0.8 for v in col)
+    rg = cairo.RadialGradient(0, 4, 0, 0, 4, 70)           # contact shadow
+    rg.add_color_stop_rgba(0, 0, 0, 0, .35); rg.add_color_stop_rgba(1, 0, 0, 0, 0)
+    c.save(); c.scale(1, 0.25); c.set_source(rg); c.arc(0, 16, 70, 0, 6.29); c.fill(); c.restore()
+    if state == "sit":
+        hip, sh, head = (0, -70), (-4, -220), (-6, -292)
+        _cap(c, [(-28, -60), (-60, -10)], 30, shade); _cap(c, [(28, -60), (60, -10)], 30, shade)
+        arms = [[(-30, -200), (-52, -120), (-40, -70)], [(30, -200), (52, -120), (40, -70)]]
+    elif state == "tired":       # bent over, hands on knees
+        hip, sh, head = (0, -170), (0, -250), (0, -300)
+        _cap(c, [(-24, -170), (-34, -90), (-30, 0)], 30, shade); _cap(c, [(24, -170), (34, -90), (30, 0)], 30, col)
+        arms = [[(-30, -240), (-48, -160), (-36, -100)], [(30, -240), (48, -160), (36, -100)]]
+    elif state in ("phone", "stand"):
+        b = 4 * math.sin(t * 2)
+        hip, sh, head = (0, -175), (0, -330 + b), (0 if state == "stand" else 8, -405 + b + (12 if state == "phone" else 0))
+        _cap(c, [(-22, -175), (-26, -90), (-26, 0)], 30, shade); _cap(c, [(22, -175), (26, -90), (26, 0)], 30, col)
+        if state == "stand":   # arms up at the finish
+            arms = [[(-30, -320), (-70, -400), (-80, -470)], [(30, -320), (70, -400), (80, -470)]]
+        else:                  # elbows bent, looking down at the phone
+            arms = [[(-30, -320), (-46, -250), (-14, -270)], [(30, -320), (46, -250), (14, -270)]]
+    else:                        # running away from the camera
+        s1 = math.sin(ph); bob = -abs(s1) * 14
+        hip, sh, head = (0, -175 + bob), (2 * s1, -330 + bob), (3 * s1, -405 + bob * 0.8)
+        for side, sgn in ((-1, 1), (1, -1)):
+            lift = max(0, sgn * s1)              # this foot is in the air (bent, shorter, higher)
+            knee = (side * 24, -95 - 45 * lift + bob * 0.5)
+            foot = (side * 22, -10 - 70 * lift)
+            _cap(c, [(side * 22, -175 + bob), knee, foot], 30, col if side > 0 else shade)
+        sw = 40 * s1
+        arms = [[(-30, -320 + bob), (-48, -255 + bob + sw * 0.5), (-36, -205 + bob + sw)],
+                [(30, -320 + bob), (48, -255 + bob - sw * 0.5), (36, -205 + bob - sw)]]
+    _cap(c, [hip, sh], 54, col)
+    if hero:   # Sam's orange vest, seen from the back
+        _cap(c, [(sh[0] + (hip[0] - sh[0]) * 0.5, sh[1] + (hip[1] - sh[1]) * 0.5), (sh[0], sh[1] + 6)], 62, (1.0, 0.48, 0.10))
+        c.move_to(sh[0] - 22, sh[1] + 40); c.line_to(sh[0] + 22, sh[1] + 40)
+        c.set_source_rgb(0.72, 0.34, 0.07); c.set_line_width(3.5); c.stroke()
+    for arm in arms:
+        _cap(c, arm, 26, col)
+    hx, hy = head
+    c.arc(hx, hy, 44.5, 0, 6.29); c.set_source_rgb(0, 0, 0); c.fill()
+    hg = cairo.RadialGradient(hx - 14, hy - 16, 4, hx, hy, 42)
+    hg.add_color_stop_rgb(0, *(min(1, v * 1.08 + 0.05) for v in col)); hg.add_color_stop_rgb(1, *(v * 0.78 for v in col))
+    c.arc(hx, hy, 40, 0, 6.29); c.set_source(hg); c.fill()
+    c.restore()
+    return (x + head[0] * sc, g + head[1] * sc)
 
 
 def render_persp_frame(c, cfg, chars, tracks, stops, i, t, T):
@@ -123,7 +254,7 @@ def render_persp_frame(c, cfg, chars, tracks, stops, i, t, T):
     lg.add_color_stop_rgba(0, 1, .9, .7, .16); lg.add_color_stop_rgba(1, 1, .9, .7, 0); c.set_source(lg); c.paint()
     dep = lambda x: clamp((x - X0) / (XEND - X0)) * DEPTH
     wi = next(k for k, ch in enumerate(chars) if ch["role"] == "winner")
-    cam = min(dep(tracks[wi][i]), DEPTH) - 2.4     # follow the leader, stop at the finish
+    cam = min(dep(tracks[wi][i]), DEPTH) - 1.9     # follow the leader, stop at the finish
     persp_track(c, cam)
     items = []
     for li, (ch, xs) in enumerate(zip(chars, tracks)):
@@ -131,9 +262,14 @@ def render_persp_frame(c, cfg, chars, tracks, stops, i, t, T):
         items.append((dep(x) - cam, li, ch, role, x, stop))
         if role == "comfort":
             items.append((dep(X0 + 58 * (stop - 0.6) + 60) - cam + 0.3, li, None, "stand", 0, 0))
+    for z, kind, lat, sd in side_items(cam):
+        items.append((z, -1, kind, "side", lat, sd))
     labs = []
     for z, li, ch, role, x, stop in sorted(items, key=lambda it: -it[0]):
-        if z < 0.75:            # fell behind the camera
+        if role == "side":
+            draw_side(c, ch, x, z, stop, t)
+            continue
+        if z < 1.3:             # fell behind the camera
             continue
         lat = li + 0.5
         if role == "stand":
@@ -146,10 +282,7 @@ def render_persp_frame(c, cfg, chars, tracks, stops, i, t, T):
         if role == "distracted" and t > stop: state = "phone"
         if role == "comfort" and t > stop + 0.3: state = "sit"
         if role == "winner" and x >= XEND - 5: state = "stand"
-        global SC
-        keep = SC; SC = 1.6 / z
-        hd = runner(c, sx, sy, t, role, state, HERO if role == "winner" else GREY, li)
-        SC = keep
+        hd = back_runner(c, sx, sy, 1.9 / z, t + li * 0.37, state, HERO if role == "winner" else GREY, role == "winner", li)
         labs.append((hd[0], hd[1] - 70 / z, ch["name"].title(), hexrgb(ch["label"]), 1.0, max(22, min(54, int(96 / z)))))
     for x, y, txt, col, a, sz in labs:
         label(c, x, y, txt, col, a, sz)
