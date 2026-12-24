@@ -71,8 +71,9 @@ REFLECTIONS = {
             "Nobody is behind. Some people just haven't started.", "Progress is quiet. Results are loud.",
             "You don't need a new year. You need a new habit."],
 }
-CTAS = ["Which one are you? Be honest 👇", "Comment 1 or 2 👇", "Tag someone who needs to see this.",
-        "Save this for the hard days.", "Send this to a friend who gets it."]
+CTAS = ["Which one are you right now? Be honest 👇", "What's the one habit you keep putting off? 👇",
+        "What would you tell Sam if you were there? 👇", "Save this for the hard days.",
+        "What's your 'someday' that should be today? 👇"]   # real questions, no "comment 1 or 2" bait (demoted by Meta)
 CHANNEL_LINES = ["New episode every day. Subscribe and keep climbing. 🪜", "One small lesson a day. Follow One Climbs 🪜",
                  "One step at a time. That's the whole secret. 🪜", "Follow for a new climb every day 🪜"]
 
@@ -89,7 +90,7 @@ def texts(cfg):
     line = r.choice(CHANNEL_LINES)
     title = cfg["title"].replace(" #shorts", "")
     yt_parts = [[hook, refl, cta, line], [refl, hook, cta, line], [hook, cta, refl, line]][r.randrange(3)]
-    fb_parts = [[hook, refl, cta], [refl, cta], [hook, cta, refl]][r.randrange(3)]
+    fb_parts = [[hook, refl, cta, line], [refl, cta, line], [hook, cta, refl, line]][r.randrange(3)]
     return {
         "youtube": "\n\n".join(yt_parts) + "\n" + hashtags(cfg, "youtube"),
         "tiktok": f"{refl} {cta} {hashtags(cfg, 'tiktok')}",
