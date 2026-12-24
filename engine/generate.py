@@ -606,3 +606,72 @@ def make_ring(seed, history=()):
            "hook": [h.strip(".") for h in T["hook"]], "ending": T["end"] + [T["q"]], "music": r.choice(["epic", "dark"]), "key": key}
     cfg["title"] = f"{T['names'][0].title()} vs {T['names'][1].title()} 🥊 #shorts"
     return cfg
+
+
+# ---------------------------------------------------------------- scene: The Race (4 lanes to the finish line)
+RACE_ROLES = {"winner": ["DISCIPLINE", "CONSISTENCY", "PATIENCE", "FOCUS", "HABITS"],
+              "sprinter": [("MOTIVATION", "#ff9f43"), ("HYPE", "#fd79a8"), ("EXCITEMENT", "#ffd166")],
+              "distracted": [("DISTRACTION", "#74b9ff"), ("SOCIAL MEDIA", "#81ecec"), ("SCROLLING", "#74b9ff")],
+              "comfort": [("COMFORT", "#a29bfe"), ("LAZINESS", "#b2bec3"), ("EXCUSES", "#dfe6e9")]}
+RACE_HOOKS = [["Everyone starts the race.", "Not everyone finishes."], ["4 runners.", "1 finish line."],
+              ["Same race.", "Different habits."], ["Who finishes", "the race of life?"]]
+RACE_ENDS = [["Slow and steady", "still crosses the line."], ["Speed fades.", "Discipline finishes."],
+             ["It's not about starting fast.", "It's about not stopping."], ["The race isn't won at the start.", "It's won by who keeps going."]]
+
+
+def make_race(seed, history=()):
+    r = random.Random(f"race-{seed}")
+    for _ in range(30):
+        win = r.choice(RACE_ROLES["winner"])
+        sp, di, co = r.choice(RACE_ROLES["sprinter"]), r.choice(RACE_ROLES["distracted"]), r.choice(RACE_ROLES["comfort"])
+        key = f"race|{win}|{sp[0]}|{di[0]}|{co[0]}"
+        if key not in history: break
+    chars = [{"name": win, "role": "winner", "label": "#ffffff"},
+             {"name": sp[0], "role": "sprinter", "label": sp[1], "stop": round(r.uniform(5.5, 7.0), 1)},
+             {"name": di[0], "role": "distracted", "label": di[1], "stop": round(r.uniform(7.0, 9.0), 1)},
+             {"name": co[0], "role": "comfort", "label": co[1], "stop": round(r.uniform(9.0, 11.0), 1)}]
+    order = [0, 1, 2, 3]; r.shuffle(order)
+    chars = [chars[k] for k in order]
+    sp_t = next(c["stop"] for c in chars if c["role"] == "sprinter")
+    cfg = {"scene": "race", "duration": 26.0, "characters": chars,
+           "hook": r.choice(RACE_HOOKS), "hook_colors": ["#ffffff", "#ffd34d"],
+           "mid": [{"t": sp_t + 0.8, "lines": [sp[0].title(), r.choice(["ran out of breath.", "burned out.", "couldn't keep up."])],
+                    "colors": ["#ffffff", sp[1]], "dur": 3.0},
+                   {"t": 15.5, "lines": [win.title(), "never stopped."], "colors": ["#ffffff", "#ffd34d"], "dur": 3.2}],
+           "ending": r.choice(RACE_ENDS) + ["Which one are you? 1, 2, 3 or 4"],
+           "ending_colors": ["#ffffff", "#ffd34d", "#ffd34d"],
+           "music": r.choice(["epic", "dark"]), "key": key}
+    names = " vs ".join(c["name"].title() for c in chars)
+    cfg["title"] = f"{names}: Who Finishes The Race? 🏁 #shorts"
+    return cfg
+
+
+# ---------------------------------------------------------------- scene: The Mountain (3 climbers, 1 summit)
+MTN_WIN = ["DISCIPLINE", "CONSISTENCY", "PATIENCE", "PERSISTENCE", "GRIT"]
+MTN_QUIT = [("MOTIVATION", "#ff9f43", "TOO HARD!"), ("HYPE", "#fd79a8", "I'M DONE!"), ("EXCUSES", "#dfe6e9", "MAYBE NEXT YEAR"),
+            ("FEAR", "#9ad1ff", "IT'S TOO RISKY!"), ("DOUBT", "#a29bfe", "I CAN'T DO THIS")]
+MTN_WAIT = [("SOMEDAY", "#a29bfe"), ("OVERTHINKING", "#81ecec"), ("PROCRASTINATION", "#b2bec3"), ("COMFORT", "#dfe6e9")]
+MTN_HOOKS = [["3 climbers.", "1 summit."], ["Everyone wants the view.", "Few want the climb."], ["Same mountain.", "Different endings."]]
+MTN_ENDS = [["The summit isn't for the fastest.", "It's for who keeps climbing."], ["Storms don't stop climbers.", "Quitting does."],
+            ["You can't reach the top", "from base camp."]]
+
+
+def make_mountain(seed, history=()):
+    r = random.Random(f"mountain-{seed}")
+    for _ in range(30):
+        win, q, w = r.choice(MTN_WIN), r.choice(MTN_QUIT), r.choice(MTN_WAIT)
+        key = f"mountain|{win}|{q[0]}|{w[0]}"
+        if key not in history: break
+    chars = [{"name": win, "role": "winner", "label": "#ffffff"},
+             {"name": q[0], "role": "quitter", "label": q[1], "bubble": q[2]},
+             {"name": w[0], "role": "waiter", "label": w[1]}]
+    storm = round(r.uniform(8.0, 9.5), 1)
+    cfg = {"scene": "mountain", "duration": 26.0, "storm": storm, "characters": chars,
+           "hook": r.choice(MTN_HOOKS), "hook_colors": ["#ffffff", "#ffd34d"],
+           "mid": [{"t": storm + 0.1, "lines": ["Then the storm", "came."], "colors": ["#ffffff", "#9ad1ff"], "dur": 3.0},
+                   {"t": 15.0, "lines": [win.title(), "kept climbing."], "colors": ["#ffffff", "#ffd34d"], "dur": 3.2}],
+           "ending": r.choice(MTN_ENDS) + ["Which one are you? 1, 2 or 3"],
+           "ending_colors": ["#ffffff", "#ffd34d", "#ffd34d"],
+           "music": r.choice(["epic", "dark"]), "key": key}
+    cfg["title"] = f"{win.title()} vs {q[0].title()} vs {w[0].title()}: Who Reaches The Summit? 🏔️ #shorts"
+    return cfg

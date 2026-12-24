@@ -28,8 +28,8 @@
     "stairs": 0.03,
     "bridge": 0.03,
     "ladder": 0.03,
-    "boats": 0.04,
-    "karma": 0.07,
+    "boats": 0.03,
+    "karma": 0.05,
     "story": 0.07,
     "seeds": 0.07,
     "compound": 0.07,
@@ -41,7 +41,9 @@
     "tale_support": 0.08,
     "tale_ring": 0.07,
     "journey": 0.12,
-    "narrated": 0.2
+    "narrated": 0.2,
+    "race": 0.08,
+    "mountain": 0.08
   },
   "factory_name": "One Climbs",
   "factory_emoji": "🪜",
@@ -67,5 +69,6 @@
   "long_platforms": [
     "youtube"
   ],
-  "youtube_note": "Buffer deja 1 video al día en YouTube: ese espacio es para el video largo (decidido 24-dic). Los Shorts van solo a Facebook."
+  "youtube_note": "Buffer deja 1 video al día en YouTube: ese espacio es para el video largo (decidido 24-dic). Los Shorts van solo a Facebook.",
+  "monochrome": true
 }

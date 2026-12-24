@@ -131,6 +131,10 @@ def _main():
             cfg = generate.make_boats(seed, set(hist[-60:]))
         elif scene == "karma":
             cfg = generate.make_karma(seed, set(hist[-60:]))
+        elif scene == "race":
+            cfg = generate.make_race(seed, set(hist[-60:]))
+        elif scene == "mountain":
+            cfg = generate.make_mountain(seed, set(hist[-60:]))
         elif scene == "story":
             cfg = generate.make_story(seed, set(hist[-60:]))
         elif scene == "seeds":
@@ -202,7 +206,7 @@ def render_narrated(cfg, final):
 
 def render_scene(cfg, seed, final, ep):
     work = os.path.join(ROOT, "out", "render")
-    script = {"bridge": "bridge.py", "ladder": "ladder.py", "boats": "boats.py", "karma": "karma.py", "story": "hands.py", "seeds": "seeds.py", "compound": "compound.py", "stone": "stonecutter.py", "tale_shot": "tales.py", "tale_crowd": "tales.py", "tale_alarm": "tales.py", "tale_support": "tales.py", "tale_ring": "tales.py", "journey": "journey.py"}.get(cfg.get("scene"), "stairs2.py")
+    script = {"bridge": "bridge.py", "ladder": "ladder.py", "boats": "boats.py", "karma": "karma.py", "story": "hands.py", "seeds": "seeds.py", "compound": "compound.py", "stone": "stonecutter.py", "tale_shot": "tales.py", "tale_crowd": "tales.py", "tale_alarm": "tales.py", "tale_support": "tales.py", "tale_ring": "tales.py", "journey": "journey.py", "race": "race.py", "mountain": "mountain.py"}.get(cfg.get("scene"), "stairs2.py")
     subprocess.run([sys.executable, script, ep, work], cwd=ENGINE, check=True)
     music = os.path.join(ROOT, "out", "music.wav")
     track = os.path.join(ROOT, CFG["music_track"]) if CFG.get("music_track") else ""
@@ -224,7 +228,8 @@ def render_scene(cfg, seed, final, ep):
         c0, c1 = cfg["music_cut"]
         afilter = ["-filter:a", f"volume=0:enable='between(t,{c0},{c1})',volume=0.55:enable='gte(t,{c1})'"]
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(work, "video.mp4"), "-i", music,
-                    "-map", "0:v", "-map", "1:a"] + afilter + [ "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+                    "-map", "0:v", "-map", "1:a"] + afilter +
+                   (["-vf", "colorhold=color=0xff7a1a:similarity=0.22:blend=0.12"] if CFG.get("monochrome", True) else []) + [ "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
                     "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", final], check=True)
     print("Video listo:", final, os.path.getsize(final) // 1024, "KB")
 
