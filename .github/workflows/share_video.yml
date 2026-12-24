@@ -1,0 +1,33 @@
+name: Compartir video (descarga temporal)
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Corrida de la que tomar el video"
+        required: true
+      artifact:
+        description: "Nombre del artefacto"
+        required: true
+      tag:
+        description: "Etiqueta de la descarga temporal"
+        required: true
+permissions:
+  actions: read
+  contents: write
+jobs:
+  share:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ github.event.inputs.artifact }}
+          run-id: ${{ github.event.inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: dl
+      - name: Subir a una descarga temporal
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ls -la dl
+          gh release upload "${{ github.event.inputs.tag }}" dl/* --clobber -R "${{ github.repository }}"
