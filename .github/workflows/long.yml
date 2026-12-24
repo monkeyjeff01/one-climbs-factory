@@ -95,7 +95,7 @@ jobs:
             curl -sSL -o ~/.local/share/fonts/$f.ttf https://github.com/google/fonts/raw/main/ofl/poppins/$f.ttf
           done
           fc-cache -f > /dev/null
-          pip install -q cairocffi numpy
+          pip install -q cairocffi numpy opencv-python-headless
       - name: Hacer el video y publicar
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
