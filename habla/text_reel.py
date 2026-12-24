@@ -1,6 +1,6 @@
 """Habla Dios: reel de solo letras (sin voz). Cielo de amanecer con luz y partículas doradas;
 el mensaje aparece palabra por palabra, la palabra clave en dorado. Voz de narrador (es-US-AlonsoNeural,
-elegida por el usuario el 24-dic, sin música). Si la voz falla, sale con música suave como antes.
+elegida por el usuario el 24-dic, sin música, con reverb/eco profundo de catedral). Si la voz falla, sale con música suave como antes.
 Uso: text_reel.py indice salida.mp4 [--stills t1,t2,...]"""
 import json, math, os, random, subprocess, sys
 import cairocffi as cairo
@@ -21,6 +21,25 @@ GOLD = (1.0, 0.82, 0.42)
 VOICE = "es-US-AlonsoNeural"
 VOICE_POLISH = ("highpass=f=70,equalizer=f=120:t=q:w=0.9:g=2,"
                 "acompressor=threshold=-22dB:ratio=2.5:attack=5:release=90:makeup=2")
+
+
+def reverb_ir(path, secs=3.2, sr=48000):
+    """Respuesta de impulso de catedral: reflejos tempranos + cola larga y oscura (reverb/eco profundo)."""
+    import numpy as np, wave
+    n = int(sr * secs); t = np.arange(n) / sr; rng = np.random.default_rng(11)
+    ir = np.zeros((n, 2), np.float32)
+    for c in range(2):
+        tail = rng.standard_normal(n) * np.exp(-6.9 * t / secs)
+        k = np.exp(-np.arange(64) / 9.0); k /= k.sum()          # cola más oscura (pasa-bajos)
+        tail = np.convolve(tail, k, mode="same")
+        tail[:int(0.04 * sr)] = 0                                 # pre-delay
+        for d, g in [(0.045, .55), (0.071, .45), (0.103, .38), (0.149, .30), (0.22, .26), (0.33, .2)]:
+            tail[int((d + 0.004 * c) * sr)] += g                  # ecos tempranos
+        ir[:, c] = tail
+    ir /= np.abs(ir).sum(axis=0).max() / 5
+    with wave.open(path, "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes((np.clip(ir, -1, 1) * 32767).astype("<i2").tobytes())
 
 
 def speak(blocks_text, out_prefix):
@@ -202,14 +221,20 @@ def render(idx, out, stills=None):
             ins += ["-i", wav]
             ms = int(timing[i] * 1000)
             chain.append(f"[{i + 1}:a]adelay={ms}|{ms}[a{i}]")
+        ir = out + ".ir.wav"
+        reverb_ir(ir)
+        ins += ["-i", ir]
         mixf = ";".join(chain) + ";" + "".join(f"[a{i}]" for i in range(len(voice))) + \
-            f"amix=inputs={len(voice)}:normalize=0:duration=longest,apad,atrim=0:{dur:.2f},loudnorm=I=-16:TP=-1.5[a]"
+            f"amix=inputs={len(voice)}:normalize=0:duration=longest,apad,atrim=0:{dur:.2f}," \
+            "aformat=channel_layouts=stereo,asplit[dry][w];" \
+            f"[w][{len(voice) + 1}:a]afir=dry=0:wet=1,highpass=f=180,volume=0.55[rv];" \
+            f"[dry][rv]amix=inputs=2:normalize=0,atrim=0:{dur:.2f},loudnorm=I=-16:TP=-1.5[a]"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw] + ins +
                        ["-filter_complex", mixf, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac",
                         "-b:a", "160k", "-t", f"{dur:.2f}", "-movflags", "+faststart", out], check=True)
         for wav, _ in voice:
             os.remove(wav)
-        os.remove(raw)
+        os.remove(raw); os.remove(ir)
         return dur
     music = out + ".m.wav"
     subprocess.run([sys.executable, os.path.join(ROOT, "engine", "music.py"), str(dur), music, "hope"], check=True)
