@@ -1,0 +1,35 @@
+name: Habla Dios - reel de prueba (sin publicar)
+on:
+  workflow_dispatch:
+    inputs:
+      idx:
+        default: "5"
+permissions:
+  contents: write
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar programas
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig > /dev/null
+          mkdir -p ~/.local/share/fonts
+          curl -sSL -o ~/.local/share/fonts/InstrumentSerif-Regular.ttf https://github.com/google/fonts/raw/main/ofl/instrumentserif/InstrumentSerif-Regular.ttf
+          curl -sSL -o ~/.local/share/fonts/InstrumentSerif-Italic.ttf https://github.com/google/fonts/raw/main/ofl/instrumentserif/InstrumentSerif-Italic.ttf
+          curl -sSL -o ~/.local/share/fonts/Inter.ttf "https://github.com/google/fonts/raw/main/ofl/inter/Inter%5Bopsz,wght%5D.ttf"
+          fc-cache -f > /dev/null
+          pip install -q cairocffi numpy edge-tts
+      - name: Reel
+        run: python habla/text_reel.py ${{ inputs.idx }} reel-prueba-habla.mp4
+      - name: Publicar en release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view muestras-voz-habla >/dev/null 2>&1 || gh release create muestras-voz-habla --title "Muestras voz Habla Dios" --notes "Muestras" --prerelease
+          gh release upload muestras-voz-habla reel-prueba-habla.mp4 --clobber

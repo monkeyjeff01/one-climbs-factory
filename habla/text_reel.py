@@ -1,5 +1,6 @@
 """Habla Dios: reel de solo letras (sin voz). Cielo de amanecer con luz y partículas doradas;
-el mensaje aparece palabra por palabra, la palabra clave en dorado. Música suave de fondo.
+el mensaje aparece palabra por palabra, la palabra clave en dorado. Voz de narrador (es-US-AlonsoNeural,
+elegida por el usuario el 24-dic, sin música). Si la voz falla, sale con música suave como antes.
 Uso: text_reel.py indice salida.mp4 [--stills t1,t2,...]"""
 import json, math, os, random, subprocess, sys
 import cairocffi as cairo
@@ -17,6 +18,30 @@ PALETTES = [
     ((0.02, 0.05, 0.12), (0.08, 0.18, 0.32), (0.42, 0.58, 0.72), (0.90, 0.94, 1.00)),   # noche con luz
 ]
 GOLD = (1.0, 0.82, 0.42)
+VOICE = "es-US-AlonsoNeural"
+VOICE_POLISH = ("highpass=f=70,equalizer=f=120:t=q:w=0.9:g=2,"
+                "acompressor=threshold=-22dB:ratio=2.5:attack=5:release=90:makeup=2")
+
+
+def speak(blocks_text, out_prefix):
+    """Una pista de voz por frase. Devuelve [(wav, segundos)] o None si no se pudo."""
+    try:
+        import asyncio, edge_tts
+        res = []
+        for i, text in enumerate(blocks_text):
+            mp3 = f"{out_prefix}.s{i}.mp3"
+            wav = f"{out_prefix}.s{i}.wav"
+            asyncio.run(edge_tts.Communicate(text, VOICE, rate="-8%").save(mp3))
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-af", VOICE_POLISH,
+                            "-ar", "48000", "-ac", "1", wav], check=True)
+            os.remove(mp3)
+            d = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                               "-of", "csv=p=0", wav]).decode().strip())
+            res.append((wav, d))
+        return res
+    except Exception as e:
+        print("voz no disponible, sigo con música:", e)
+        return None
 
 
 def ease(u):
@@ -70,13 +95,20 @@ def render(idx, out, stills=None):
     total_h = sum(len(b) for b in blocks) * lh + (len(blocks) - 1) * gap
     y0 = H * 0.47 - total_h / 2 + size * 0.8
 
-    # tiempos: cada frase entra palabra por palabra; pausa para leer entre frases
+    # tiempos: cada frase entra palabra por palabra al ritmo de la voz; pausa para leer entre frases
+    voice = None if stills else speak([" ".join(w for r, _ in b for w, _, _ in r) for b in blocks], out)
     step, t = 0.16, 0.9
-    timing = []
-    for b in blocks:
+    timing, steps = [], []
+    for bi, b in enumerate(blocks):
         nw = sum(len(r) for r, _ in b)
         timing.append(t)
-        t += nw * step + max(1.6, nw * 0.32)
+        if voice:
+            vd = voice[bi][1]
+            steps.append(min(0.45, max(0.08, (vd * 0.85) / max(1, nw))))
+            t += vd + 0.7
+        else:
+            steps.append(step)
+            t += nw * step + max(1.6, nw * 0.32)
     dur = round(t + 2.6, 2)
 
     def frame(t):
@@ -125,7 +157,7 @@ def render(idx, out, stills=None):
             for row, rw in b:
                 x = (W - rw) / 2
                 for w, is_key, ww in row:
-                    a = ease((t - timing[bi] - k * step) / 0.5)
+                    a = ease((t - timing[bi] - k * steps[bi]) / 0.5)
                     if a > 0:
                         cr.select_font_face(SERIF, cairo.FONT_SLANT_ITALIC if is_key else cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
                         cr.set_font_size(size)
@@ -164,6 +196,21 @@ def render(idx, out, stills=None):
         frame(i / FPS)
         ff.stdin.write(bytes(surf.get_data()))
     ff.stdin.close(); ff.wait()
+    if voice:
+        ins, chain = [], []
+        for i, (wav, _) in enumerate(voice):
+            ins += ["-i", wav]
+            ms = int(timing[i] * 1000)
+            chain.append(f"[{i + 1}:a]adelay={ms}|{ms}[a{i}]")
+        mixf = ";".join(chain) + ";" + "".join(f"[a{i}]" for i in range(len(voice))) + \
+            f"amix=inputs={len(voice)}:normalize=0:duration=longest,apad,atrim=0:{dur:.2f},loudnorm=I=-16:TP=-1.5[a]"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw] + ins +
+                       ["-filter_complex", mixf, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac",
+                        "-b:a", "160k", "-t", f"{dur:.2f}", "-movflags", "+faststart", out], check=True)
+        for wav, _ in voice:
+            os.remove(wav)
+        os.remove(raw)
+        return dur
     music = out + ".m.wav"
     subprocess.run([sys.executable, os.path.join(ROOT, "engine", "music.py"), str(dur), music, "hope"], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-i", music, "-map", "0:v", "-map", "1:a",
