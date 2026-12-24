@@ -119,7 +119,7 @@ def render(idx, out, stills=None):
     # tiempos: cada frase entra palabra por palabra al ritmo de la voz; pausa para leer entre frases
     texts = [" ".join(w for r, _ in b for w, _, _ in r) for b in blocks]
     voice = None if stills else speak(texts + [CLOSING_SAY], out)
-    step, t = 0.16, 0.9
+    step, t = 0.16, 0.3   # el texto arranca casi de inmediato (gancho en el primer segundo)
     timing, steps = [], []
     for bi, b in enumerate(blocks):
         nw = sum(len(r) for r, _ in b)
