@@ -1,0 +1,31 @@
+name: Habla Dios - importar imágenes nuevas
+on:
+  workflow_dispatch:
+    inputs:
+      lote:
+        description: "Archivo con la lista [archivo, enlace] (en habla/import/)"
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: habla-importar
+  cancel-in-progress: false
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Descargar e importar
+        run: python habla/importar.py "habla/import/${{ inputs.lote }}"
+      - name: Guardar
+        run: |
+          git config user.name "habla-dios-bot"; git config user.email "bot@users.noreply.github.com"
+          git add habla/queue
+          git diff --cached --quiet || git commit -m "Habla Dios: imágenes nuevas (${{ inputs.lote }})"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done
