@@ -16,7 +16,7 @@ VOICE_FX = ("aresample=24000,asetrate=23280,aresample=24000,atempo=0.9278,"
             "acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=1.5,aecho=0.8:0.55:28:0.10,"
             "loudnorm=I=-16:TP=-1.5")
 m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
-opts = [("1-chatterbox", None), ("2-hombre-alex", "em_alex"), ("3-hombre-santa", "em_santa"), ("4-mujer-dora", "ef_dora")]
+opts = [("clon-" + f[:-4], f[:-4]) for f in sorted(os.listdir(os.path.join(HERE, "refs"))) if f.endswith(".wav")]
 for name, ref in opts:
     kw = {}
     if ref:

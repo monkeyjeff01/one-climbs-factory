@@ -11,24 +11,16 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: |
-            3.12
-            3.11
-      - uses: actions/cache@v4
-        with:
-          path: ~/kokoro
-          key: kokoro-v1.0
-      - name: Referencias en español
-        run: |
-          mkdir -p ~/kokoro
-          for f in kokoro-v1.0.onnx voices-v1.0.bin; do
-            [ -s ~/kokoro/$f ] || curl -sSL -o ~/kokoro/$f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f
-          done
-          python3.12 -m pip install -q numpy soundfile kokoro-onnx
-          KOKORO_DIR=$HOME/kokoro python3.12 habla/voz/refs_es.py
-      - name: Chatterbox multilingüe (CPU)
+          python-version: "3.11"
+      - name: Voces Piper en español
+        env:
+          VOICE_FX: "aresample=24000,asetrate=23280,aresample=24000,atempo=0.9278,equalizer=f=170:t=q:w=1:g=2.5,equalizer=f=3000:t=q:w=1.3:g=1.5,highshelf=f=9000:g=-2,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=1.5,aecho=0.8:0.55:28:0.10,loudnorm=I=-16:TP=-1.5"
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          python3.11 -m pip install -q piper-tts==1.2.0
+          python3.11 habla/voz/piper_es.py
+      - name: Chatterbox multilingüe (CPU)
+        run: |
           python3.11 -m pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           python3.11 -m pip install -q chatterbox-tts
       - name: Muestras
