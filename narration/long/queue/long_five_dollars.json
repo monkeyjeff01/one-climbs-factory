@@ -1,0 +1,911 @@
+{
+ "id": "long_five_dollars",
+ "format": "16:9",
+ "title": "What If You Saved $5 Every Day for a Year?",
+ "cta": "What would you do with $1,825? 👇",
+ "thumb": {
+  "left": "BROKE",
+  "right": "$1,825",
+  "text": "$5 A DAY",
+  "left_emo": "despair",
+  "right_emo": "joy",
+  "left_set": "kitchen",
+  "right_set": "rooftop",
+  "left_scene": "sad",
+  "right_scene": "summit"
+ },
+ "lines": [
+  {
+   "text": "This is Sam.",
+   "scene": "talk",
+   "setting": "street",
+   "emo": "calm",
+   "shot": "wide"
+  },
+  {
+   "text": "And this is Sam's bank account.",
+   "scene": "phone",
+   "setting": "street",
+   "emo": "anxious"
+  },
+  {
+   "text": "Twelve dollars and forty cents. Four days before payday.",
+   "scene": "phone",
+   "setting": "street",
+   "emo": "despair",
+   "shot": "close"
+  },
+  {
+   "text": "Again.",
+   "scene": "talk",
+   "setting": "street",
+   "emo": "tired"
+  },
+  {
+   "text": "So Sam tries something that sounds almost too small to matter.",
+   "scene": "hook",
+   "setting": "kitchen",
+   "emo": "surprised",
+   "label": "$5 A DAY"
+  },
+  {
+   "text": "Five dollars. Every single day. For one year.",
+   "scene": "talk",
+   "setting": "kitchen",
+   "emo": "calm"
+  },
+  {
+   "text": "Five dollars can't change anything. Right?",
+   "scene": "talk",
+   "setting": "kitchen",
+   "emo": "doubt",
+   "shot": "close"
+  },
+  {
+   "text": "Let's find out.",
+   "scene": "talk",
+   "setting": "kitchen",
+   "emo": "angry",
+   "shot": "extreme",
+   "speaker": "sam"
+  },
+  {
+   "text": "Monday morning. Sam is already late.",
+   "scene": "alarm",
+   "setting": "bedroom",
+   "emo": "tired",
+   "chapter": "CHAPTER 1 · WHERE THE MONEY GOES"
+  },
+  {
+   "text": "On the way to work, a coffee. Six dollars.",
+   "scene": "walk",
+   "setting": "street",
+   "emo": "tired"
+  },
+  {
+   "text": "At ten a.m., a snack from the machine. Three dollars.",
+   "scene": "desk",
+   "setting": "office",
+   "emo": "tired"
+  },
+  {
+   "text": "At lunch, his coworkers order food. Sam orders too. Fifteen dollars.",
+   "scene": "crowd",
+   "setting": "office",
+   "emo": "smile"
+  },
+  {
+   "text": "In the afternoon, a little sale notification. Twenty-two dollars for something he forgets the next day.",
+   "scene": "phone",
+   "setting": "office",
+   "emo": "calm"
+  },
+  {
+   "text": "On the way home he is too tired to cook. Takeout. Eighteen dollars.",
+   "scene": "walk",
+   "setting": "park_night",
+   "emo": "tired"
+  },
+  {
+   "text": "And at midnight, scrolling in bed, he buys a game he will never play.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "anxious"
+  },
+  {
+   "text": "Sam never felt like he was spending a lot.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "But that one normal Monday cost him seventy-four dollars.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "surprised",
+   "shot": "close"
+  },
+  {
+   "text": "He had no idea. Because he never counted.",
+   "scene": "read",
+   "setting": "bedroom",
+   "emo": "doubt"
+  },
+  {
+   "text": "And that is the trap. Small money doesn't feel like money.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "sad"
+  },
+  {
+   "text": "Until it is gone.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "Sam did the math for a whole month, just out of curiosity.",
+   "scene": "read",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "Coffees. Snacks. Takeout. Little apps. Little sales.",
+   "scene": "read",
+   "setting": "bedroom",
+   "emo": "surprised"
+  },
+  {
+   "text": "Almost nine hundred dollars a month. On things he couldn't even remember.",
+   "scene": "hook",
+   "setting": "bedroom",
+   "emo": "despair",
+   "label": "$900"
+  },
+  {
+   "text": "Nine hundred dollars. Every month. Gone into small, forgettable moments.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "sad",
+   "shot": "close"
+  },
+  {
+   "text": "Two weeks later, Sam's phone screen cracked.",
+   "scene": "phone",
+   "setting": "kitchen",
+   "emo": "calm",
+   "chapter": "CHAPTER 2 · THE EMERGENCY"
+  },
+  {
+   "text": "Repair price, one hundred and sixty dollars.",
+   "scene": "phone",
+   "setting": "kitchen",
+   "emo": "anxious"
+  },
+  {
+   "text": "Sam had eighty.",
+   "scene": "sad",
+   "setting": "kitchen",
+   "emo": "despair"
+  },
+  {
+   "text": "He had to borrow money from his little sister.",
+   "scene": "phone",
+   "setting": "kitchen",
+   "emo": "sad"
+  },
+  {
+   "text": "Of course, she said. But Sam, you're thirty. You really don't have one hundred and sixty dollars?",
+   "scene": "friends",
+   "setting": "kitchen",
+   "emo": "calm",
+   "speaker": "other"
+  },
+  {
+   "text": "That sentence stayed with him all night.",
+   "scene": "talk",
+   "setting": "kitchen",
+   "emo": "sad",
+   "shot": "close"
+  },
+  {
+   "text": "He wasn't poor. He had a job. A decent salary.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "sad"
+  },
+  {
+   "text": "But every month the money disappeared, and he didn't even know where.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "despair"
+  },
+  {
+   "text": "That night, Sam opened an empty jar.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "doubt"
+  },
+  {
+   "text": "And he wrote on a piece of tape: five dollars a day.",
+   "scene": "read",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "Not a budget. Not an app. Not a complicated plan.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "Just one jar, and one five dollar bill, every single day.",
+   "scene": "hook",
+   "setting": "bedroom",
+   "emo": "surprised",
+   "label": "THE JAR"
+  },
+  {
+   "text": "Day one. Sam puts five dollars in the jar.",
+   "scene": "alarm",
+   "setting": "bedroom",
+   "emo": "calm",
+   "label": "DAY 1",
+   "chapter": "CHAPTER 3 · THE FIRST WEEK"
+  },
+  {
+   "text": "It feels a little silly.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "smile"
+  },
+  {
+   "text": "On the way to work, he passes the coffee shop.",
+   "scene": "walk",
+   "setting": "street",
+   "emo": "calm"
+  },
+  {
+   "text": "Six dollars for coffee. Or five in the jar.",
+   "scene": "talk",
+   "setting": "street",
+   "emo": "doubt"
+  },
+  {
+   "text": "He makes coffee at the office instead. It is terrible. He drinks it anyway.",
+   "scene": "talk",
+   "setting": "street",
+   "emo": "calm",
+   "shot": "close"
+  },
+  {
+   "text": "Day three. Another five.",
+   "scene": "alarm",
+   "setting": "bedroom",
+   "emo": "calm",
+   "label": "DAY 3"
+  },
+  {
+   "text": "At lunch, his coworkers laugh at his homemade sandwich.",
+   "scene": "crowd",
+   "setting": "office",
+   "emo": "smug"
+  },
+  {
+   "text": "What is this, a school trip?",
+   "scene": "crowd",
+   "setting": "office",
+   "emo": "smug",
+   "speaker": "other"
+  },
+  {
+   "text": "Sam laughs with them. But he doesn't buy lunch.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "calm"
+  },
+  {
+   "text": "Day six. He almost forgets.",
+   "scene": "alarm",
+   "setting": "bedroom",
+   "emo": "tired",
+   "label": "DAY 6"
+  },
+  {
+   "text": "He jumps out of bed at midnight to put the bill in the jar.",
+   "scene": "sit_up",
+   "setting": "bedroom",
+   "emo": "surprised"
+  },
+  {
+   "text": "Day seven. Thirty-five dollars.",
+   "scene": "read",
+   "setting": "bedroom",
+   "emo": "joy",
+   "label": "$35"
+  },
+  {
+   "text": "Thirty-five dollars is not a lot.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "smile",
+   "shot": "close"
+  },
+  {
+   "text": "But for the first time in his adult life, Sam had money that wasn't already spent.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "proud"
+  },
+  {
+   "text": "Day forty. The jar is heavy now. Two hundred dollars.",
+   "scene": "walk",
+   "setting": "street",
+   "emo": "calm",
+   "label": "DAY 40",
+   "chapter": "CHAPTER 4 · THE TEMPTATION"
+  },
+  {
+   "text": "And Sam sees it. New headphones. On sale. Two hundred dollars exactly.",
+   "scene": "phone",
+   "setting": "street",
+   "emo": "envy"
+  },
+  {
+   "text": "It felt like a sign.",
+   "scene": "talk",
+   "setting": "street",
+   "emo": "envy",
+   "shot": "close"
+  },
+  {
+   "text": "The money is right there. Nobody would know.",
+   "scene": "talk",
+   "setting": "street",
+   "emo": "doubt"
+  },
+  {
+   "text": "That night he stared at the jar for an hour.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "anxious"
+  },
+  {
+   "text": "And then he remembered his sister's question.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "You really don't have one hundred and sixty dollars?",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "He closed the shopping app.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "proud",
+   "shot": "extreme"
+  },
+  {
+   "text": "Here is something nobody tells you about saving money.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "The hard part is not the five dollars.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "The hard part is the day you could take it all back.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "calm",
+   "shot": "close"
+  },
+  {
+   "text": "Sam didn't. And that was the day the jar stopped being a game.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "proud"
+  },
+  {
+   "text": "Day ninety. Four hundred and fifty dollars.",
+   "scene": "desk",
+   "setting": "office",
+   "emo": "calm",
+   "label": "DAY 90",
+   "chapter": "CHAPTER 5 · THE CHANGE NOBODY SAW"
+  },
+  {
+   "text": "But something stranger was happening.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "surprised"
+  },
+  {
+   "text": "Sam wasn't only saving five dollars a day. He was spending less everywhere.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "calm"
+  },
+  {
+   "text": "He learned to cook three easy meals.",
+   "scene": "read",
+   "setting": "kitchen",
+   "emo": "smile"
+  },
+  {
+   "text": "He walked instead of taking a taxi for short trips.",
+   "scene": "walk",
+   "setting": "park",
+   "emo": "smile"
+  },
+  {
+   "text": "He deleted two shopping apps.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "When he finally checked his bank account, he couldn't believe it.",
+   "scene": "read",
+   "setting": "bedroom",
+   "emo": "surprised"
+  },
+  {
+   "text": "He had three hundred extra dollars every month. On top of the jar.",
+   "scene": "hook",
+   "setting": "bedroom",
+   "emo": "surprised",
+   "label": "+$300"
+  },
+  {
+   "text": "The five dollars wasn't the magic.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "smile",
+   "shot": "close"
+  },
+  {
+   "text": "The magic was that Sam started paying attention.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "proud"
+  },
+  {
+   "text": "Once you notice where your money goes, you can't un-notice it.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "He started asking one question before every purchase.",
+   "scene": "desk",
+   "setting": "office",
+   "emo": "calm"
+  },
+  {
+   "text": "Will I still care about this in one week?",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "calm",
+   "speaker": "sam"
+  },
+  {
+   "text": "Most of the time, the honest answer was no.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "surprised"
+  },
+  {
+   "text": "And most of the time, he walked away. Without feeling sad about it.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "smile",
+   "shot": "close"
+  },
+  {
+   "text": "Because he wasn't saying no to fun. He was saying yes to something bigger.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "calm"
+  },
+  {
+   "text": "Not everyone liked the new Sam.",
+   "scene": "crowd",
+   "setting": "office",
+   "emo": "smug",
+   "chapter": "CHAPTER 6 · THE PEOPLE AROUND HIM"
+  },
+  {
+   "text": "Come on, man. It's just one dinner. Live a little.",
+   "scene": "crowd",
+   "setting": "office",
+   "emo": "smug",
+   "speaker": "other"
+  },
+  {
+   "text": "Sam did go out. Sometimes. But he chose.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "calm"
+  },
+  {
+   "text": "And some people surprised him.",
+   "scene": "friends",
+   "setting": "park",
+   "emo": "smile"
+  },
+  {
+   "text": "His friend Leo asked, how are you doing it? I want to start too.",
+   "scene": "friends",
+   "setting": "park",
+   "emo": "smile",
+   "speaker": "other"
+  },
+  {
+   "text": "So Leo got a jar. Then Leo's girlfriend got one.",
+   "scene": "friends",
+   "setting": "park",
+   "emo": "joy"
+  },
+  {
+   "text": "Then Sam's sister. The one who had lent him the money.",
+   "scene": "friends",
+   "setting": "kitchen",
+   "emo": "joy"
+  },
+  {
+   "text": "She said, I'm proud of you. I didn't think you would last a month.",
+   "scene": "friends",
+   "setting": "kitchen",
+   "emo": "love",
+   "speaker": "other"
+  },
+  {
+   "text": "Neither did Sam.",
+   "scene": "talk",
+   "setting": "kitchen",
+   "emo": "proud",
+   "shot": "close"
+  },
+  {
+   "text": "Not every month was a win.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "sad",
+   "label": "DAY 150",
+   "chapter": "CHAPTER 7 · THE BAD MONTH"
+  },
+  {
+   "text": "Around day one hundred and fifty, Sam had a terrible month.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "anxious"
+  },
+  {
+   "text": "His boss cut everyone's overtime.",
+   "scene": "crowd",
+   "setting": "office",
+   "emo": "angry"
+  },
+  {
+   "text": "His rent went up by forty dollars.",
+   "scene": "phone",
+   "setting": "kitchen",
+   "emo": "sad"
+  },
+  {
+   "text": "And one night he looked at the jar and thought, what's the point?",
+   "scene": "sad",
+   "setting": "kitchen",
+   "emo": "despair"
+  },
+  {
+   "text": "Five dollars a day felt like trying to empty the ocean with a spoon.",
+   "scene": "talk",
+   "setting": "kitchen",
+   "emo": "doubt"
+  },
+  {
+   "text": "For three days in a row, he skipped.",
+   "scene": "talk",
+   "setting": "kitchen",
+   "emo": "sad",
+   "shot": "close"
+  },
+  {
+   "text": "Day one. No money in the jar. He felt a little guilty.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "sad"
+  },
+  {
+   "text": "Day two. Nothing. He felt less guilty.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "tired"
+  },
+  {
+   "text": "Day three. He didn't even think about it.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "despair"
+  },
+  {
+   "text": "And that scared him more than anything.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "surprised",
+   "shot": "close"
+  },
+  {
+   "text": "Because that is how every good habit dies. Not with a big decision. With a quiet skip.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "So on day four, Sam changed the rule.",
+   "scene": "read",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "Bad days are allowed. But never miss twice in a row.",
+   "scene": "hook",
+   "setting": "bedroom",
+   "emo": "surprised",
+   "label": "NEVER TWICE"
+  },
+  {
+   "text": "If he couldn't put five dollars, he would put one. Even one quarter.",
+   "scene": "read",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "The amount didn't matter on the hard days.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "What mattered was that the jar never got forgotten again.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "proud",
+   "shot": "close"
+  },
+  {
+   "text": "His sister heard about the bad month and sent him a message.",
+   "scene": "friends",
+   "setting": "kitchen",
+   "emo": "love"
+  },
+  {
+   "text": "Don't quit. A slow year is still better than a lost year.",
+   "scene": "friends",
+   "setting": "kitchen",
+   "emo": "love",
+   "speaker": "other"
+  },
+  {
+   "text": "Sam framed that sentence and taped it on the jar.",
+   "scene": "talk",
+   "setting": "kitchen",
+   "emo": "proud"
+  },
+  {
+   "text": "Day two hundred and ten.",
+   "scene": "phone",
+   "setting": "kitchen",
+   "emo": "anxious",
+   "label": "DAY 210",
+   "chapter": "CHAPTER 8 · THE REAL TEST"
+  },
+  {
+   "text": "Sam's car breaks down. The mechanic says six hundred dollars.",
+   "scene": "phone",
+   "setting": "kitchen",
+   "emo": "despair"
+  },
+  {
+   "text": "Seven months ago, that call would have been a disaster.",
+   "scene": "talk",
+   "setting": "kitchen",
+   "emo": "anxious",
+   "shot": "close"
+  },
+  {
+   "text": "Panic. Borrowing. Credit cards. Weeks of stress.",
+   "scene": "talk",
+   "setting": "kitchen",
+   "emo": "calm"
+  },
+  {
+   "text": "Sam walked to the jar. Plus the money in his bank account.",
+   "scene": "read",
+   "setting": "kitchen",
+   "emo": "calm"
+  },
+  {
+   "text": "He paid the mechanic. The same day. In cash.",
+   "scene": "talk",
+   "setting": "kitchen",
+   "emo": "proud"
+  },
+  {
+   "text": "And then he realized something.",
+   "scene": "talk",
+   "setting": "kitchen",
+   "emo": "surprised"
+  },
+  {
+   "text": "He wasn't scared.",
+   "scene": "talk",
+   "setting": "kitchen",
+   "emo": "calm",
+   "shot": "close"
+  },
+  {
+   "text": "It was just a problem. Not a crisis.",
+   "scene": "talk",
+   "setting": "kitchen",
+   "emo": "calm"
+  },
+  {
+   "text": "That is what savings really buy you. Not things. Peace.",
+   "scene": "talk",
+   "setting": "kitchen",
+   "emo": "proud"
+  },
+  {
+   "text": "Day three hundred and sixty-five.",
+   "scene": "alarm",
+   "setting": "bedroom",
+   "emo": "calm",
+   "label": "DAY 365",
+   "chapter": "CHAPTER 9 · DAY 365"
+  },
+  {
+   "text": "Sam empties the jar on his bed and counts.",
+   "scene": "read",
+   "setting": "bedroom",
+   "emo": "joy"
+  },
+  {
+   "text": "One thousand eight hundred and twenty-five dollars. Just from the jar.",
+   "scene": "hook",
+   "setting": "bedroom",
+   "emo": "surprised",
+   "label": "$1,825"
+  },
+  {
+   "text": "Plus the money he stopped wasting. Almost four thousand dollars more.",
+   "scene": "read",
+   "setting": "bedroom",
+   "emo": "proud"
+  },
+  {
+   "text": "One year ago, Sam had twelve dollars and forty cents.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "joy",
+   "shot": "close"
+  },
+  {
+   "text": "Now he had an emergency fund. And a plan.",
+   "scene": "summit",
+   "setting": "rooftop",
+   "emo": "joy"
+  },
+  {
+   "text": "He took his sister to dinner. And this time, he paid.",
+   "scene": "talk",
+   "setting": "rooftop",
+   "emo": "smile"
+  },
+  {
+   "text": "She cried a little. He did too.",
+   "scene": "friends",
+   "setting": "rooftop",
+   "emo": "love"
+  },
+  {
+   "text": "Sam opened a real savings account and moved the money there.",
+   "scene": "read",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "Then he set a new goal. A trip to see the ocean. Something he had wanted since he was a kid.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "smile"
+  },
+  {
+   "text": "For the first time, his money had a job. And so did his dreams.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "proud",
+   "shot": "close"
+  },
+  {
+   "text": "It started with five dollars. One tiny decision, repeated three hundred and sixty-five times.",
+   "scene": "summit",
+   "setting": "rooftop",
+   "emo": "proud"
+  },
+  {
+   "text": "So here is what Sam learned.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "smile",
+   "chapter": "THE LESSON",
+   "speaker": "sam"
+  },
+  {
+   "text": "You don't need a big salary to start saving. You need a small habit you can't break.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "calm",
+   "speaker": "sam"
+  },
+  {
+   "text": "Five dollars feels like nothing. That is exactly why it works.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "calm",
+   "speaker": "sam"
+  },
+  {
+   "text": "It is too small to skip. Too small to argue with.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "calm",
+   "speaker": "sam"
+  },
+  {
+   "text": "And while you save it, you start noticing every other dollar too.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "calm",
+   "speaker": "sam"
+  },
+  {
+   "text": "Get a jar tonight. Put five dollars in it. Or one dollar. Whatever you can.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "smile",
+   "speaker": "sam"
+  },
+  {
+   "text": "Then do it again tomorrow.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "proud",
+   "speaker": "sam"
+  },
+  {
+   "text": "Tell me in the comments. What would you do with one thousand eight hundred and twenty-five dollars?",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "smile",
+   "speaker": "sam"
+  },
+  {
+   "text": "I'll see you in the next climb.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "smile",
+   "speaker": "sam"
+  }
+ ]
+}

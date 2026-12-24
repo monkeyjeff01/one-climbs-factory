@@ -1,0 +1,676 @@
+{
+ "id": "long_call_dad",
+ "format": "16:9",
+ "title": "What If You Called Your Dad Every Sunday for a Year?",
+ "cta": "Who do you need to call this week? 👇",
+ "thumb": {
+  "left": "5 YEARS",
+  "right": "52 CALLS",
+  "text": "CALL YOUR DAD",
+  "left_emo": "sad",
+  "right_emo": "love",
+  "left_set": "bedroom",
+  "right_set": "park",
+  "left_scene": "phone",
+  "right_scene": "friends"
+ },
+ "lines": [
+  {
+   "text": "This is Sam.",
+   "scene": "talk",
+   "setting": "street",
+   "emo": "calm",
+   "shot": "wide"
+  },
+  {
+   "text": "And this is a phone number Sam hasn't called in five years.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "sad"
+  },
+  {
+   "text": "It says Dad.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "sad",
+   "shot": "close"
+  },
+  {
+   "text": "They didn't have one big fight. They just stopped talking. Slowly. Quietly.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "doubt"
+  },
+  {
+   "text": "So one Sunday, Sam makes a strange promise. He will call his dad every Sunday. For one year.",
+   "scene": "hook",
+   "setting": "bedroom",
+   "emo": "surprised",
+   "label": "52 SUNDAYS"
+  },
+  {
+   "text": "Even if it is awkward. Even if nobody knows what to say.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "anxious"
+  },
+  {
+   "text": "Just one call. Every Sunday.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "calm",
+   "shot": "extreme",
+   "speaker": "sam"
+  },
+  {
+   "text": "What happened over those fifty-two calls changed both of their lives.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "To understand this story, you need to know how it broke.",
+   "scene": "walk",
+   "setting": "street",
+   "emo": "sad",
+   "chapter": "CHAPTER 1 · HOW IT BROKE"
+  },
+  {
+   "text": "Sam's dad was a quiet man. He worked long hours and rarely said I love you.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "sad"
+  },
+  {
+   "text": "He missed most of Sam's school games.",
+   "scene": "crowd",
+   "setting": "school",
+   "emo": "sad"
+  },
+  {
+   "text": "Where's your dad? the other kids asked. Working, Sam said. Always working.",
+   "scene": "crowd",
+   "setting": "school",
+   "emo": "frustrated",
+   "speaker": "other"
+  },
+  {
+   "text": "When Sam turned eighteen, he moved to the city.",
+   "scene": "walk",
+   "setting": "street",
+   "emo": "angry"
+  },
+  {
+   "text": "At first they talked every week.",
+   "scene": "phone",
+   "setting": "office",
+   "emo": "calm"
+  },
+  {
+   "text": "Then every month.",
+   "scene": "phone",
+   "setting": "office",
+   "emo": "tired"
+  },
+  {
+   "text": "Then on birthdays.",
+   "scene": "phone",
+   "setting": "office",
+   "emo": "doubt"
+  },
+  {
+   "text": "Then, not at all.",
+   "scene": "phone",
+   "setting": "office",
+   "emo": "sad"
+  },
+  {
+   "text": "Nobody decided it. It just happened.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "sad",
+   "shot": "close"
+  },
+  {
+   "text": "And that is how most families drift apart. Not with a bang. With silence.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "calm"
+  },
+  {
+   "text": "Then, one Thursday, Sam got a message from his aunt.",
+   "scene": "phone",
+   "setting": "office",
+   "emo": "surprised",
+   "chapter": "CHAPTER 2 · THE WAKE UP CALL"
+  },
+  {
+   "text": "Your dad was in the hospital. He's okay now. He didn't want me to tell you.",
+   "scene": "phone",
+   "setting": "office",
+   "emo": "anxious"
+  },
+  {
+   "text": "He didn't want me to tell you.",
+   "scene": "sad",
+   "setting": "office",
+   "emo": "despair"
+  },
+  {
+   "text": "Those words hit harder than the news itself.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "crying",
+   "shot": "close"
+  },
+  {
+   "text": "That night Sam walked for hours.",
+   "scene": "walk",
+   "setting": "park_night",
+   "emo": "sad"
+  },
+  {
+   "text": "His father almost died. And Sam would have found out from someone else.",
+   "scene": "talk",
+   "setting": "park_night",
+   "emo": "doubt"
+  },
+  {
+   "text": "He tried to remember the last thing he said to his dad. He couldn't.",
+   "scene": "talk",
+   "setting": "park_night",
+   "emo": "sad"
+  },
+  {
+   "text": "And that is when he decided. No more waiting for the perfect moment.",
+   "scene": "talk",
+   "setting": "park_night",
+   "emo": "calm",
+   "shot": "close"
+  },
+  {
+   "text": "He wrote on a sticky note and put it on his mirror.",
+   "scene": "read",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "Call Dad. Every Sunday. No excuses.",
+   "scene": "hook",
+   "setting": "bedroom",
+   "emo": "surprised",
+   "label": "EVERY SUNDAY"
+  },
+  {
+   "text": "Sunday number one.",
+   "scene": "alarm",
+   "setting": "bedroom",
+   "emo": "anxious",
+   "label": "SUNDAY 1",
+   "chapter": "CHAPTER 3 · THE FIRST CALL"
+  },
+  {
+   "text": "Sam stared at the phone for forty minutes.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "anxious"
+  },
+  {
+   "text": "What do you say after five years?",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "anxious"
+  },
+  {
+   "text": "He pressed call. It rang. Once. Twice. Three times.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "anxious",
+   "shot": "close"
+  },
+  {
+   "text": "Hello?",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "surprised",
+   "speaker": "other"
+  },
+  {
+   "text": "Hi, Dad. It's Sam.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "anxious",
+   "speaker": "sam"
+  },
+  {
+   "text": "There was a long silence.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "sad"
+  },
+  {
+   "text": "Sam. Is everything okay?",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "calm",
+   "speaker": "other"
+  },
+  {
+   "text": "Yeah. I just wanted to hear how you're doing.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "calm",
+   "speaker": "sam"
+  },
+  {
+   "text": "The call lasted three minutes.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "doubt"
+  },
+  {
+   "text": "They talked about the weather. About his dad's knee. About nothing.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "When he hung up, Sam felt terrible. It was so awkward.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "sad"
+  },
+  {
+   "text": "But he had done it. And next Sunday he would do it again.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "calm",
+   "shot": "close"
+  },
+  {
+   "text": "Sunday four. Four minutes.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "tired",
+   "label": "SUNDAY 4",
+   "chapter": "CHAPTER 4 · THE AWKWARD WEEKS"
+  },
+  {
+   "text": "Sunday six. His dad didn't answer.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "doubt",
+   "label": "SUNDAY 6"
+  },
+  {
+   "text": "Sam almost quit right there. Maybe he doesn't want this.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "sad"
+  },
+  {
+   "text": "But the sticky note said, no excuses.",
+   "scene": "read",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "Two hours later, his phone rang. It was his dad.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "surprised"
+  },
+  {
+   "text": "Sorry, I was at the store. I didn't want to miss your call.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "calm",
+   "speaker": "other"
+  },
+  {
+   "text": "I didn't want to miss your call.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "surprised",
+   "shot": "close"
+  },
+  {
+   "text": "His dad was waiting for the call. Every Sunday.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "smile"
+  },
+  {
+   "text": "Sam had thought these calls were for him. They were for both of them.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "Sunday nine. Twelve minutes. They talked about baseball.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "smile",
+   "label": "SUNDAY 9"
+  },
+  {
+   "text": "Sunday ten. His dad told a joke. A terrible joke. Sam laughed anyway.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "joy"
+  },
+  {
+   "text": "Sunday fourteen. Sam asked a question he had never asked.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "calm",
+   "label": "SUNDAY 14",
+   "chapter": "CHAPTER 5 · THE QUESTION"
+  },
+  {
+   "text": "Dad, why did you work so much when I was a kid?",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "calm",
+   "speaker": "sam"
+  },
+  {
+   "text": "The line went quiet for a long time.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "sad"
+  },
+  {
+   "text": "We almost lost the house when you were seven. I was scared. I didn't know how to tell you.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "sad",
+   "speaker": "other"
+  },
+  {
+   "text": "I thought if I worked enough, you would never have to feel that fear.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "crying",
+   "speaker": "other"
+  },
+  {
+   "text": "Sam sat on the floor with the phone against his ear.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "crying",
+   "shot": "close"
+  },
+  {
+   "text": "For twenty years he believed his father didn't care.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "crying"
+  },
+  {
+   "text": "And the truth was the opposite. His father cared so much he forgot to show it.",
+   "scene": "sad",
+   "setting": "bedroom",
+   "emo": "love"
+  },
+  {
+   "text": "I'm sorry I missed your games, son.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "love",
+   "speaker": "other"
+  },
+  {
+   "text": "It's okay, Dad. I get it now.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "love",
+   "shot": "extreme",
+   "speaker": "sam"
+  },
+  {
+   "text": "Some conversations take five years of silence and fourteen Sundays to happen.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "By Sunday twenty, the calls lasted an hour.",
+   "scene": "phone",
+   "setting": "kitchen",
+   "emo": "smile",
+   "label": "SUNDAY 20",
+   "chapter": "CHAPTER 6 · THE NEW ROUTINE"
+  },
+  {
+   "text": "His dad taught him to cook his grandmother's soup. Over the phone.",
+   "scene": "read",
+   "setting": "kitchen",
+   "emo": "joy"
+  },
+  {
+   "text": "Sam burned it twice. The third time it tasted like childhood.",
+   "scene": "friends",
+   "setting": "kitchen",
+   "emo": "joy"
+  },
+  {
+   "text": "They started watching the same baseball games and texting during them.",
+   "scene": "phone",
+   "setting": "park",
+   "emo": "smile"
+  },
+  {
+   "text": "At work, Sam's coworkers noticed he was calmer. Lighter.",
+   "scene": "crowd",
+   "setting": "office",
+   "emo": "surprised"
+  },
+  {
+   "text": "What happened to you? You seem happy.",
+   "scene": "crowd",
+   "setting": "office",
+   "emo": "smile",
+   "speaker": "other"
+  },
+  {
+   "text": "I'm talking to my dad again, Sam said.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "smile",
+   "shot": "close"
+  },
+  {
+   "text": "One of his coworkers went very quiet. Then walked outside with his phone.",
+   "scene": "crowd",
+   "setting": "office",
+   "emo": "sad"
+  },
+  {
+   "text": "Sometimes when you fix something in your life, other people remember what they need to fix too.",
+   "scene": "talk",
+   "setting": "office",
+   "emo": "calm"
+  },
+  {
+   "text": "Sunday thirty. His dad asked something new.",
+   "scene": "walk",
+   "setting": "street",
+   "emo": "calm",
+   "label": "SUNDAY 30",
+   "chapter": "CHAPTER 7 · THE VISIT"
+  },
+  {
+   "text": "Maybe you could come visit? Only if you have time.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "surprised",
+   "speaker": "other"
+  },
+  {
+   "text": "Sam had not been home in six years.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "anxious"
+  },
+  {
+   "text": "He took a bus the next weekend.",
+   "scene": "walk",
+   "setting": "street",
+   "emo": "anxious"
+  },
+  {
+   "text": "His dad was waiting at the station. Older. Thinner. Smiling.",
+   "scene": "friends",
+   "setting": "park",
+   "emo": "surprised"
+  },
+  {
+   "text": "They didn't say anything at first. His dad just hugged him. A long, awkward, real hug.",
+   "scene": "friends",
+   "setting": "park",
+   "emo": "love"
+  },
+  {
+   "text": "It was the first hug Sam could remember from his father.",
+   "scene": "friends",
+   "setting": "park",
+   "emo": "crying"
+  },
+  {
+   "text": "They made the soup together. This time Sam didn't burn it.",
+   "scene": "friends",
+   "setting": "kitchen",
+   "emo": "joy"
+  },
+  {
+   "text": "They walked around the old neighborhood. His dad pointed at the house they almost lost.",
+   "scene": "friends",
+   "setting": "park",
+   "emo": "love"
+  },
+  {
+   "text": "We kept it, his dad said. And now I have my son back too.",
+   "scene": "talk",
+   "setting": "park",
+   "emo": "calm"
+  },
+  {
+   "text": "Sunday fifty-two. One full year.",
+   "scene": "alarm",
+   "setting": "bedroom",
+   "emo": "calm",
+   "label": "SUNDAY 52",
+   "chapter": "CHAPTER 8 · SUNDAY 52"
+  },
+  {
+   "text": "Sam counted. Fifty-two calls. Two visits. Hundreds of messages.",
+   "scene": "read",
+   "setting": "bedroom",
+   "emo": "calm"
+  },
+  {
+   "text": "And one father he finally understood.",
+   "scene": "hook",
+   "setting": "bedroom",
+   "emo": "joy",
+   "label": "52 CALLS"
+  },
+  {
+   "text": "On the last call, his dad said something Sam will never forget.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "smile"
+  },
+  {
+   "text": "You know, I used to think I was too old to change. These calls changed me.",
+   "scene": "phone",
+   "setting": "bedroom",
+   "emo": "love",
+   "speaker": "other"
+  },
+  {
+   "text": "Sam didn't stop calling, of course.",
+   "scene": "talk",
+   "setting": "bedroom",
+   "emo": "crying",
+   "shot": "close"
+  },
+  {
+   "text": "The year was over. The habit was not.",
+   "scene": "summit",
+   "setting": "rooftop",
+   "emo": "love"
+  },
+  {
+   "text": "It started with three awkward minutes about the weather.",
+   "scene": "summit",
+   "setting": "rooftop",
+   "emo": "proud"
+  },
+  {
+   "text": "So here is what Sam learned.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "smile",
+   "chapter": "THE LESSON",
+   "speaker": "sam"
+  },
+  {
+   "text": "Relationships rarely end with a fight. They end with silence.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "calm",
+   "speaker": "sam"
+  },
+  {
+   "text": "And the cure for silence is not a big speech. It is a small, boring, repeated call.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "calm",
+   "speaker": "sam"
+  },
+  {
+   "text": "The first call will be awkward. The fifth will be easier. The fiftieth might change your life.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "calm",
+   "speaker": "sam"
+  },
+  {
+   "text": "You don't need the perfect words. You just need to show up again next week.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "calm",
+   "speaker": "sam"
+  },
+  {
+   "text": "Think of one person you stopped talking to. Not because of a fight. Just because of time.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "smile",
+   "speaker": "sam"
+  },
+  {
+   "text": "Call them this Sunday. Three minutes. About the weather. That is enough.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "proud",
+   "speaker": "sam"
+  },
+  {
+   "text": "Tell me in the comments. Who do you need to call this week?",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "smile",
+   "speaker": "sam"
+  },
+  {
+   "text": "I'll see you in the next climb.",
+   "scene": "closing",
+   "setting": "rooftop",
+   "emo": "smile",
+   "speaker": "sam"
+  }
+ ]
+}
