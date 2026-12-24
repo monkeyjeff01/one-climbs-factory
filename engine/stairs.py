@@ -116,6 +116,69 @@ def ik(h, f, l1, l2, bend=1):
 class Ctx:
     def __init__(self, c, cam): self.c, self.cam = c, cam
 
+OUTFIT = {"vest": "#ff7a1a", "vest_from": 0.5}   # Sam's signature short orange vest (only on the white hero)
+HERO_COL = (0.95, 0.95, 0.97)
+
+
+def _hex(h):
+    h = h.lstrip("#"); return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+
+
+def _outfit_back(c, P, alpha):
+    if "backpack" in OUTFIT:
+        (hx, hy), (sx, sy) = P['hip'], P['sh']
+        dx, dy = sx - hx, sy - hy; L = math.hypot(dx, dy) or 1; ux, uy = dx / L, dy / L; nx, ny = -uy, ux
+        cx, cy = hx + dx * 0.55 - nx * 34, hy + dy * 0.55 - ny * 34
+        c.save(); c.translate(cx, cy); c.rotate(math.atan2(dy, dx) + math.pi / 2)
+        col = _hex(OUTFIT["backpack"])
+        for w, cc in ((9, (0, 0, 0)), (0, col)):
+            c.new_sub_path(); r = 14; W_, H_ = 44 + w, 70 + w
+            c.arc(W_ / 2 - r, -H_ / 2 + r, r, -math.pi / 2, 0); c.arc(W_ / 2 - r, H_ / 2 - r, r, 0, math.pi / 2)
+            c.arc(-W_ / 2 + r, H_ / 2 - r, r, math.pi / 2, math.pi); c.arc(-W_ / 2 + r, -H_ / 2 + r, r, math.pi, 1.5 * math.pi)
+            c.close_path(); c.set_source_rgba(*cc, alpha); c.fill()
+        c.set_source_rgba(*(v * 0.75 for v in col), alpha); c.rectangle(-16, 6, 32, 20); c.fill()
+        c.restore()
+
+
+def _outfit_front(c, P, alpha, t):
+    (hx, hy), (sx, sy) = P['hip'], P['sh']
+    dx, dy = sx - hx, sy - hy; L = math.hypot(dx, dy) or 1; ux, uy = dx / L, dy / L; nx, ny = -uy, ux
+    c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND)
+    if "vest" in OUTFIT:
+        col = _hex(OUTFIT["vest"]); dark = tuple(v * 0.72 for v in col)
+        top = OUTFIT.get("vest_from", 0.5)        # 0 = down to the hip, 0.5 = chest only (short vest)
+        a0 = (hx + dx * top, hy + dy * top); a1 = (sx - ux * 2, sy - uy * 2)
+        for w, cc in ((70, (0, 0, 0)), (61, col)):
+            c.move_to(*a0); c.line_to(*a1); c.set_line_width(w); c.set_source_rgba(*cc, alpha); c.stroke()
+        c.set_line_width(3.5); c.set_source_rgba(*dark, alpha)        # puffer quilting
+        for k in [q for q in (0.28, 0.52, 0.76) if q > top + 0.08] or [top + (1 - top) * 0.5]:
+            px, py = hx + dx * k, hy + dy * k
+            c.move_to(px - nx * 27, py - ny * 27); c.line_to(px + nx * 27, py + ny * 27); c.stroke()
+        c.set_line_width(4); c.set_source_rgba(0.15, 0.15, 0.18, alpha)   # zipper on the chest side
+        c.move_to(hx + dx * (top + 0.02) - nx * 20, hy + dy * (top + 0.02) - ny * 20); c.line_to(sx - ux * 6 - nx * 20, sy - uy * 6 - ny * 20); c.stroke()
+        # collar
+        c.set_source_rgba(*dark, alpha)
+        c.move_to(sx - nx * 24, sy - ny * 24); c.line_to(sx + ux * 8 - nx * 8, sy + uy * 8 - ny * 8); c.line_to(sx + nx * 26, sy + ny * 26)
+        c.line_to(sx - ux * 10 + nx * 22, sy - uy * 10 + ny * 22); c.line_to(sx - ux * 12 - nx * 20, sy - uy * 12 - ny * 20); c.close_path(); c.fill()
+    if "backpack" in OUTFIT:   # strap over the chest
+        c.set_line_width(9); c.set_source_rgba(0, 0, 0, alpha)
+        c.move_to(sx + nx * 6, sy + ny * 6); c.line_to(hx + dx * 0.35 - nx * 22, hy + dy * 0.35 - ny * 22); c.stroke()
+        c.set_line_width(5); c.set_source_rgba(*_hex(OUTFIT["backpack"]), alpha)
+        c.move_to(sx + nx * 6, sy + ny * 6); c.line_to(hx + dx * 0.35 - nx * 22, hy + dy * 0.35 - ny * 22); c.stroke()
+    if "scarf" in OUTFIT:
+        col = _hex(OUTFIT["scarf"])
+        wave = math.sin(t * 5) * 8
+        c.move_to(sx - nx * 14, sy - ny * 14)
+        c.curve_to(sx - nx * 44 - ux * 4, sy - ny * 44 - uy * 4 + wave, sx - nx * 62 - ux * 26, sy - ny * 62 - uy * 26 + wave * 1.5,
+                   sx - nx * 80 - ux * 36, sy - ny * 80 - uy * 36 + wave * 2)
+        for w, cc in ((24, (0, 0, 0)), (16, col)):
+            c.set_line_width(w); c.set_source_rgba(*cc, alpha); c.stroke_preserve()
+        c.new_path()
+        for w, cc in ((30, (0, 0, 0)), (22, col)):
+            c.move_to(sx - nx * 24 - ux * 2, sy - ny * 24 - uy * 2); c.line_to(sx + nx * 24 - ux * 2, sy + ny * 24 - uy * 2)
+            c.set_line_width(w); c.set_source_rgba(*cc, alpha); c.stroke()
+
+
 def draw_figure(c, P, body, col, lean, face, swing, wounds, alpha):
     """P: dict of screen-space joints. Draw outline-then-fill capsules."""
     LW = 30
@@ -135,8 +198,13 @@ def draw_figure(c, P, body, col, lean, face, swing, wounds, alpha):
         path(seq); c.set_source_rgba(1, 1, 1, alpha * 0.55); c.set_line_width(w * 0.22); c.stroke()
         c.restore()
     shade = tuple(v * 0.8 for v in col)
+    hero = bool(OUTFIT) and tuple(round(v, 2) for v in col) == HERO_COL
     capsule(segs_back[0], LW, shade); capsule(segs_back[1], LW - 4, shade)
+    if hero:
+        _outfit_back(c, P, alpha)
     capsule([P['hip'], P['sh']], 52, col)
+    if hero:
+        _outfit_front(c, P, alpha, face.get('t', 0.0))
     capsule(segs_front[0], LW, col)
     # head (cartoon stories draw it bigger: face['head_scale'])
     hx, hy = P['head']; r = 40

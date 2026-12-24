@@ -40,32 +40,48 @@ def hexc(h):
 # When LIVE["t"] is set (the long videos set it every frame), every figure breathes, sways and lets its arms
 # and head trail a little behind the body, so nobody is ever frozen like a statue.
 LIVE = {"t": None}
+SHADOW = True
 
 
-def alive(P, t, seed):
+def alive(P, t, seed, talk=0.0):
+    """Idle life on top of any pose: breathing with a soft squash/stretch, weight shift, a springy head that
+    lags the body, and - while the character talks - hand gestures on the beat. Keeps the stick shape."""
     br = math.sin(t * 2 * math.pi / 3.3 + seed)            # breathing
     sw = math.sin(t * 0.9 + seed * 1.7)                     # slow weight shift
-    up = {"sh": (2.0 * sw, -4.0 * br), "head": (4.0 * sw + 3 * math.sin(t * 1.3 + seed), -5.5 * br - 1.5 * math.sin(t * 2.6 + seed)),
-          "elb0": (3.0 * math.sin(t * 1.6 + seed), -3.0 * br), "elb1": (3.0 * math.sin(t * 1.5 + seed + 1), -3.0 * br),
-          "hand0": (5.0 * math.sin(t * 1.6 + seed - 0.5), -2.0 * br), "hand1": (5.0 * math.sin(t * 1.5 + seed + 0.5), -2.0 * br),
-          "hip": (1.5 * sw, -1.0 * br)}
+    lag = math.sin(t * 0.9 + seed * 1.7 - 0.7)              # the head follows the shift a moment later
+    nod = math.sin(t * 2.6 + seed)
+    g = talk * (0.6 + 0.4 * math.sin(t * 7.3 + seed))       # gesture energy while talking
+    gx, gy = 26 * g * math.sin(t * 3.1 + seed), -30 * g * abs(math.sin(t * 2.2 + seed))
+    up = {"sh": (3.0 * sw, -5.0 * br), "head": (6.0 * lag + 2.5 * math.sin(t * 1.3 + seed), -7.0 * br - 2.0 * nod - 4 * g),
+          "elb0": (4.0 * math.sin(t * 1.6 + seed) + gx * 0.5, -3.5 * br + gy * 0.5),
+          "elb1": (3.5 * math.sin(t * 1.5 + seed + 1), -3.5 * br),
+          "hand0": (6.5 * math.sin(t * 1.6 + seed - 0.6) + gx, -2.5 * br + gy),
+          "hand1": (6.0 * math.sin(t * 1.5 + seed + 0.4) - gx * 0.3, -2.5 * br + gy * 0.3),
+          "hip": (2.0 * sw, -1.0 * br)}
     return {k: ((v[0] + up[k][0], v[1] + up[k][1]) if k in up else v) for k, v in P.items()}
 
 
 def walk(ph, amp=1.0, lean=0.0, arms=None, bob=True):
-    by = -abs(math.sin(ph)) * 11 * amp if bob else 0
-    hip = (0, -175 + by)
-    sh = (40 * lean, -330 + by)
-    head = (60 * lean + 4 - 3 * math.cos(ph) * amp, -405 + by * 0.75 - 2 * amp)
-    f0 = (34 * math.sin(ph) * amp, -max(0, math.cos(ph)) * 14 * amp)
-    f1 = (-34 * math.sin(ph) * amp, -max(0, -math.cos(ph)) * 14 * amp)
+    """Cartoon walk: down on contact / up on passing (squash & stretch), hip sway, shoulders that counter-rotate
+    (reads as 3-D), a head that bobs a beat late and feet that lift in an arc."""
+    s1, c1 = math.sin(ph), math.cos(ph)
+    by = -abs(s1) * 14 * amp if bob else 0                       # up while passing, down on contact
+    squash = (1 - abs(s1)) * 6 * amp if bob else 0               # body shortens a little on contact
+    hip = (0, -175 + by + squash * 0.4)
+    sh = (40 * lean + 3 * c1 * amp, -330 + by + squash)
+    head = (60 * lean + 4 - 4 * math.cos(ph - 0.5) * amp, -405 + by * 0.7 + squash * 1.3 - 2 * amp - 3 * abs(math.sin(ph - 0.6)) * amp)
+    lift0, lift1 = max(0, c1), max(0, -c1)
+    f0 = (36 * s1 * amp, -(lift0 ** 1.5) * 22 * amp)
+    f1 = (-36 * s1 * amp, -(lift1 ** 1.5) * 22 * amp)
     P = dict(hip=hip, sh=sh, head=head, foot0=f0, foot1=f1,
-             knee0=((hip[0] + f0[0]) / 2 + 14, (hip[1] + f0[1]) / 2), knee1=((hip[0] + f1[0]) / 2 + 14, (hip[1] + f1[1]) / 2))
+             knee0=((hip[0] + f0[0]) / 2 + 14 + 10 * lift0 * amp, (hip[1] + f0[1]) / 2 - 6 * lift0 * amp),
+             knee1=((hip[0] + f1[0]) / 2 + 14 + 10 * lift1 * amp, (hip[1] + f1[1]) / 2 - 6 * lift1 * amp))
     if arms is None:
-        a = 30 * math.sin(ph) * amp
-        al = 34 * math.sin(ph - 0.45) * amp                 # hands trail the elbows
-        P.update(elb0=(sh[0] - a * 0.5, sh[1] + 85), hand0=(sh[0] - al, sh[1] + 162 - abs(al) * 0.15),
-                 elb1=(sh[0] + a * 0.5, sh[1] + 85), hand1=(sh[0] + al, sh[1] + 162 - abs(al) * 0.15))
+        a = 32 * s1 * amp
+        al = 38 * math.sin(ph - 0.5) * amp                  # hands trail the elbows (follow-through)
+        twist = 6 * s1 * amp                                 # shoulders counter-rotate against the hips
+        P.update(elb0=(sh[0] - a * 0.5 - twist, sh[1] + 85), hand0=(sh[0] - al - twist, sh[1] + 160 - abs(al) * 0.22),
+                 elb1=(sh[0] + a * 0.5 + twist, sh[1] + 85), hand1=(sh[0] + al + twist, sh[1] + 160 - abs(al) * 0.22))
     else:
         P.update(arms(sh))
     return P
@@ -103,10 +119,15 @@ def draw(cr, P, x, g, scale=1.0, mirror=False, col=WHITE, face=None, alpha=1.0, 
     """P in local coords (feet at 0,0, facing right). Returns joints in screen coords."""
     sx = -scale if mirror else scale
     if LIVE["t"] is not None:
-        P = alive(P, LIVE["t"], (x * 0.013) % 6.28)
+        P = alive(P, LIVE["t"], (x * 0.013) % 6.28, talk=min(1.0, (face or {}).get("talk", 0.0) * 1.5))
     cr.save()
     cr.translate(x, g)
     cr.scale(sx, scale)
+    if SHADOW and min(P["foot0"][1], P["foot1"][1]) > -60:   # soft contact shadow, smaller when the body is up
+        lift = max(0.0, -175 - P["hip"][1]) / 40
+        rg = cairo.RadialGradient(0, 4, 0, 0, 4, 80)
+        rg.add_color_stop_rgba(0, 0, 0, 0, 0.28 * alpha * (1 - 0.3 * lift)); rg.add_color_stop_rgba(1, 0, 0, 0, 0)
+        cr.save(); cr.scale(1.0 - 0.15 * lift, 0.22); cr.set_source(rg); cr.arc(0, 18, 80, 0, 2 * math.pi); cr.fill(); cr.restore()
     if hair:  # ponytail behind the head
         hx, hy = P["head"]
         for w, c in ((9, (0, 0, 0)), (0, col)):

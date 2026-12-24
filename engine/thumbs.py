@@ -8,7 +8,7 @@ Four layouts, picked from the script's title_style (or thumb.layout), each with 
 import math, random, zlib
 import cairocffi as cairo
 import narrated as N
-import backdrops
+import backdrops, grade
 from hands import hexc
 
 TW, TH = 1280, 720
@@ -55,6 +55,7 @@ def place(cr, seg, cx, cy, zoom, flip=False):
     cr.scale(-zoom if flip else zoom, zoom)
     cr.translate(-hx, -hy)
     cr.save(); cr.translate(-500, 0); backdrops.draw(cr, seg["setting"], 2.0, G); cr.restore()
+    grade.apply(cr)
     cr.translate(OX, 0)
     if seg["scene"] in ("summit", "closing"):
         N.sunrise(cr, 1.0)

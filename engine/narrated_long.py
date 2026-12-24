@@ -7,7 +7,7 @@ import numpy as np
 import cairocffi as cairo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import backdrops, stairs, ambient
+import backdrops, stairs, ambient, grade
 import narrated as N
 from hands import ss, lerp, hexc, LIVE
 
@@ -296,6 +296,7 @@ def frame(cr, t, segs, env, chapters, total, script):
     ambient.scenery(cr, seg.get("setting", "bedroom"), t, G, WW)
     if seg.get("people", True):
         ambient.people(cr, seg.get("setting", "bedroom"), t, G, WW, (h0[0] + h1[0]) / 2, seg["scene"])
+    grade.apply(cr)                                 # muted, cinematic world; only Sam keeps strong colour
     cr.translate(OX, 0)
     sg = seg
     if seg["scene"] == "closing":                  # the Shorts' close-up ending is replaced by the camera's own close-up

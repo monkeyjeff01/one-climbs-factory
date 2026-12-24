@@ -6,7 +6,7 @@ import numpy as np
 import cairocffi as cairo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import stairs, backdrops
+import stairs, backdrops, grade
 from hands import walk, sit_floor, draw, blend, ss, lerp, hexc, mixc, emo, reach
 
 W, H, FPS = 1080, 1920, 30
@@ -102,6 +102,7 @@ def scene(cr, seg, t, talk, blink, bg=True):
         face.pop("smile", None)
     if bg:
         backdrops.draw(cr, seg.get("setting", "bedroom"), t, G)
+        grade.apply(cr)
     head = None
     ck = seg.get("clock")
     if sc_name == "hook":
