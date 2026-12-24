@@ -1,6 +1,9 @@
 name: Habla Dios - muestras de voz en español (Chatterbox)
 on:
   workflow_dispatch:
+    inputs:
+      script:
+        default: habla/voz/muestras.py
 permissions:
   contents: write
 jobs:
@@ -24,10 +27,10 @@ jobs:
           python3.11 -m pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           python3.11 -m pip install -q chatterbox-tts
       - name: Muestras
-        run: python3.11 habla/voz/muestras.py
+        run: python3.11 ${{ inputs.script }}
       - name: Publicar muestras
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view muestras-voz-habla >/dev/null 2>&1 || gh release create muestras-voz-habla --title "Muestras voz Habla Dios" --notes "Muestras" --prerelease
-          gh release upload muestras-voz-habla habla/voz/out/*.mp3 --clobber
+          gh release upload muestras-voz-habla habla/voz/out/* --clobber
