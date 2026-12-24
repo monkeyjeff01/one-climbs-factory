@@ -11,6 +11,10 @@ on:
         type: choice
         options: ["si", "no (solo hacer el video)"]
         default: "si"
+      story:
+        description: "Rehacer una historia concreta (id, ej. long_call_dad). Vacío = la siguiente."
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -32,6 +36,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          STORY: ${{ github.event.inputs.story }}
         run: python factory/long_run.py pick
       - uses: actions/upload-artifact@v4
         with:

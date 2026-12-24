@@ -81,9 +81,10 @@
   },
   {
    "text": "Sam's dad was a quiet man. He worked long hours and rarely said I love you.",
-   "scene": "sad",
+   "scene": "meet",
    "setting": "bedroom",
-   "emo": "sad"
+   "emo": "sad",
+   "with": "dad"
   },
   {
    "text": "He missed most of Sam's school games.",
@@ -525,39 +526,45 @@
   },
   {
    "text": "His dad was waiting at the station. Older. Thinner. Smiling.",
-   "scene": "friends",
+   "scene": "meet",
    "setting": "park",
-   "emo": "surprised"
+   "emo": "surprised",
+   "with": "dad"
   },
   {
    "text": "They didn't say anything at first. His dad just hugged him. A long, awkward, real hug.",
-   "scene": "friends",
+   "scene": "hug",
    "setting": "park",
-   "emo": "love"
+   "emo": "love",
+   "with": "dad"
   },
   {
    "text": "It was the first hug Sam could remember from his father.",
-   "scene": "friends",
+   "scene": "hug",
    "setting": "park",
-   "emo": "crying"
+   "emo": "crying",
+   "with": "dad"
   },
   {
    "text": "They made the soup together. This time Sam didn't burn it.",
    "scene": "friends",
    "setting": "kitchen",
-   "emo": "joy"
+   "emo": "joy",
+   "with": "dad"
   },
   {
    "text": "They walked around the old neighborhood. His dad pointed at the house they almost lost.",
-   "scene": "friends",
+   "scene": "walk_with",
    "setting": "park",
-   "emo": "love"
+   "emo": "love",
+   "with": "dad"
   },
   {
    "text": "We kept it, his dad said. And now I have my son back too.",
-   "scene": "talk",
+   "scene": "meet",
    "setting": "park",
-   "emo": "calm"
+   "emo": "calm",
+   "with": "dad"
   },
   {
    "text": "Sunday fifty-two. One full year.",

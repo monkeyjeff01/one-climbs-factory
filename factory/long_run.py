@@ -29,7 +29,14 @@ def used():
 def pick():
     os.makedirs(OUT, exist_ok=True)
     path = None
-    if os.environ.get("GEMINI_API_KEY", "").strip():
+    story = os.environ.get("STORY", "").strip()      # rehacer una historia concreta (cola o hechas)
+    if story:
+        for d in (QUEUE, os.path.join(ROOT, "narration", "long", "done")):
+            if os.path.exists(os.path.join(d, story + ".json")):
+                path = os.path.join(d, story + ".json")
+        if not path:
+            raise SystemExit(f"No encuentro la historia {story}.")
+    if not path and os.environ.get("GEMINI_API_KEY", "").strip():
         try:
             import gen_long
             path = gen_long.main()
