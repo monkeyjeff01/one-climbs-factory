@@ -16,6 +16,12 @@ OUT = os.path.join(ROOT, "out")
 SCRIPT = os.path.join(OUT, "long_script.json")
 
 
+
+# The channel's own voice colour on top of the Chatterbox voice (so it doesn't sound like the stock output)
+VOICE_FX = ("aresample=24000,asetrate=23280,aresample=24000,atempo=0.9278,"   # 3% lower pitch, same speed as before (0.9)
+            "equalizer=f=170:t=q:w=1:g=2.5,equalizer=f=3000:t=q:w=1.3:g=1.5,highshelf=f=9000:g=-2,"
+            "acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=1.5,aecho=0.8:0.55:28:0.10")  # warm EQ, gentle compression, small room
+
 def used():
     return json.load(open(USED)) if os.path.exists(USED) else []
 
@@ -55,7 +61,7 @@ def render(publish=True):
     n = 0
     for f in sorted(os.listdir(src)):
         if f.endswith(".wav"):   # Chatterbox float WAV -> 16-bit, 10% slower (the voice is fast)
-            subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", os.path.join(src, f), "-af", "atempo=0.9",
+            subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", os.path.join(src, f), "-af", VOICE_FX,
                             "-ar", "24000", "-ac", "1", "-sample_fmt", "s16", os.path.join(tmp, f)], check=True); n += 1
     if n < len(d["lines"]):
         raise SystemExit(f"Faltan audios: {n} de {len(d['lines'])}.")

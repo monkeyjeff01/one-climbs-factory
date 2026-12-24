@@ -547,26 +547,30 @@
    "scene": "friends",
    "setting": "park",
    "emo": "smile",
-   "speaker": "other"
+   "speaker": "other",
+   "with": "leo"
   },
   {
    "text": "So Leo got a jar. Then Leo's girlfriend got one.",
    "scene": "friends",
    "setting": "park",
-   "emo": "joy"
+   "emo": "joy",
+   "with": "leo"
   },
   {
    "text": "Then Sam's sister. The one who had lent him the money.",
-   "scene": "friends",
+   "scene": "hug",
    "setting": "kitchen",
-   "emo": "joy"
+   "emo": "joy",
+   "with": "sister"
   },
   {
    "text": "She said, I'm proud of you. I didn't think you would last a month.",
    "scene": "friends",
    "setting": "kitchen",
    "emo": "love",
-   "speaker": "other"
+   "speaker": "other",
+   "with": "sister"
   },
   {
    "text": "Neither did Sam.",
@@ -591,9 +595,10 @@
   },
   {
    "text": "His boss cut everyone's overtime.",
-   "scene": "crowd",
+   "scene": "meet",
    "setting": "office",
-   "emo": "angry"
+   "emo": "angry",
+   "with": "boss"
   },
   {
    "text": "His rent went up by forty dollars.",
@@ -687,14 +692,16 @@
    "text": "His sister heard about the bad month and sent him a message.",
    "scene": "friends",
    "setting": "kitchen",
-   "emo": "love"
+   "emo": "love",
+   "with": "sister"
   },
   {
    "text": "Don't quit. A slow year is still better than a lost year.",
    "scene": "friends",
    "setting": "kitchen",
    "emo": "love",
-   "speaker": "other"
+   "speaker": "other",
+   "with": "sister"
   },
   {
    "text": "Sam framed that sentence and taped it on the jar.",
@@ -810,7 +817,8 @@
    "text": "He took his sister to dinner. And this time, he paid.",
    "scene": "talk",
    "setting": "rooftop",
-   "emo": "smile"
+   "emo": "smile",
+   "with": "sister"
   },
   {
    "text": "She cried a little. He did too.",

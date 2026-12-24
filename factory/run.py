@@ -13,6 +13,12 @@ HIST = os.path.join(ROOT, "state", "history.json")
 LOG = os.path.join(ROOT, "state", "published.json")
 
 
+
+# The channel's own voice colour on top of the Chatterbox voice (so it doesn't sound like the stock output)
+VOICE_FX = ("aresample=24000,asetrate=23280,aresample=24000,atempo=0.9278,"   # 3% lower pitch, same speed as before (0.9)
+            "equalizer=f=170:t=q:w=1:g=2.5,equalizer=f=3000:t=q:w=1.3:g=1.5,highshelf=f=9000:g=-2,"
+            "acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=1.5,aecho=0.8:0.55:28:0.10")  # warm EQ, gentle compression, small room
+
 def hashtags(cfg, platform):
     names = [c["name"].lower().replace(" ", "") for c in cfg["characters"]]
     tags = ["#" + names[0], "#" + names[1]] + CFG["hashtags"].get(platform, []) + CFG["hashtags"]["fixed"]
@@ -196,7 +202,7 @@ def render_narrated(cfg, final):
     os.makedirs(tmp, exist_ok=True)
     for f in sorted(os.listdir(src)):
         if f.endswith(".wav"):
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(src, f), "-af", "atempo=0.9",
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(src, f), "-af", VOICE_FX,
                             "-ar", "24000", "-ac", "1", "-sample_fmt", "s16", os.path.join(tmp, f)], check=True)
     track = os.path.join(ROOT, CFG["music_track"]) if CFG.get("music_track") else ""
     subprocess.run([sys.executable, "narrated.py", os.path.join(ROOT, "narration", "scripts", f"{cfg['id']}.json"), tmp, final]

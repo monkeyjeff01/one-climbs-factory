@@ -6,7 +6,7 @@ import numpy as np
 import cairocffi as cairo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import stairs, backdrops, grade
+import stairs, backdrops, grade, cast
 from hands import walk, sit_floor, draw, blend, ss, lerp, hexc, mixc, emo, reach
 
 W, H, FPS = 1080, 1920, 30
@@ -94,6 +94,8 @@ def lying(cr, x, y, sc, face):
 def scene(cr, seg, t, talk, blink, bg=True):
     lt = t - seg["t0"]; u = min(1.0, max(0.0, lt / max(0.1, seg["dur"])))
     sc_name = seg["scene"]
+    if seg.get("with") and sc_name in ("talk", "friends"):
+        sc_name = "meet"                 # a named character is in the scene: face to face
     face = emo(seg.get("emo", "calm"), t)
     face["talk"] = talk
     face["blink"] = blink
@@ -177,6 +179,27 @@ def scene(cr, seg, t, talk, blink, bg=True):
         for k, fx in enumerate((790, 960)):
             draw(cr, walk(0, amp=0), fx, G, scale=0.95, mirror=True, col=(0.72, 0.74, 0.8), face=dict(emo("surprised" if lt > 0.8 else "doubt", t), talk=seg.get("otalk", 0.0) * (1.0 if k == 0 else 0.0)))
         head = draw(cr, walk(0, amp=0), 400, G, scale=1.15, col=WHITE, face=face)["head"]
+    elif sc_name in ("meet", "hug", "walk_with") or (sc_name in ("talk", "friends") and seg.get("with")):
+        who = seg.get("with", "friend")
+        ofc = dict(emo(seg.get("oemo", "smile"), t), talk=seg.get("otalk", 0.0), blink=1.0 if ((t + 1.3) % 3.4) < 0.12 else 0.0, head_scale=1.55)
+        if sc_name == "hug":            # they walk into each other's arms
+            k = ss(0.0, 0.9, lt)
+            hug = lambda sh: dict(elb0=(sh[0] + 70, sh[1] + 30), hand0=(sh[0] + 110, sh[1] - 10), elb1=(sh[0] + 60, sh[1] + 40), hand1=(sh[0] + 100, sh[1]))
+            P = blend(walk(0, amp=0), walk(0, amp=0, lean=0.12, arms=hug), k)
+            cast.person(cr, who, P, lerp(780, 600, k), G, 1.15, ofc, mirror=True)
+            head = draw(cr, P, lerp(300, 470, k), G, scale=1.15, col=WHITE, face=face)["head"]
+            if k > 0.8:
+                hx = (head[0] + 600) / 2
+                cr.set_source_rgba(1, 0.4, 0.55, ss(0.8, 1.2, lt))
+                cr.save(); cr.translate(hx + 60, head[1] - 120 - 20 * ((t * 0.8) % 1)); cr.scale(3, 3)
+                cr.move_to(0, 6); cr.curve_to(-14, -4, -8, -16, 0, -8); cr.curve_to(8, -16, 14, -4, 0, 6); cr.fill(); cr.restore()
+        elif sc_name == "walk_with":    # walking side by side
+            x = lerp(220, 760, u)
+            cast.person(cr, who, walk(t * 6 + 1.0, amp=0.9, lean=0.06), x - 170, G, 1.1, ofc)
+            head = draw(cr, walk(t * 6, amp=1, lean=0.1), x, G, scale=1.15, col=WHITE, face=face)["head"]
+        else:                           # meet / talk face to face
+            cast.person(cr, who, walk(0, amp=0, lean=0.04 * math.sin(t * 1.7)), 720, G, 1.15, ofc, mirror=True)
+            head = draw(cr, walk(0, amp=0, lean=0.05 * math.sin(t * 2)), 360, G, scale=1.15, col=WHITE, face=face)["head"]
     elif sc_name == "summit":
         sunrise(cr, ss(0, 1.2, lt))
         up = ss(0.4, 1.2, lt)
@@ -189,6 +212,10 @@ def scene(cr, seg, t, talk, blink, bg=True):
         draw(cr, walk(0, amp=0), W / 2 - 60, G, scale=1.2, col=WHITE, face=face)
         cr.restore()
         head = (W / 2, 600)
+    if seg.get("pet") == "dog" and head is not None:
+        moving = sc_name in ("walk", "walk_with", "run")
+        dx = -150 if moving else -190
+        cast.dog(cr, head[0] + dx, G, 1.35, t, moving=moving, happy=seg.get("emo") not in ("sad", "crying", "despair"))
     return head
 
 

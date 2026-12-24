@@ -139,9 +139,10 @@
   },
   {
    "text": "At lunch, his boss drops a new project on his desk.",
-   "scene": "crowd",
+   "scene": "meet",
    "setting": "office",
-   "emo": "smug"
+   "emo": "smug",
+   "with": "boss"
   },
   {
    "text": "You don't mind, right? You're always so helpful.",
@@ -241,14 +242,16 @@
    "scene": "talk",
    "setting": "office",
    "emo": "tired",
-   "shot": "close"
+   "shot": "close",
+   "with": "boss"
   },
   {
    "text": "I need you here this weekend. Big deadline.",
-   "scene": "crowd",
+   "scene": "meet",
    "setting": "office",
    "emo": "smug",
-   "speaker": "other"
+   "speaker": "other",
+   "with": "boss"
   },
   {
    "text": "Sam opened his mouth to say yes. Like always.",
@@ -286,14 +289,16 @@
    "scene": "friends",
    "setting": "hospital",
    "emo": "calm",
-   "speaker": "other"
+   "speaker": "other",
+   "with": "doctor"
   },
   {
    "text": "When was the last time you did something just for you?",
    "scene": "friends",
    "setting": "hospital",
    "emo": "calm",
-   "speaker": "other"
+   "speaker": "other",
+   "with": "doctor"
   },
   {
    "text": "Sam couldn't remember.",
@@ -449,9 +454,10 @@
   },
   {
    "text": "On day four, his boss dropped another weekend project on him.",
-   "scene": "crowd",
+   "scene": "meet",
    "setting": "office",
-   "emo": "smug"
+   "emo": "smug",
+   "with": "boss"
   },
   {
    "text": "Sam counted to ten. His heart was pounding.",
@@ -474,10 +480,11 @@
   },
   {
    "text": "Excuse me?",
-   "scene": "crowd",
+   "scene": "meet",
    "setting": "office",
    "emo": "angry",
-   "speaker": "other"
+   "speaker": "other",
+   "with": "boss"
   },
   {
    "text": "Sam wanted to take it back. Every cell in his body screamed, just say yes.",
@@ -495,9 +502,10 @@
   },
   {
    "text": "His boss stared at him for a long moment. Then shrugged and walked away.",
-   "scene": "crowd",
+   "scene": "meet",
    "setting": "office",
-   "emo": "doubt"
+   "emo": "doubt",
+   "with": "boss"
   },
   {
    "text": "Sam spent the rest of the day sure he was getting fired.",
@@ -652,14 +660,16 @@
    "text": "He went to his mom's house for dinner.",
    "scene": "friends",
    "setting": "kitchen",
-   "emo": "love"
+   "emo": "love",
+   "with": "mom"
   },
   {
    "text": "You look different, she said. You look like you again.",
-   "scene": "friends",
+   "scene": "hug",
    "setting": "kitchen",
    "emo": "love",
-   "speaker": "other"
+   "speaker": "other",
+   "with": "mom"
   },
   {
    "text": "Sam had to step outside for a minute. So nobody would see him cry.",
@@ -717,7 +727,8 @@
    "scene": "friends",
    "setting": "park",
    "emo": "smile",
-   "speaker": "other"
+   "speaker": "other",
+   "with": "leo"
   },
   {
    "text": "No favor. No request. Just coffee.",
@@ -730,14 +741,16 @@
    "scene": "friends",
    "setting": "park",
    "emo": "love",
-   "speaker": "other"
+   "speaker": "other",
+   "with": "leo"
   },
   {
    "text": "I'm glad you finally have boundaries. It makes me trust you more.",
    "scene": "friends",
    "setting": "park",
    "emo": "surprised",
-   "speaker": "other"
+   "speaker": "other",
+   "with": "leo"
   },
   {
    "text": "Trust him more?",
@@ -781,16 +794,18 @@
   },
   {
    "text": "His boss called him into the office.",
-   "scene": "crowd",
+   "scene": "meet",
    "setting": "office",
-   "emo": "smug"
+   "emo": "smug",
+   "with": "boss"
   },
   {
    "text": "We need someone to lead the new team. It means more hours. A lot more.",
-   "scene": "crowd",
+   "scene": "meet",
    "setting": "office",
    "emo": "smug",
-   "speaker": "other"
+   "speaker": "other",
+   "with": "boss"
   },
   {
    "text": "The old Sam would have said yes before the sentence was finished.",
@@ -820,16 +835,18 @@
   },
   {
    "text": "His boss blinked. Nobody had ever asked that.",
-   "scene": "crowd",
+   "scene": "meet",
    "setting": "office",
-   "emo": "surprised"
+   "emo": "surprised",
+   "with": "boss"
   },
   {
    "text": "Well, I guess we could move the reports to someone else.",
-   "scene": "crowd",
+   "scene": "meet",
    "setting": "office",
    "emo": "doubt",
-   "speaker": "other"
+   "speaker": "other",
+   "with": "boss"
   },
   {
    "text": "They talked. They negotiated. Sam set clear hours.",
@@ -846,9 +863,10 @@
   },
   {
    "text": "And his boss said yes.",
-   "scene": "crowd",
+   "scene": "meet",
    "setting": "office",
-   "emo": "smile"
+   "emo": "smile",
+   "with": "boss"
   },
   {
    "text": "Sam got the promotion. With a raise. And his evenings.",

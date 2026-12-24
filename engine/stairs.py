@@ -179,6 +179,56 @@ def _outfit_front(c, P, alpha, t):
             c.set_line_width(w); c.set_source_rgba(*cc, alpha); c.stroke()
 
 
+def _look_head(c, hx, hy, L, alpha):
+    """Character accessories on the head (local coords, face looks right): hair, glasses, mustache, beard, cap, bun."""
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    hair = L.get("hair")
+    hcol = _hex(L.get("hair_col", "#9a9aa0" if hair in ("grey", "bun_grey") else "#2b2b30"))
+    if hair in ("grey", "sides"):          # bald top, tufts over the ears and the back
+        for dx, dy, r in ((-30, -8, 15), (-38, 8, 13), (-22, -24, 13)):
+            c.arc(hx + dx, hy + dy, r + 4, 0, 6.29); c.set_source_rgba(0, 0, 0, alpha); c.fill()
+        for dx, dy, r in ((-30, -8, 15), (-38, 8, 13), (-22, -24, 13)):
+            c.arc(hx + dx, hy + dy, r, 0, 6.29); c.set_source_rgba(*hcol, alpha); c.fill()
+    elif hair in ("short", "dark"):        # short hair cap on top
+        c.new_path(); c.arc(hx, hy, 44.5, math.pi * 1.0, math.pi * 1.78); c.line_to(hx + 6, hy - 22); c.close_path(); c.set_source_rgba(0, 0, 0, alpha); c.fill()
+        c.new_path(); c.arc(hx, hy - 1, 40, math.pi * 1.03, math.pi * 1.75); c.line_to(hx + 4, hy - 24); c.close_path(); c.set_source_rgba(*hcol, alpha); c.fill()
+    elif hair in ("bun", "bun_grey"):      # hair on top with a bun at the back
+        c.arc(hx - 34, hy - 34, 19, 0, 6.29); c.set_source_rgba(0, 0, 0, alpha); c.fill()
+        c.arc(hx - 34, hy - 34, 15, 0, 6.29); c.set_source_rgba(*hcol, alpha); c.fill()
+        c.new_path(); c.arc(hx, hy, 44.5, math.pi * 1.0, math.pi * 1.9); c.close_path(); c.set_source_rgba(0, 0, 0, alpha); c.fill()
+        c.new_path(); c.arc(hx, hy - 1, 40, math.pi * 1.03, math.pi * 1.88); c.close_path(); c.set_source_rgba(*hcol, alpha); c.fill()
+    elif hair == "curly":
+        for k in range(7):
+            a = math.pi * (1.0 + k * 0.14)
+            c.arc(hx + math.cos(a) * 38, hy + math.sin(a) * 38, 14, 0, 6.29); c.set_source_rgba(*hcol, alpha); c.fill()
+    if L.get("cap"):
+        cc = _hex(L["cap"])
+        c.new_path(); c.arc(hx, hy - 4, 44, math.pi, 2 * math.pi); c.close_path(); c.set_source_rgba(0, 0, 0, alpha); c.fill()
+        c.new_path(); c.arc(hx, hy - 6, 40, math.pi, 2 * math.pi); c.close_path(); c.set_source_rgba(*cc, alpha); c.fill()
+        c.rectangle(hx + 10, hy - 12, 48, 10); c.set_source_rgba(*cc, alpha); c.fill()
+    if L.get("glasses"):
+        c.set_line_width(4); c.set_source_rgba(0.1, 0.1, 0.12, alpha)
+        c.arc(hx + 17, hy - 4, 11, 0, 6.29); c.stroke()
+        c.move_to(hx + 6, hy - 6); c.line_to(hx - 26, hy - 10); c.stroke()
+    if L.get("mustache"):
+        mc = _hex(L.get("mustache_col", "#8d8d93" if hair in ("grey", "bun_grey") else "#2b2b30"))
+        c.set_source_rgba(*mc, alpha)
+        c.move_to(hx + 4, hy + 14); c.curve_to(hx + 12, hy + 8, hx + 24, hy + 8, hx + 32, hy + 15)
+        c.curve_to(hx + 24, hy + 19, hx + 12, hy + 19, hx + 4, hy + 14); c.fill()
+    if L.get("beard"):
+        bc = _hex(L.get("beard_col", "#8d8d93" if hair in ("grey", "bun_grey") else "#2b2b30"))
+        c.new_path(); c.arc(hx + 8, hy + 6, 36, math.pi * 0.05, math.pi * 0.75); c.set_line_width(12); c.set_source_rgba(*bc, alpha); c.stroke()
+
+
+def _look_body(c, P, L, alpha):
+    if L.get("tie"):
+        (hx, hy), (sx, sy) = P['hip'], P['sh']
+        dx, dy = hx - sx, hy - sy
+        tx, ty = sx + dx * 0.08 + 14, sy + dy * 0.08
+        c.move_to(tx - 7, ty); c.line_to(tx + 7, ty); c.line_to(tx + 10, ty + dy * 0.45); c.line_to(tx, ty + dy * 0.55); c.line_to(tx - 10, ty + dy * 0.45)
+        c.close_path(); c.set_source_rgba(*_hex(L["tie"]), alpha); c.fill_preserve(); c.set_source_rgba(0, 0, 0, alpha); c.set_line_width(3); c.stroke()
+
+
 def draw_figure(c, P, body, col, lean, face, swing, wounds, alpha):
     """P: dict of screen-space joints. Draw outline-then-fill capsules."""
     LW = 30
@@ -308,6 +358,8 @@ def draw_figure(c, P, body, col, lean, face, swing, wounds, alpha):
     if face.get('sweat'):
         c.set_source_rgba(.6, .8, 1, alpha * face['sweat'])
         c.arc(hx - 18, hy - 12, 5, 0, 2 * math.pi); c.fill()
+    if face.get('look'):
+        _look_head(c, hx, hy, face['look'], alpha)
     c.restore()
     # wounds: slashes with drips, anchored along body segments
     for (seg, u, off, drip, size) in wounds:
@@ -322,6 +374,8 @@ def draw_figure(c, P, body, col, lean, face, swing, wounds, alpha):
             c.set_source_rgba(.75, .03, .05, alpha); c.set_line_width(6)
             c.move_to(px, py + 6); c.line_to(px, py + 6 + drip); c.stroke()
             c.arc(px, py + 6 + drip, 4.5, 0, 2 * math.pi); c.fill()
+    if face.get('look'):
+        _look_body(c, P, face['look'], alpha)
     capsule(segs_front[1], LW - 4, col)
 
 def label(c, x, y, txt, rgb, alpha, size=44):
