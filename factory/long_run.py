@@ -87,7 +87,7 @@ def render(publish=True):
         except Exception as e:  # noqa: BLE001
             print(f"❌ {ch['service']}: {e}"); status.append(f"{ch['service']} ❌"); errors.append(f"{ch['service']}: {e}")
     json.dump(log[-2000:], open(LOG, "w"), indent=0)
-    u = used(); u.append({"id": sid, "title": d["title"], "topic": d.get("topic"), "date": now.isoformat(timespec="minutes")})
+    u = used(); u.append({"id": sid, "title": d["title"], "style": d.get("title_style"), "topic": d.get("topic"), "date": now.isoformat(timespec="minutes")})
     json.dump(u, open(USED, "w"), indent=1, ensure_ascii=False)
     os.makedirs(DONE, exist_ok=True)
     qp = os.path.join(QUEUE, sid + ".json")

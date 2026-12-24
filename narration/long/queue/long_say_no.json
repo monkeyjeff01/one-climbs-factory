@@ -1,7 +1,7 @@
 {
  "id": "long_say_no",
  "format": "16:9",
- "title": "What If You Said NO for 30 Days?",
+ "title": "Why Saying No Changed Everything for Him",
  "cta": "What do you need to say no to? 👇",
  "thumb": {
   "left": "YES TO ALL",
@@ -1035,5 +1035,6 @@
    "emo": "smile",
    "speaker": "sam"
   }
- ]
+ ],
+ "title_style": "leccion"
 }

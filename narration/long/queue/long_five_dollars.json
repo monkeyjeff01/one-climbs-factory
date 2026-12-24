@@ -1,7 +1,7 @@
 {
  "id": "long_five_dollars",
  "format": "16:9",
- "title": "What If You Saved $5 Every Day for a Year?",
+ "title": "$5 a Day for 365 Days: Here's What Happened",
  "cta": "What would you do with $1,825? 👇",
  "thumb": {
   "left": "BROKE",
@@ -907,5 +907,6 @@
    "emo": "smile",
    "speaker": "sam"
   }
- ]
+ ],
+ "title_style": "numero"
 }

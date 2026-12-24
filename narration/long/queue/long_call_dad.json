@@ -1,7 +1,7 @@
 {
  "id": "long_call_dad",
  "format": "16:9",
- "title": "What If You Called Your Dad Every Sunday for a Year?",
+ "title": "He Called His Dad Every Sunday for a Year",
  "cta": "Who do you need to call this week? 👇",
  "thumb": {
   "left": "5 YEARS",
@@ -672,5 +672,6 @@
    "emo": "smile",
    "speaker": "sam"
   }
- ]
+ ],
+ "title_style": "relato"
 }
