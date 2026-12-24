@@ -114,7 +114,8 @@ def _main():
     for attempt in range(25 if cap_s else 1):
         tag = f"-r{attempt}" if attempt else ""
         seed = base_seed + tag
-        recent = {scene_of(k) for k in hist[-3:]}
+        # no scene type again until 8 other videos have gone out (the length cap favoured short scenes like the boats)
+        recent = {scene_of(k) for k in hist[-8:]}
         ready = narrated_ready(hist) if not cap_s else []
         pool = {n: w for n, w in scenes.items() if n not in recent and (n != "narrated" or ready)} or scenes
         pick = generate.random.Random(f"scene-{seed}{tag}").random() * sum(pool.values())
