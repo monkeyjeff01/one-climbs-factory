@@ -369,46 +369,9 @@ def render_part(args):
 
 # ------------------------------------------------------------------ thumbnail (1280x720): before / after split
 def thumbnail(script, out):
-    th = dict(left="DAY 1", right="DAY 365", text="ONE PROMISE", left_emo="crying", right_emo="joy",
-              left_set="park_night", right_set="rooftop", left_scene="sad", right_scene="summit")
-    th.update(script.get("thumb", {}))
-    TW, TH = 1280, 720
-    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, TW, TH); cr = cairo.Context(surf)
-    for side in (0, 1):
-        cr.save()
-        cr.rectangle(side * TW / 2, 0, TW / 2, TH); cr.clip()
-        seg = dict(scene=th["right_scene" if side else "left_scene"], setting=th["right_set" if side else "left_set"],
-                   emo=th["right_emo" if side else "left_emo"], t0=0, dur=3, text="")
-        h = N.scene(cairo.Context(cairo.RecordingSurface(cairo.CONTENT_COLOR_ALPHA, None)), seg, 2.0, 0.0, 0.0, bg=False)
-        hx, hy = h[0] + OX, h[1]
-        vw = 900
-        s = TW / 2 / vw * 1.0
-        cr.translate(side * TW / 2 + TW / 4, TH * 0.56); cr.scale(s * 1.6, s * 1.6); cr.translate(-hx, -(hy + 30))
-        cr.save(); cr.translate(-500, 0); backdrops.draw(cr, seg["setting"], 2.0, G); cr.restore()
-        cr.translate(OX, 0)
-        if seg["scene"] == "summit": N.sunrise(cr, 1.0)
-        N.scene(cr, seg, 2.0, 0.6, 0.0, bg=False)
-        cr.restore()
-        if side == 0:
-            cr.set_source_rgba(0.05, 0.08, 0.25, 0.35); cr.rectangle(0, 0, TW / 2, TH); cr.fill()
-    cr.set_source_rgb(1, 1, 1); cr.move_to(TW / 2 - 6, 0); cr.line_to(TW / 2 + 6, 0); cr.line_to(TW / 2 + 6, TH); cr.line_to(TW / 2 - 6, TH); cr.fill()
-    # arrow
-    cr.save(); cr.translate(TW / 2, TH * 0.46)
-    cr.set_source_rgb(*hexc("#e2483d")); cr.move_to(-70, -40); cr.line_to(20, -40); cr.line_to(20, -80); cr.line_to(90, 0)
-    cr.line_to(20, 80); cr.line_to(20, 40); cr.line_to(-70, 40); cr.close_path(); cr.fill_preserve()
-    cr.set_source_rgb(1, 1, 1); cr.set_line_width(6); cr.stroke(); cr.restore()
-    for side, txt in ((0, th["left"]), (1, th["right"])):
-        font(cr, 74); e = cr.text_extents(txt)
-        x = side * TW / 2 + TW / 4 - e[2] / 2
-        cr.set_source_rgb(*hexc("#e2483d") if side == 0 else GOLD); cr.rectangle(x - 22, 40, e[2] + 44, 96); cr.fill()
-        cr.set_source_rgb(1, 1, 1) if side == 0 else cr.set_source_rgb(0.08, 0.08, 0.1)
-        cr.move_to(x - e[0], 112); cr.show_text(txt); cr.new_path()
-    sz = 118; font(cr, sz)
-    while cr.text_extents(th["text"])[2] > TW - 120:
-        sz -= 6; font(cr, sz)
-    e = cr.text_extents(th["text"])
-    outlined(cr, TW / 2 - e[2] / 2 - e[0], TH - 52, th["text"], (1, 1, 1), sz, 1.0, 16)
-    surf.write_to_png(out)
+    """Varied layouts and colours (engine/thumbs.py) so the thumbnails don't all look the same."""
+    import thumbs
+    return thumbs.thumbnail(script, out)
 
 
 def main():

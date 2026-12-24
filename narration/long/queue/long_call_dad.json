@@ -12,7 +12,11 @@
   "left_set": "bedroom",
   "right_set": "park",
   "left_scene": "phone",
-  "right_scene": "friends"
+  "right_scene": "friends",
+  "hero_scene": "phone",
+  "hero_set": "bedroom",
+  "hero_emo": "love",
+  "tag": "52 SUNDAYS"
  },
  "lines": [
   {
