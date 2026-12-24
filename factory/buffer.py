@@ -81,7 +81,8 @@ def create_post(channel, text, asset_id, title, draft=False, ai_generated=False,
         inp["saveToDraft"] = True; inp["mode"] = "addToQueue"
     # the asset may still be processing: retry with growing waits (5 s, 10 s, ... max 60 s)
     wait = 5
-    for attempt in range(12):
+    tries = 40 if long else 12          # a 100+ MB long video can take 20-30 min in Buffer
+    for attempt in range(tries):
         try:
             res = gql(q, {"input": inp})["createPost"]
             if "post" in res:
@@ -90,7 +91,7 @@ def create_post(channel, text, asset_id, title, draft=False, ai_generated=False,
             if "process" not in msg.lower() and "ready" not in msg.lower():
                 raise RuntimeError(msg)
         except RuntimeError as e:
-            if attempt == 11 or ("process" not in str(e).lower() and "ready" not in str(e).lower()):
+            if attempt == tries - 1 or ("process" not in str(e).lower() and "ready" not in str(e).lower()):
                 raise
         time.sleep(wait); wait = min(wait * 2, 60)
     raise RuntimeError("El video no terminó de procesarse en Buffer.")
