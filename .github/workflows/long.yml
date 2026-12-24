@@ -3,7 +3,7 @@ name: One Climbs - video largo diario
 on:
   schedule:
     # 17:07 UTC = 1:07 p. m. en RD. Voz (8 partes en paralelo, ~25 min) + video (~10 min): sale cerca de las 2 p. m.
-    - cron: "7 17 * * *"
+    - cron: "3 11 * * *"   # 7:03 am RD; queda listo ~8 am
   workflow_dispatch:
     inputs:
       publish:

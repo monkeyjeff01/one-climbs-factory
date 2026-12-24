@@ -1,6 +1,5 @@
 {
   "platforms": [
-    "youtube",
     "tiktok",
     "facebook"
   ],
@@ -67,5 +66,6 @@
   "quote_reel_until": "2026-12-28",
   "long_platforms": [
     "youtube"
-  ]
+  ],
+  "youtube_note": "Buffer deja 1 video al día en YouTube: ese espacio es para el video largo (decidido 24-dic). Los Shorts van solo a Facebook."
 }
