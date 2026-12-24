@@ -1,0 +1,41 @@
+name: Habla Dios - muestras de voz en español (Chatterbox)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: |
+            3.12
+            3.11
+      - uses: actions/cache@v4
+        with:
+          path: ~/kokoro
+          key: kokoro-v1.0
+      - name: Referencias en español
+        run: |
+          mkdir -p ~/kokoro
+          for f in kokoro-v1.0.onnx voices-v1.0.bin; do
+            [ -s ~/kokoro/$f ] || curl -sSL -o ~/kokoro/$f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f
+          done
+          python3.12 -m pip install -q numpy soundfile kokoro-onnx
+          KOKORO_DIR=$HOME/kokoro python3.12 habla/voz/refs_es.py
+      - name: Chatterbox multilingüe (CPU)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          python3.11 -m pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python3.11 -m pip install -q chatterbox-tts
+      - name: Muestras
+        run: python3.11 habla/voz/muestras.py
+      - name: Publicar muestras
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view muestras-voz-habla >/dev/null 2>&1 || gh release create muestras-voz-habla --title "Muestras voz Habla Dios" --notes "Muestras" --prerelease
+          gh release upload muestras-voz-habla habla/voz/out/*.mp3 --clobber
