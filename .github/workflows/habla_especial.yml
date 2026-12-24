@@ -1,0 +1,29 @@
+name: Habla Dios - publicación especial
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Enlace de la imagen"
+        required: true
+      when:
+        description: "Fecha y hora RD (AAAA-MM-DD HH:MM)"
+        required: true
+      caption:
+        description: "Texto del post"
+        required: true
+permissions:
+  contents: read
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Programar
+        env:
+          FB_USER_TOKEN: ${{ secrets.FB_USER_TOKEN }}
+          CAPTION: ${{ inputs.caption }}
+        run: python habla/especial.py "${{ inputs.url }}" "${{ inputs.when }}"
