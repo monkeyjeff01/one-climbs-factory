@@ -28,6 +28,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # latest state, not the commit at trigger time (avoids double posts)
 
       - name: Revisar si toca publicar
         id: gate
@@ -96,6 +98,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # latest state, not the commit at trigger time (avoids double posts)
 
       - name: Revisar si Habla Dios necesita programar
         id: gate

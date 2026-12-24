@@ -59,6 +59,15 @@ def upload_video(path, org_id):
     return asset["id"], asset.get("status", "processing")
 
 
+def _still_processing(msg):
+    """True only while Buffer is still processing the video. (A plain "ready" test also matched "already",
+    which turned "Limit reached: you have already scheduled..." into 30 minutes of pointless retries.)"""
+    m = msg.lower()
+    if "limit" in m or "maximum" in m:
+        return False
+    return "processing" in m or "not ready" in m or "still being processed" in m
+
+
 def create_post(channel, text, asset_id, title, draft=False, ai_generated=False, long=False, thumb_ms=1500):
     service = channel["service"]
     meta = {}
@@ -81,20 +90,22 @@ def create_post(channel, text, asset_id, title, draft=False, ai_generated=False,
         inp["saveToDraft"] = True; inp["mode"] = "addToQueue"
     # the asset may still be processing: retry with growing waits (5 s, 10 s, ... max 60 s)
     wait = 5
-    tries = 40 if long else 12          # a 100+ MB long video can take 20-30 min in Buffer
+    tries = 40 if long else 12
+    last = ""          # a 100+ MB long video can take 20-30 min in Buffer
     for attempt in range(tries):
         try:
             res = gql(q, {"input": inp})["createPost"]
             if "post" in res:
                 return res["post"]["id"]
             msg = res.get("message", "")
-            if "process" not in msg.lower() and "ready" not in msg.lower():
+            if not _still_processing(msg):
                 raise RuntimeError(msg)
+            last = msg
         except RuntimeError as e:
-            if attempt == tries - 1 or ("process" not in str(e).lower() and "ready" not in str(e).lower()):
+            if attempt == tries - 1 or not _still_processing(str(e)):
                 raise
         time.sleep(wait); wait = min(wait * 2, 60)
-    raise RuntimeError("El video no terminó de procesarse en Buffer.")
+    raise RuntimeError("El video no terminó de procesarse en Buffer. Último mensaje: " + last)
 
 
 def upload_image(path, org_id):
