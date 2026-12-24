@@ -41,7 +41,7 @@ def pick():
 
 
 def description(d, chapters):
-    base = d.get("description") or (f"{d['title']} An animated story about small habits and big changes.\n"
+    base = d.get("description") or (f"{d['title'].rstrip('.!?')}. An animated story about small habits and big changes.\n"
                                     f"{d.get('cta', 'Tell me in the comments 👇')} #motivation #selfimprovement #oneclimbs")
     return base.strip() + "\n\n" + chapters.strip() + "\n\n" + CFG.get("channel_line", "")
 
