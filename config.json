@@ -70,5 +70,6 @@
     "youtube"
   ],
   "youtube_note": "Buffer deja 1 video al día en YouTube: ese espacio es para el video largo (decidido 24-dic). Los Shorts van solo a Facebook.",
-  "monochrome": true
+  "monochrome": true,
+  "voice_note": "Voz fija: la GRAVE (3% mas grave + EQ calida + compresion suave), definida en VOICE_FX de factory/run.py y factory/long_run.py. Decidido por el usuario el 24-dic: no cambiarla."
 }
