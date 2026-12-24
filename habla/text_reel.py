@@ -1,6 +1,7 @@
 """Habla Dios: reel de solo letras (sin voz). Cielo de amanecer con luz y partículas doradas;
 el mensaje aparece palabra por palabra, la palabra clave en dorado. Voz de narrador (es-US-AlonsoNeural,
 elegida por el usuario el 24-dic, sin música, con reverb/eco profundo de catedral). Si la voz falla, sale con música suave como antes.
+Cierra siempre con "Te habla... Dios" (voz y pantalla), pedido por el usuario el 24-dic.
 Uso: text_reel.py indice salida.mp4 [--stills t1,t2,...]"""
 import json, math, os, random, subprocess, sys
 import cairocffi as cairo
@@ -19,6 +20,7 @@ PALETTES = [
 ]
 GOLD = (1.0, 0.82, 0.42)
 VOICE = "es-US-AlonsoNeural"
+CLOSING_SAY = "Te habla... Dios."
 VOICE_POLISH = ("highpass=f=70,equalizer=f=120:t=q:w=0.9:g=2,"
                 "acompressor=threshold=-22dB:ratio=2.5:attack=5:release=90:makeup=2")
 
@@ -115,7 +117,8 @@ def render(idx, out, stills=None):
     y0 = H * 0.47 - total_h / 2 + size * 0.8
 
     # tiempos: cada frase entra palabra por palabra al ritmo de la voz; pausa para leer entre frases
-    voice = None if stills else speak([" ".join(w for r, _ in b for w, _, _ in r) for b in blocks], out)
+    texts = [" ".join(w for r, _ in b for w, _, _ in r) for b in blocks]
+    voice = None if stills else speak(texts + [CLOSING_SAY], out)
     step, t = 0.16, 0.9
     timing, steps = [], []
     for bi, b in enumerate(blocks):
@@ -128,7 +131,11 @@ def render(idx, out, stills=None):
         else:
             steps.append(step)
             t += nw * step + max(1.6, nw * 0.32)
-    dur = round(t + 2.6, 2)
+    # cierre: "Te habla... Dios"
+    close_t = t + 0.2
+    close_d = voice[-1][1] if voice else 1.8
+    times = timing + [close_t]
+    dur = round(close_t + close_d + 2.4, 2)
 
     def frame(t):
         # cielo
@@ -169,14 +176,15 @@ def render(idx, out, stills=None):
         vg.add_color_stop_rgba(0, 0, 0, 0, 0.32)
         vg.add_color_stop_rgba(1, 0, 0, 0, 0)
         cr.set_source(vg); cr.paint()
-        # texto
+        # texto (se desvanece antes del cierre)
+        msg_a = 1 - ease((t - (close_t - 0.6)) / 0.6)
         y = y0
         for bi, b in enumerate(blocks):
             k = 0
             for row, rw in b:
                 x = (W - rw) / 2
                 for w, is_key, ww in row:
-                    a = ease((t - timing[bi] - k * steps[bi]) / 0.5)
+                    a = ease((t - timing[bi] - k * steps[bi]) / 0.5) * msg_a
                     if a > 0:
                         cr.select_font_face(SERIF, cairo.FONT_SLANT_ITALIC if is_key else cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
                         cr.set_font_size(size)
@@ -188,6 +196,27 @@ def render(idx, out, stills=None):
                     x += ww + sp; k += 1
                 y += lh
             y += gap
+        # cierre: "Te habla…" y luego "Dios" en dorado
+        a1 = ease((t - close_t) / 0.6)
+        if a1 > 0:
+            cs = 104
+            cr.select_font_face(SERIF, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL); cr.set_font_size(cs)
+            p1 = "Te habla…"; w1 = cr.text_extents(p1)[4]
+            cr.select_font_face(SERIF, cairo.FONT_SLANT_ITALIC, cairo.FONT_WEIGHT_NORMAL); cr.set_font_size(cs * 1.25)
+            w2 = cr.text_extents("Dios")[4]
+            yc = H * 0.45
+            cr.select_font_face(SERIF, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL); cr.set_font_size(cs)
+            cr.move_to((W - w1) / 2 + 3, yc + 4 + 18 * (1 - a1)); cr.set_source_rgba(0, 0, 0, 0.35 * a1); cr.show_text(p1)
+            cr.move_to((W - w1) / 2, yc + 18 * (1 - a1)); cr.set_source_rgba(1, 1, 1, a1); cr.show_text(p1)
+            a2 = ease((t - close_t - close_d * 0.55) / 0.7)
+            if a2 > 0:
+                cr.select_font_face(SERIF, cairo.FONT_SLANT_ITALIC, cairo.FONT_WEIGHT_NORMAL); cr.set_font_size(cs * 1.25)
+                y2 = yc + cs * 1.35 + 18 * (1 - a2)
+                rg = cairo.RadialGradient(W / 2, y2 - cs * 0.4, 0, W / 2, y2 - cs * 0.4, 320)
+                rg.add_color_stop_rgba(0, *GOLD, 0.22 * a2); rg.add_color_stop_rgba(1, *GOLD, 0)
+                cr.set_source(rg); cr.paint()
+                cr.move_to((W - w2) / 2 + 3, y2 + 4); cr.set_source_rgba(0, 0, 0, 0.35 * a2); cr.show_text("Dios")
+                cr.move_to((W - w2) / 2, y2); cr.set_source_rgba(*GOLD, a2); cr.show_text("Dios")
         # firma
         a = 0.85 * ease((t - 0.3) / 1.0)
         cr.select_font_face(SANS, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
@@ -219,7 +248,7 @@ def render(idx, out, stills=None):
         ins, chain = [], []
         for i, (wav, _) in enumerate(voice):
             ins += ["-i", wav]
-            ms = int(timing[i] * 1000)
+            ms = int(times[i] * 1000)
             chain.append(f"[{i + 1}:a]adelay={ms}|{ms}[a{i}]")
         ir = out + ".ir.wav"
         reverb_ir(ir)
