@@ -3,7 +3,8 @@ name: One Climbs - frases en Facebook
 on:
   schedule:
     # 2 frases al día: 14:13 y 00:13 UTC = 10:13 a. m. y 8:13 p. m. en RD
-    - cron: "13 14,0 * * *"
+    - cron: "13 14,0 * * *"   # 10:13 am y 8:13 pm RD: frase en reel
+    - cron: "13 17 * * *"     # 1:13 pm RD: frase en imagen fija
   workflow_dispatch:
     inputs:
       publish:
@@ -45,6 +46,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           if [ "${{ github.event.inputs.publish }}" = "no (solo hacer la imagen)" ]; then python factory/quotes.py make --no-publish
+          elif [ "${{ github.event.schedule }}" = "13 17 * * *" ]; then python factory/quotes.py make --image
           else python factory/quotes.py make; fi
       - uses: actions/upload-artifact@v4
         if: always()

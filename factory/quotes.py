@@ -170,7 +170,7 @@ def refill(bank):
     return bank
 
 
-def make(publish=True):
+def make(publish=True, force_image=False):
     os.makedirs(OUT, exist_ok=True)
     bank = json.load(open(BANK))
     used = json.load(open(USED)) if os.path.exists(USED) else []
@@ -181,7 +181,7 @@ def make(publish=True):
         used = used[-20:]; left = [q for q in bank if q["main"] not in used]
     q = random.Random().choice(left)
     fmt = json.load(open(os.path.join(ROOT, "config.json"))).get("quote_reel_until", "")
-    as_reel = bool(fmt) and __import__("datetime").datetime.utcnow().strftime("%Y-%m-%d") <= fmt
+    as_reel = not force_image and bool(fmt) and __import__("datetime").datetime.utcnow().strftime("%Y-%m-%d") <= fmt
     if as_reel:
         path = os.path.join(OUT, "quote.mp4")
         secs = reel(q, path, seed=len(used))
@@ -227,7 +227,7 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "make":
         try:
-            make(publish="--no-publish" not in sys.argv)
+            make(publish="--no-publish" not in sys.argv, force_image="--image" in sys.argv)
         except SystemExit as e:
             if e.code not in (0, None):
                 import notify
