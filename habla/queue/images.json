@@ -356,82 +356,10 @@
   "look": "foto"
  },
  {
-  "file": "072-pregunta.jpg",
-  "caption": "Es una pregunta que mucha gente se hace en silencio. ¿Tú qué piensas y por qué? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "pregunta",
+  "file": "097-foto.jpg",
+  "caption": "Él no se cansa de escucharte. ¿Qué le quieres decir hoy? Escríbelo y oramos contigo 🙏\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "foto",
   "look": "foto"
- },
- {
-  "file": "073-pregunta.jpg",
-  "caption": "No tienes que decir quién. Solo pregúntate: ¿qué te está costando guardar ese peso? 🤍\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "pregunta",
-  "look": "foto"
- },
- {
-  "file": "074-pregunta.jpg",
-  "caption": "Muchos viven años sin hacerse esta pregunta. ¿Ya encontraste tu propósito o todavía lo buscas? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "pregunta",
-  "look": "foto"
- },
- {
-  "file": "075-pregunta.jpg",
-  "caption": "No con palabras, con el ejemplo. ¿Qué te enseñaron a ti en casa sobre la fe? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "pregunta",
-  "look": "foto"
- },
- {
-  "file": "076-pregunta.jpg",
-  "caption": "Sin culpa: hoy puede ser un buen día para volver. ¿Qué libro te gustaría empezar a leer? 📖\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "pregunta",
-  "look": "cartoon"
- },
- {
-  "file": "077-pregunta.jpg",
-  "caption": "David, Job y Jeremías le hablaron a Dios con dolor y con honestidad. ¿Qué te ayudó a volver a confiar? 🤍\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "pregunta",
-  "look": "minimal"
- },
- {
-  "file": "078-pregunta.jpg",
-  "caption": "Es más común de lo que crees. ¿Qué te frena y qué te ha ayudado a perder el miedo? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "pregunta",
-  "look": "acuarela"
- },
- {
-  "file": "079-pregunta.jpg",
-  "caption": "Los matrimonios que oran juntos se sostienen distinto. ¿Qué consejo le darías a una pareja joven? 💍\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "pregunta",
-  "look": "foto"
- },
- {
-  "file": "080-pregunta.jpg",
-  "caption": "Las temporadas de escasez enseñan cosas que la abundancia no. ¿Cómo has visto la provisión de Dios? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "pregunta",
-  "look": "cartoon"
- },
- {
-  "file": "081-pregunta.jpg",
-  "caption": "No eres el único. Si hoy te sientes así, escribe aquí: alguien de esta comunidad va a orar por ti 🤍\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "pregunta",
-  "look": "minimal"
- },
- {
-  "file": "082-pregunta.jpg",
-  "caption": "Abraham esperó 25 años por la suya. ¿Cuál es la tuya? Oremos unos por otros 🙏\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "pregunta",
-  "look": "acuarela"
- },
- {
-  "file": "083-pregunta.jpg",
-  "caption": "Pablo persiguió cristianos y terminó escribiendo media Biblia. ¿Conoces un cambio así? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "pregunta",
-  "look": "foto"
- },
- {
-  "file": "084-pregunta.jpg",
-  "caption": "Es la pregunta más importante de la vida, y muchos la evitan. ¿Qué te da a ti esa seguridad? 🤍\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "pregunta",
-  "look": "cartoon"
  },
  {
   "file": "085-elige.jpg",
@@ -440,212 +368,8 @@
   "look": "foto"
  },
  {
-  "file": "086-elige.jpg",
-  "caption": "No siempre se pueden las dos. ¿Qué te ha costado más soltar? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "elige",
-  "look": "cartoon"
- },
- {
-  "file": "087-elige.jpg",
-  "caption": "Vivir para la gente cansa. Vivir para Dios libera. ¿Con cuál luchas más? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "elige",
-  "look": "acuarela"
- },
- {
-  "file": "088-elige.jpg",
-  "caption": "Jesús también se apartaba a descansar. ¿Cómo descansas tú? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "elige",
-  "look": "foto"
- },
- {
-  "file": "089-elige.jpg",
-  "caption": "Lo que no se recupera es el tiempo. ¿Qué cambiarías esta semana? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "elige",
-  "look": "cartoon"
- },
- {
-  "file": "090-elige.jpg",
-  "caption": "\"La blanda respuesta quita la ira\" (Proverbios 15:1). ¿Qué te ayuda a no reaccionar? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "elige",
-  "look": "acuarela"
- },
- {
-  "file": "091-elige.jpg",
-  "caption": "Dios no busca gente perfecta, busca gente sincera. ¿Qué te cuesta mostrar? 🤍\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "elige",
-  "look": "foto"
- },
- {
-  "file": "092-elige.jpg",
-  "caption": "\"Olvidando lo que queda atrás\" (Filipenses 3:13). ¿Qué estás listo para soltar? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "elige",
-  "look": "cartoon"
- },
- {
-  "file": "093-elige.jpg",
-  "caption": "Las dos son un hábito. ¿Por qué cosa le das gracias a Dios hoy? 🙏\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "elige",
-  "look": "acuarela"
- },
- {
-  "file": "094-elige.jpg",
-  "caption": "Pedir oración no es debilidad. ¿Tienes a alguien que ore por ti? 🤍\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "elige",
-  "look": "foto"
- },
- {
-  "file": "095-elige.jpg",
-  "caption": "Cinco minutos al día cambian un año. ¿Qué estás leyendo ahora? 📖\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "elige",
-  "look": "cartoon"
- },
- {
-  "file": "096-elige.jpg",
-  "caption": "El pasado no se cambia, el mañana sí se siembra. ¿Qué vas a sembrar esta semana? 🌱\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "elige",
-  "look": "acuarela"
- },
- {
-  "file": "097-foto.jpg",
-  "caption": "Él no se cansa de escucharte. ¿Qué le quieres decir hoy? Escríbelo y oramos contigo 🙏\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "foto",
-  "look": "foto"
- },
- {
-  "file": "098-foto.jpg",
-  "caption": "Cada mañana es una nueva oportunidad. ¿Cómo empiezas tu día con Dios? ☀️\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "foto",
-  "look": "foto"
- },
- {
-  "file": "099-foto.jpg",
-  "caption": "No como el mundo la da. ¿Qué te quita la paz últimamente? Hablemos 🤍\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "foto",
-  "look": "acuarela"
- },
- {
-  "file": "100-foto.jpg",
-  "caption": "Los que esperan en Él renuevan sus fuerzas. ¿En qué estás esperando a Dios? 🦅\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "foto",
-  "look": "foto"
- },
- {
-  "file": "101-foto.jpg",
-  "caption": "Él no siempre muestra todo el camino, solo el próximo paso. ¿Qué paso te toca hoy? 🕯️\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "foto",
-  "look": "foto"
- },
- {
-  "file": "102-foto.jpg",
-  "caption": "Lo que hoy parece tarde puede ser justo a tiempo. ¿Qué temporada estás viviendo? 🌾\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "foto",
-  "look": "acuarela"
- },
- {
-  "file": "103-foto.jpg",
-  "caption": "A veces la fe es simplemente dejar de correr. ¿Qué necesitas soltar esta noche? ✨\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "foto",
-  "look": "foto"
- },
- {
-  "file": "104-foto.jpg",
-  "caption": "La frase que más se repite en la Biblia es 'no temas'. ¿Qué miedo le entregas hoy? 🤍\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "foto",
-  "look": "foto"
- },
- {
-  "file": "105-foto.jpg",
-  "caption": "Ayer no te descalifica. ¿Qué empiezas de nuevo hoy? 🌅\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "foto",
-  "look": "acuarela"
- },
- {
-  "file": "106-foto.jpg",
-  "caption": "Él no te busca para castigarte, te busca para cargarte. ¿Lo has sentido así? 🐑\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "foto",
-  "look": "foto"
- },
- {
-  "file": "107-foto.jpg",
-  "caption": "Tu desierto no es el final. ¿Qué cosa nueva ves que Dios está haciendo? 🌱\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "foto",
-  "look": "foto"
- },
- {
-  "file": "108-foto.jpg",
-  "caption": "Y yo os haré descansar. ¿Qué carga traes hoy? Déjala aquí y oramos 🙏\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "foto",
-  "look": "acuarela"
- },
- {
-  "file": "109-foto.jpg",
-  "caption": "Él no ha olvidado lo que te dijo. ¿Qué promesa te sostiene hoy? 🌈\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "foto",
-  "look": "foto"
- },
- {
-  "file": "110-foto.jpg",
-  "caption": "Las raíces no se ven, pero sostienen todo. ¿Cómo cuidas tus raíces en la fe? 🌳\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "foto",
-  "look": "foto"
- },
- {
   "file": "111-dura.jpg",
   "caption": "La fe se nota el lunes en el trabajo, en el tráfico y en casa. ¿Dónde te cuesta más vivirla? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "dura",
-  "look": "foto"
- },
- {
-  "file": "112-dura.jpg",
-  "caption": "Si hay tiempo para preocuparse, hay tiempo para orar. ¿A qué hora oras tú? 🙏\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "dura",
-  "look": "minimal"
- },
- {
-  "file": "113-dura.jpg",
-  "caption": "La gente lee más tu vida que la Biblia. ¿Qué crees que están leyendo en la tuya? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "dura",
-  "look": "cartoon"
- },
- {
-  "file": "114-dura.jpg",
-  "caption": "El perdón ya fue pagado. ¿Qué culpa sigues cargando? Él ya la llevó 🤍\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "dura",
-  "look": "foto"
- },
- {
-  "file": "115-dura.jpg",
-  "caption": "Con el tiempo entendemos por qué algunas puertas se cerraron. ¿Te ha pasado? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "dura",
-  "look": "minimal"
- },
- {
-  "file": "116-dura.jpg",
-  "caption": "Lo que hoy duele está formando algo en ti. ¿Qué proceso estás atravesando? 🌱\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "dura",
-  "look": "cartoon"
- },
- {
-  "file": "117-dura.jpg",
-  "caption": "Mirando atrás se ve su mano. ¿En qué momento te diste cuenta de que Él estaba ahí? 🤍\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "dura",
-  "look": "foto"
- },
- {
-  "file": "118-dura.jpg",
-  "caption": "Fuerte, pero real. ¿Qué te está pidiendo Dios que llevas tiempo posponiendo? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "dura",
-  "look": "minimal"
- },
- {
-  "file": "119-dura.jpg",
-  "caption": "La próxima vez que critiques a alguien, ora por esa persona. ¿Te atreves a intentarlo esta semana? 🙏\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "dura",
-  "look": "cartoon"
- },
- {
-  "file": "120-dura.jpg",
-  "caption": "Y eso también es un milagro. ¿Qué tormenta estás atravesando? Oremos juntos 🌊\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
   "style": "dura",
   "look": "foto"
  },
@@ -656,10 +380,58 @@
   "look": "pintura"
  },
  {
+  "file": "072-pregunta.jpg",
+  "caption": "Es una pregunta que mucha gente se hace en silencio. ¿Tú qué piensas y por qué? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "pregunta",
+  "look": "foto"
+ },
+ {
+  "file": "098-foto.jpg",
+  "caption": "Cada mañana es una nueva oportunidad. ¿Cómo empiezas tu día con Dios? ☀️\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "foto",
+  "look": "foto"
+ },
+ {
+  "file": "086-elige.jpg",
+  "caption": "No siempre se pueden las dos. ¿Qué te ha costado más soltar? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "elige",
+  "look": "cartoon"
+ },
+ {
+  "file": "112-dura.jpg",
+  "caption": "Si hay tiempo para preocuparse, hay tiempo para orar. ¿A qué hora oras tú? 🙏\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "dura",
+  "look": "minimal"
+ },
+ {
   "file": "122-pintura.jpg",
   "caption": "Delante tenían el mar y detrás un ejército. ¿Qué mar necesitas que Dios abra? 🌊 (Éxodo 14)\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
   "style": "pintura",
   "look": "pintura"
+ },
+ {
+  "file": "073-pregunta.jpg",
+  "caption": "No tienes que decir quién. Solo pregúntate: ¿qué te está costando guardar ese peso? 🤍\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "pregunta",
+  "look": "foto"
+ },
+ {
+  "file": "099-foto.jpg",
+  "caption": "No como el mundo la da. ¿Qué te quita la paz últimamente? Hablemos 🤍\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "foto",
+  "look": "acuarela"
+ },
+ {
+  "file": "087-elige.jpg",
+  "caption": "Vivir para la gente cansa. Vivir para Dios libera. ¿Con cuál luchas más? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "elige",
+  "look": "acuarela"
+ },
+ {
+  "file": "113-dura.jpg",
+  "caption": "La gente lee más tu vida que la Biblia. ¿Qué crees que están leyendo en la tuya? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "dura",
+  "look": "cartoon"
  },
  {
   "file": "123-pintura.jpg",
@@ -668,10 +440,58 @@
   "look": "pintura"
  },
  {
+  "file": "074-pregunta.jpg",
+  "caption": "Muchos viven años sin hacerse esta pregunta. ¿Ya encontraste tu propósito o todavía lo buscas? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "pregunta",
+  "look": "foto"
+ },
+ {
+  "file": "100-foto.jpg",
+  "caption": "Los que esperan en Él renuevan sus fuerzas. ¿En qué estás esperando a Dios? 🦅\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "foto",
+  "look": "foto"
+ },
+ {
+  "file": "088-elige.jpg",
+  "caption": "Jesús también se apartaba a descansar. ¿Cómo descansas tú? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "elige",
+  "look": "foto"
+ },
+ {
+  "file": "114-dura.jpg",
+  "caption": "El perdón ya fue pagado. ¿Qué culpa sigues cargando? Él ya la llevó 🤍\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "dura",
+  "look": "foto"
+ },
+ {
   "file": "124-pintura.jpg",
   "caption": "Cuatro días después, todavía no era tarde para Jesús. ¿Qué crees que ya está perdido? 🤍 (Juan 11)\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
   "style": "pintura",
   "look": "pintura"
+ },
+ {
+  "file": "075-pregunta.jpg",
+  "caption": "No con palabras, con el ejemplo. ¿Qué te enseñaron a ti en casa sobre la fe? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "pregunta",
+  "look": "foto"
+ },
+ {
+  "file": "101-foto.jpg",
+  "caption": "Él no siempre muestra todo el camino, solo el próximo paso. ¿Qué paso te toca hoy? 🕯️\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "foto",
+  "look": "foto"
+ },
+ {
+  "file": "089-elige.jpg",
+  "caption": "Lo que no se recupera es el tiempo. ¿Qué cambiarías esta semana? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "elige",
+  "look": "cartoon"
+ },
+ {
+  "file": "115-dura.jpg",
+  "caption": "Con el tiempo entendemos por qué algunas puertas se cerraron. ¿Te ha pasado? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "dura",
+  "look": "minimal"
  },
  {
   "file": "125-pintura.jpg",
@@ -680,10 +500,58 @@
   "look": "pintura"
  },
  {
+  "file": "076-pregunta.jpg",
+  "caption": "Sin culpa: hoy puede ser un buen día para volver. ¿Qué libro te gustaría empezar a leer? 📖\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "pregunta",
+  "look": "cartoon"
+ },
+ {
+  "file": "102-foto.jpg",
+  "caption": "Lo que hoy parece tarde puede ser justo a tiempo. ¿Qué temporada estás viviendo? 🌾\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "foto",
+  "look": "acuarela"
+ },
+ {
+  "file": "090-elige.jpg",
+  "caption": "\"La blanda respuesta quita la ira\" (Proverbios 15:1). ¿Qué te ayuda a no reaccionar? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "elige",
+  "look": "acuarela"
+ },
+ {
+  "file": "116-dura.jpg",
+  "caption": "Lo que hoy duele está formando algo en ti. ¿Qué proceso estás atravesando? 🌱\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "dura",
+  "look": "cartoon"
+ },
+ {
   "file": "126-pintura.jpg",
   "caption": "Doce años enferma, y no se rindió. ¿Qué te mantiene buscando a Jesús? 🤍 (Marcos 5:34)\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
   "style": "pintura",
   "look": "pintura"
+ },
+ {
+  "file": "077-pregunta.jpg",
+  "caption": "David, Job y Jeremías le hablaron a Dios con dolor y con honestidad. ¿Qué te ayudó a volver a confiar? 🤍\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "pregunta",
+  "look": "minimal"
+ },
+ {
+  "file": "103-foto.jpg",
+  "caption": "A veces la fe es simplemente dejar de correr. ¿Qué necesitas soltar esta noche? ✨\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "foto",
+  "look": "foto"
+ },
+ {
+  "file": "091-elige.jpg",
+  "caption": "Dios no busca gente perfecta, busca gente sincera. ¿Qué te cuesta mostrar? 🤍\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "elige",
+  "look": "foto"
+ },
+ {
+  "file": "117-dura.jpg",
+  "caption": "Mirando atrás se ve su mano. ¿En qué momento te diste cuenta de que Él estaba ahí? 🤍\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "dura",
+  "look": "foto"
  },
  {
   "file": "127-pintura.jpg",
@@ -692,10 +560,58 @@
   "look": "pintura"
  },
  {
+  "file": "078-pregunta.jpg",
+  "caption": "Es más común de lo que crees. ¿Qué te frena y qué te ha ayudado a perder el miedo? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "pregunta",
+  "look": "acuarela"
+ },
+ {
+  "file": "104-foto.jpg",
+  "caption": "La frase que más se repite en la Biblia es 'no temas'. ¿Qué miedo le entregas hoy? 🤍\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "foto",
+  "look": "foto"
+ },
+ {
+  "file": "092-elige.jpg",
+  "caption": "\"Olvidando lo que queda atrás\" (Filipenses 3:13). ¿Qué estás listo para soltar? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "elige",
+  "look": "cartoon"
+ },
+ {
+  "file": "118-dura.jpg",
+  "caption": "Fuerte, pero real. ¿Qué te está pidiendo Dios que llevas tiempo posponiendo? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "dura",
+  "look": "minimal"
+ },
+ {
   "file": "128-pintura.jpg",
   "caption": "La tumba vacía cambia todo. ¿Qué significa para ti que Jesús vive? ✝️ (Mateo 28:6)\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
   "style": "pintura",
   "look": "pintura"
+ },
+ {
+  "file": "079-pregunta.jpg",
+  "caption": "Los matrimonios que oran juntos se sostienen distinto. ¿Qué consejo le darías a una pareja joven? 💍\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "pregunta",
+  "look": "foto"
+ },
+ {
+  "file": "105-foto.jpg",
+  "caption": "Ayer no te descalifica. ¿Qué empiezas de nuevo hoy? 🌅\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "foto",
+  "look": "acuarela"
+ },
+ {
+  "file": "093-elige.jpg",
+  "caption": "Las dos son un hábito. ¿Por qué cosa le das gracias a Dios hoy? 🙏\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "elige",
+  "look": "acuarela"
+ },
+ {
+  "file": "119-dura.jpg",
+  "caption": "La próxima vez que critiques a alguien, ora por esa persona. ¿Te atreves a intentarlo esta semana? 🙏\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "dura",
+  "look": "cartoon"
  },
  {
   "file": "129-pintura.jpg",
@@ -704,8 +620,152 @@
   "look": "pintura"
  },
  {
+  "file": "080-pregunta.jpg",
+  "caption": "Las temporadas de escasez enseñan cosas que la abundancia no. ¿Cómo has visto la provisión de Dios? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "pregunta",
+  "look": "cartoon"
+ },
+ {
+  "file": "106-foto.jpg",
+  "caption": "Él no te busca para castigarte, te busca para cargarte. ¿Lo has sentido así? 🐑\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "foto",
+  "look": "foto"
+ },
+ {
+  "file": "094-elige.jpg",
+  "caption": "Pedir oración no es debilidad. ¿Tienes a alguien que ore por ti? 🤍\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "elige",
+  "look": "foto"
+ },
+ {
+  "file": "120-dura.jpg",
+  "caption": "Y eso también es un milagro. ¿Qué tormenta estás atravesando? Oremos juntos 🌊\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "dura",
+  "look": "foto"
+ },
+ {
   "file": "130-pintura.jpg",
   "caption": "La fe de un niño es sencilla y sincera. ¿Qué te enseñó un niño sobre Dios? 🤍 (Marcos 10:14)\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "pintura",
+  "look": "pintura"
+ },
+ {
+  "file": "081-pregunta.jpg",
+  "caption": "No eres el único. Si hoy te sientes así, escribe aquí: alguien de esta comunidad va a orar por ti 🤍\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "pregunta",
+  "look": "minimal"
+ },
+ {
+  "file": "107-foto.jpg",
+  "caption": "Tu desierto no es el final. ¿Qué cosa nueva ves que Dios está haciendo? 🌱\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "foto",
+  "look": "foto"
+ },
+ {
+  "file": "095-elige.jpg",
+  "caption": "Cinco minutos al día cambian un año. ¿Qué estás leyendo ahora? 📖\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "elige",
+  "look": "cartoon"
+ },
+ {
+  "file": "151-dura.jpg",
+  "caption": "La Biblia es Dios hablándote. ¿Cuánto tiempo le dedicas a escucharlo? 📖\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "dura",
+  "look": "minimal"
+ },
+ {
+  "file": "156-pintura.jpg",
+  "caption": "David no tenía armadura, tenía fe. ¿Cuál es tu gigante hoy? Oremos juntos 🙏 (1 Samuel 17)\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "pintura",
+  "look": "pintura"
+ },
+ {
+  "file": "082-pregunta.jpg",
+  "caption": "Abraham esperó 25 años por la suya. ¿Cuál es la tuya? Oremos unos por otros 🙏\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "pregunta",
+  "look": "acuarela"
+ },
+ {
+  "file": "108-foto.jpg",
+  "caption": "Y yo os haré descansar. ¿Qué carga traes hoy? Déjala aquí y oramos 🙏\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "foto",
+  "look": "acuarela"
+ },
+ {
+  "file": "096-elige.jpg",
+  "caption": "El pasado no se cambia, el mañana sí se siembra. ¿Qué vas a sembrar esta semana? 🌱\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "elige",
+  "look": "acuarela"
+ },
+ {
+  "file": "152-dura.jpg",
+  "caption": "Fuerte, pero real. ¿Qué se está llevando tu atención estos días? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "dura",
+  "look": "cartoon"
+ },
+ {
+  "file": "157-pintura.jpg",
+  "caption": "No importa lo lejos que te fuiste. ¿Qué te dice esta historia hoy? ❤️ (Lucas 15:20)\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "pintura",
+  "look": "pintura"
+ },
+ {
+  "file": "083-pregunta.jpg",
+  "caption": "Pablo persiguió cristianos y terminó escribiendo media Biblia. ¿Conoces un cambio así? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "pregunta",
+  "look": "foto"
+ },
+ {
+  "file": "109-foto.jpg",
+  "caption": "Él no ha olvidado lo que te dijo. ¿Qué promesa te sostiene hoy? 🌈\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "foto",
+  "look": "foto"
+ },
+ {
+  "file": "137-elige.jpg",
+  "caption": "Las dos ocupan la mente antes de dormir. Solo una trae paz. ¿Qué haces tú? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "elige",
+  "look": "foto"
+ },
+ {
+  "file": "153-dura.jpg",
+  "caption": "¿A quién necesitas llamar hoy? No lo dejes para mañana 🤍\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "dura",
+  "look": "foto"
+ },
+ {
+  "file": "158-pintura.jpg",
+  "caption": "Una palabra suya basta. ¿Qué tormenta necesitas que Él calme? 🌊 (Marcos 4:39)\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "pintura",
+  "look": "pintura"
+ },
+ {
+  "file": "084-pregunta.jpg",
+  "caption": "Es la pregunta más importante de la vida, y muchos la evitan. ¿Qué te da a ti esa seguridad? 🤍\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "pregunta",
+  "look": "cartoon"
+ },
+ {
+  "file": "110-foto.jpg",
+  "caption": "Las raíces no se ven, pero sostienen todo. ¿Cómo cuidas tus raíces en la fe? 🌳\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "foto",
+  "look": "foto"
+ },
+ {
+  "file": "138-elige.jpg",
+  "caption": "Es fácil señalar y difícil acompañar. ¿A quién podrías ayudar esta semana? 🤍\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "elige",
+  "look": "cartoon"
+ },
+ {
+  "file": "154-dura.jpg",
+  "caption": "Lo que no ves todavía se está formando. ¿Qué estás esperando con fe? 🌱\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "dura",
+  "look": "minimal"
+ },
+ {
+  "file": "159-pintura.jpg",
+  "caption": "Noé construyó cuando nadie creía. ¿Qué promesa estás esperando ver cumplida? 🌈 (Génesis 9:13)\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
   "style": "pintura",
   "look": "pintura"
  },
@@ -716,46 +776,10 @@
   "look": "minimal"
  },
  {
-  "file": "132-pregunta.jpg",
-  "caption": "Para bien o para mal, los padres marcan cómo vemos a Dios. ¿Qué te dejó el tuyo? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "pregunta",
+  "file": "143-foto.jpg",
+  "caption": "Nos gozaremos y alegraremos en él. ¿Por qué estás agradecido hoy? ☀️\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "foto",
   "look": "acuarela"
- },
- {
-  "file": "133-pregunta.jpg",
-  "caption": "Escríbelo aquí y oremos unos por otros en este comienzo de año 🙏\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "pregunta",
-  "look": "foto"
- },
- {
-  "file": "134-pregunta.jpg",
-  "caption": "Las amistades nos acercan o nos alejan. ¿Quién ha sido ese amigo para ti? 🤝\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "pregunta",
-  "look": "cartoon"
- },
- {
-  "file": "135-pregunta.jpg",
-  "caption": "Jesús dijo: venid a mí los cansados. ¿Qué te está agotando? Aquí oramos por ti 🤍\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "pregunta",
-  "look": "minimal"
- },
- {
-  "file": "136-pregunta.jpg",
-  "caption": "El hijo pródigo pensó lo mismo, y el padre salió corriendo a buscarlo. ¿Te ha pasado? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "pregunta",
-  "look": "acuarela"
- },
- {
-  "file": "137-elige.jpg",
-  "caption": "Las dos ocupan la mente antes de dormir. Solo una trae paz. ¿Qué haces tú? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "elige",
-  "look": "foto"
- },
- {
-  "file": "138-elige.jpg",
-  "caption": "Es fácil señalar y difícil acompañar. ¿A quién podrías ayudar esta semana? 🤍\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "elige",
-  "look": "cartoon"
  },
  {
   "file": "139-elige.jpg",
@@ -764,27 +788,21 @@
   "look": "acuarela"
  },
  {
-  "file": "140-elige.jpg",
-  "caption": "El miedo paraliza; la fe camina. ¿Qué paso te está pidiendo Dios? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "elige",
-  "look": "foto"
- },
- {
-  "file": "141-elige.jpg",
-  "caption": "Como el buen samaritano. ¿Alguna vez alguien se detuvo por ti? 🤍\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "elige",
+  "file": "155-dura.jpg",
+  "caption": "Nadie dijo que sería fácil; Él prometió que no estarías solo. ¿Qué te ha costado seguirlo? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "dura",
   "look": "cartoon"
  },
  {
-  "file": "142-elige.jpg",
-  "caption": "Un minuto de oración cambia una reacción. ¿Qué te saca de quicio? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "elige",
-  "look": "acuarela"
+  "file": "160-pintura.jpg",
+  "caption": "El que se detiene a ayudar. ¿Quién necesita que te detengas por él esta semana? 🤍 (Lucas 10:36)\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "pintura",
+  "look": "pintura"
  },
  {
-  "file": "143-foto.jpg",
-  "caption": "Nos gozaremos y alegraremos en él. ¿Por qué estás agradecido hoy? ☀️\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "foto",
+  "file": "132-pregunta.jpg",
+  "caption": "Para bien o para mal, los padres marcan cómo vemos a Dios. ¿Qué te dejó el tuyo? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "pregunta",
   "look": "acuarela"
  },
  {
@@ -794,10 +812,34 @@
   "look": "foto"
  },
  {
+  "file": "140-elige.jpg",
+  "caption": "El miedo paraliza; la fe camina. ¿Qué paso te está pidiendo Dios? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "elige",
+  "look": "foto"
+ },
+ {
+  "file": "133-pregunta.jpg",
+  "caption": "Escríbelo aquí y oremos unos por otros en este comienzo de año 🙏\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "pregunta",
+  "look": "foto"
+ },
+ {
   "file": "145-foto.jpg",
   "caption": "Mi socorro viene de Jehová. ¿De dónde has visto venir la ayuda de Dios? 🏔️\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
   "style": "foto",
   "look": "foto"
+ },
+ {
+  "file": "141-elige.jpg",
+  "caption": "Como el buen samaritano. ¿Alguna vez alguien se detuvo por ti? 🤍\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "elige",
+  "look": "cartoon"
+ },
+ {
+  "file": "134-pregunta.jpg",
+  "caption": "Las amistades nos acercan o nos alejan. ¿Quién ha sido ese amigo para ti? 🤝\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "pregunta",
+  "look": "cartoon"
  },
  {
   "file": "146-foto.jpg",
@@ -806,10 +848,28 @@
   "look": "acuarela"
  },
  {
+  "file": "142-elige.jpg",
+  "caption": "Un minuto de oración cambia una reacción. ¿Qué te saca de quicio? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "elige",
+  "look": "acuarela"
+ },
+ {
+  "file": "135-pregunta.jpg",
+  "caption": "Jesús dijo: venid a mí los cansados. ¿Qué te está agotando? Aquí oramos por ti 🤍\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "pregunta",
+  "look": "minimal"
+ },
+ {
   "file": "147-foto.jpg",
   "caption": "Él no te dejará ni te desamparará. ¿Qué batalla estás peleando? 💪\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
   "style": "foto",
   "look": "foto"
+ },
+ {
+  "file": "136-pregunta.jpg",
+  "caption": "El hijo pródigo pensó lo mismo, y el padre salió corriendo a buscarlo. ¿Te ha pasado? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
+  "style": "pregunta",
+  "look": "acuarela"
  },
  {
   "file": "148-foto.jpg",
@@ -828,65 +888,5 @@
   "caption": "Él siempre da el siguiente paso. ¿Cómo te estás acercando a Él esta semana? 🙏\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
   "style": "foto",
   "look": "foto"
- },
- {
-  "file": "151-dura.jpg",
-  "caption": "La Biblia es Dios hablándote. ¿Cuánto tiempo le dedicas a escucharlo? 📖\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "dura",
-  "look": "minimal"
- },
- {
-  "file": "152-dura.jpg",
-  "caption": "Fuerte, pero real. ¿Qué se está llevando tu atención estos días? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "dura",
-  "look": "cartoon"
- },
- {
-  "file": "153-dura.jpg",
-  "caption": "¿A quién necesitas llamar hoy? No lo dejes para mañana 🤍\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "dura",
-  "look": "foto"
- },
- {
-  "file": "154-dura.jpg",
-  "caption": "Lo que no ves todavía se está formando. ¿Qué estás esperando con fe? 🌱\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "dura",
-  "look": "minimal"
- },
- {
-  "file": "155-dura.jpg",
-  "caption": "Nadie dijo que sería fácil; Él prometió que no estarías solo. ¿Qué te ha costado seguirlo? 👇\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "dura",
-  "look": "cartoon"
- },
- {
-  "file": "156-pintura.jpg",
-  "caption": "David no tenía armadura, tenía fe. ¿Cuál es tu gigante hoy? Oremos juntos 🙏 (1 Samuel 17)\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "pintura",
-  "look": "pintura"
- },
- {
-  "file": "157-pintura.jpg",
-  "caption": "No importa lo lejos que te fuiste. ¿Qué te dice esta historia hoy? ❤️ (Lucas 15:20)\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "pintura",
-  "look": "pintura"
- },
- {
-  "file": "158-pintura.jpg",
-  "caption": "Una palabra suya basta. ¿Qué tormenta necesitas que Él calme? 🌊 (Marcos 4:39)\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "pintura",
-  "look": "pintura"
- },
- {
-  "file": "159-pintura.jpg",
-  "caption": "Noé construyó cuando nadie creía. ¿Qué promesa estás esperando ver cumplida? 🌈 (Génesis 9:13)\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "pintura",
-  "look": "pintura"
- },
- {
-  "file": "160-pintura.jpg",
-  "caption": "El que se detiene a ayudar. ¿Quién necesita que te detengas por él esta semana? 🤍 (Lucas 10:36)\n\n#HablaDios #Fe #Dios #Jesús #Esperanza",
-  "style": "pintura",
-  "look": "pintura"
  }
 ]
