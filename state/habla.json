@@ -423,6 +423,82 @@
   "2026-12-29 19:25 video": {
    "id": "1720317212957461",
    "video": 35
+  },
+  "2026-12-24 21:10 image": {
+   "id": "122189995676979973",
+   "file": "071-pregunta.jpg"
+  },
+  "2026-12-25 21:10 image": {
+   "id": "122189995748979973",
+   "file": "072-pregunta.jpg"
+  },
+  "2026-12-26 21:10 image": {
+   "id": "122189995820979973",
+   "file": "073-pregunta.jpg"
+  },
+  "2026-12-27 21:10 image": {
+   "id": "122189995892979973",
+   "file": "074-pregunta.jpg"
+  },
+  "2026-12-28 08:40 image": {
+   "id": "122189995970979973",
+   "file": "075-pregunta.jpg"
+  },
+  "2026-12-28 13:40 image": {
+   "id": "122189996054979973",
+   "file": "076-pregunta.jpg"
+  },
+  "2026-12-28 21:10 image": {
+   "id": "122189996126979973",
+   "file": "077-pregunta.jpg"
+  },
+  "2026-12-29 08:40 image": {
+   "id": "122189996198979973",
+   "file": "078-pregunta.jpg"
+  },
+  "2026-12-29 13:40 image": {
+   "id": "122189996270979973",
+   "file": "079-pregunta.jpg"
+  },
+  "2026-12-29 21:10 image": {
+   "id": "122189996342979973",
+   "file": "080-pregunta.jpg"
+  },
+  "2026-12-30 07:25 video": {
+   "id": "2042752660339645",
+   "video": 36
+  },
+  "2026-12-30 08:40 image": {
+   "id": "122189996714979973",
+   "file": "081-pregunta.jpg"
+  },
+  "2026-12-30 13:40 image": {
+   "id": "122189996798979973",
+   "file": "082-pregunta.jpg"
+  },
+  "2026-12-30 19:25 video": {
+   "id": "1607548274749124",
+   "video": 37
+  },
+  "2026-12-30 21:10 image": {
+   "id": "122189997092979973",
+   "file": "083-pregunta.jpg"
+  },
+  "2026-12-31 07:25 video": {
+   "id": "2314803742760464",
+   "video": 38
+  },
+  "2026-12-31 08:40 image": {
+   "id": "122189997368979973",
+   "file": "084-pregunta.jpg"
+  },
+  "2026-12-31 13:40 image": {
+   "id": "122189997452979973",
+   "file": "085-elige.jpg"
+  },
+  "2026-12-31 19:25 video": {
+   "id": "2399531037508670",
+   "video": 39
   }
  },
  "images_used": [
@@ -495,8 +571,23 @@
   "067-dura.jpg",
   "068-pintura.jpg",
   "069-foto.jpg",
-  "070-pregunta.jpg"
+  "070-pregunta.jpg",
+  "071-pregunta.jpg",
+  "072-pregunta.jpg",
+  "073-pregunta.jpg",
+  "074-pregunta.jpg",
+  "075-pregunta.jpg",
+  "076-pregunta.jpg",
+  "077-pregunta.jpg",
+  "078-pregunta.jpg",
+  "079-pregunta.jpg",
+  "080-pregunta.jpg",
+  "081-pregunta.jpg",
+  "082-pregunta.jpg",
+  "083-pregunta.jpg",
+  "084-pregunta.jpg",
+  "085-elige.jpg"
  ],
- "next_video": 36,
- "last_run": "2026-12-24T20:12:35.941686+00:00"
+ "next_video": 40,
+ "last_run": "2026-12-25T00:06:06.826576+00:00"
 }
