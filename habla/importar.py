@@ -3,8 +3,8 @@ Uso: importar.py lote.json   (lista de [archivo, url]). Textos y estilo salen de
 import json, os, sys, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import lote2
-meta = {x["file"]: x for x in lote2.items()}
+import lote2, lote_dos
+meta = {x["file"]: x for x in lote2.items() + lote_dos.items()}
 pairs = json.load(open(sys.argv[1]))
 qf = os.path.join(HERE, "queue", "images.json")
 q = json.load(open(qf, encoding="utf-8"))
