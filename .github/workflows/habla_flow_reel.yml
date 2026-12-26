@@ -1,0 +1,52 @@
+name: Habla Dios - reel de Flow
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "Enlaces de los clips de Flow, separados por coma (en orden)"
+        required: true
+      when:
+        description: "Fecha y hora RD (AAAA-MM-DD HH:MM)"
+        required: true
+      caption:
+        description: "Texto del post"
+        required: true
+      post:
+        description: "Programar en Facebook"
+        type: choice
+        options: ["si", "no (solo hacer el video)"]
+        default: "si"
+permissions:
+  contents: read
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar programas
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig > /dev/null
+          mkdir -p ~/.local/share/fonts
+          curl -sSL -o ~/.local/share/fonts/InstrumentSerif-Regular.ttf https://github.com/google/fonts/raw/main/ofl/instrumentserif/InstrumentSerif-Regular.ttf
+          curl -sSL -o ~/.local/share/fonts/InstrumentSerif-Italic.ttf https://github.com/google/fonts/raw/main/ofl/instrumentserif/InstrumentSerif-Italic.ttf
+          curl -sSL -o ~/.local/share/fonts/Inter.ttf "https://github.com/google/fonts/raw/main/ofl/inter/Inter%5Bopsz,wght%5D.ttf"
+          fc-cache -f > /dev/null
+          pip install -q cairocffi numpy edge-tts
+      - name: Hacer el reel y programarlo
+        env:
+          FB_USER_TOKEN: ${{ secrets.FB_USER_TOKEN }}
+          CAPTION: ${{ inputs.caption }}
+          NO_POST: ${{ inputs.post == 'si' && '0' || '1' }}
+        run: python habla/flow_reel.py "${{ inputs.urls }}" "${{ inputs.when }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reel-flow-${{ github.run_number }}
+          path: out/habla/flow_reel.mp4
+          retention-days: 7
+          if-no-files-found: ignore
