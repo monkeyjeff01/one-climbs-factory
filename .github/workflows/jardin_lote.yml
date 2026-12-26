@@ -1,0 +1,80 @@
+name: Jardineria - programar lote
+on:
+  workflow_dispatch:
+    inputs:
+      lote:
+        description: "Archivo del lote (por ejemplo jardin/lotes/lote1.json)"
+        required: true
+      post:
+        description: "Programar en Facebook"
+        type: choice
+        options: ["si", "no (solo armar)"]
+        default: "si"
+permissions:
+  contents: write
+concurrency:
+  group: jardin
+  cancel-in-progress: false
+jobs:
+  lote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar programas, fuentes y voz
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q pillow numpy opencv-python-headless soundfile kokoro-onnx
+          mkdir -p fonts models
+          G=https://github.com/google/fonts/raw/main/ofl
+          curl -sSL -o fonts/Poppins-Bold.ttf $G/poppins/Poppins-Bold.ttf
+          curl -sSL -o fonts/Poppins-Medium.ttf $G/poppins/Poppins-Medium.ttf
+          curl -sSL -o fonts/Poppins-Regular.ttf $G/poppins/Poppins-Regular.ttf
+          curl -sSL -o fonts/Lora-Variable.ttf "$G/lora/Lora%5Bwght%5D.ttf"
+          curl -sSL -o fonts/Lora-Italic-Variable.ttf "$G/lora/Lora-Italic%5Bwght%5D.ttf"
+          K=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          curl -sSL -o models/kokoro-v1.0.onnx $K/kokoro-v1.0.onnx
+          curl -sSL -o models/voices-v1.0.bin $K/voices-v1.0.bin
+          ls -la fonts models
+      - name: Armar y programar
+        env:
+          FB_USER_TOKEN: ${{ secrets.FB_USER_TOKEN }}
+          CARTESIA_API_KEY: ${{ secrets.CARTESIA_API_KEY }}
+          JARDIN_FONTS: ${{ github.workspace }}/fonts
+          KOKORO_DIR: ${{ github.workspace }}/models
+          NO_POST: ${{ inputs.post == 'si' && '0' || '1' }}
+        run: python jardin/lote.py "${{ inputs.lote }}"
+      - name: Guardar historial
+        if: always() && inputs.post == 'si'
+        run: |
+          git config user.name "jardin-bot"
+          git config user.email "jardin-bot@users.noreply.github.com"
+          python3 factory/save_state.py "Jardineria lote $(date -u +%F-%H%M)" state/jardin.json
+      - name: Hoja de revision
+        if: always()
+        run: |
+          python3 - <<'EOF'
+          import glob
+          from PIL import Image
+          fs = sorted(glob.glob("out/jardin/*.jpg"))
+          if fs:
+              ims = [Image.open(f).resize((270, 338)) for f in fs]
+              cols = 7; rows = (len(ims) + cols - 1) // cols
+              c = Image.new("RGB", (270 * cols, 338 * rows), "white")
+              for i, m in enumerate(ims):
+                  c.paste(m, ((i % cols) * 270, (i // cols) * 338))
+              c.save("out/jardin/hoja_revision.jpg", quality=85)
+          EOF
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jardin-lote-${{ github.run_number }}
+          path: |
+            out/jardin/*.jpg
+            out/jardin/*.mp4
+          retention-days: 14
+          if-no-files-found: ignore
