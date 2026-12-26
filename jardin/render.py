@@ -238,8 +238,13 @@ def voice_cartesia(text):
     return None
 
 
+SAY = {"GUÍA": "guía", "GUIA": "guía"}  # la voz deletrea mal las mayúsculas
+
+
 def voice(text):
     global _kokoro
+    for a, b in SAY.items():
+        text = text.replace(a, b)
     r = voice_cartesia(text)
     if r is not None:
         return r
