@@ -85,13 +85,12 @@ jobs:
           if-no-files-found: ignore
 
       - name: Guardar historial
-        if: success() && steps.gate.outputs.run == 'true'
+        # always(): si algo falla DESPUES de publicar, el turno igual queda marcado (evita duplicados)
+        if: always() && steps.gate.outputs.run == 'true'
         run: |
           git config user.name "one-climbs-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add state/
-          git diff --cached --quiet || git commit -m "Episodio $(date -u +%F-%H)"
-          for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done
+          python3 factory/save_state.py "Episodio $(date -u +%F-%H)" state/
 
   habla:
     runs-on: ubuntu-latest
@@ -150,6 +149,4 @@ jobs:
         run: |
           git config user.name "habla-dios-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add state/
-          git diff --cached --quiet || git commit -m "Habla Dios $(date -u +%F-%H)"
-          for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done
+          python3 factory/save_state.py "Habla Dios $(date -u +%F-%H)" state/
