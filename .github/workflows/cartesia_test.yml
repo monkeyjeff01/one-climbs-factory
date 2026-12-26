@@ -1,0 +1,34 @@
+name: Cartesia prueba
+on:
+  workflow_dispatch:
+jobs:
+  voces:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Voces en espanol y prueba de voz
+        env:
+          CARTESIA_API_KEY: ${{ secrets.CARTESIA_API_KEY }}
+        run: |
+          python3 - <<'EOF'
+          import os, json, urllib.request
+          k = os.environ["CARTESIA_API_KEY"].strip()
+          H = {"X-API-Key": k, "Cartesia-Version": "2025-04-16", "Content-Type": "application/json"}
+          def get(u):
+              return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=H), timeout=60).read())
+          try:
+              r = get("https://api.cartesia.ai/voices?language=es&limit=100")
+              vs = r.get("data", r) if isinstance(r, dict) else r
+              print("VOCES EN ESPANOL:", len(vs))
+              for v in vs:
+                  print("-", v.get("name"), "|", v.get("id"), "|", (v.get("description") or "")[:90])
+          except Exception as e:
+              print("ERROR voces:", e.read().decode()[:300] if hasattr(e, "read") else e)
+          try:
+              body = json.dumps({"model_id": "sonic-3", "transcript": "Esta lechuga crecio en una botella de plastico. Sin nada de tierra.",
+                                 "voice": {"mode": "id", "id": vs[0]["id"]}, "language": "es",
+                                 "output_format": {"container": "wav", "encoding": "pcm_s16le", "sample_rate": 44100}}).encode()
+              a = urllib.request.urlopen(urllib.request.Request("https://api.cartesia.ai/tts/bytes", data=body, headers=H), timeout=120).read()
+              print("PRUEBA DE VOZ OK, bytes:", len(a))
+          except Exception as e:
+              print("ERROR voz:", e.read().decode()[:300] if hasattr(e, "read") else e)
+          EOF
