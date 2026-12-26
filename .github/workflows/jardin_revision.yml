@@ -1,0 +1,37 @@
+name: Jardineria - publicar revision
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Corrida del lote"
+        required: true
+permissions:
+  actions: read
+  contents: write
+jobs:
+  rev:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: dl
+      - name: Preparar revision ligera
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+          mkdir -p rev
+          find dl -name '*.jpg' -exec cp {} rev/ \;
+          for f in $(find dl -name '*.mp4'); do
+            ffmpeg -nostdin -loglevel error -i "$f" -vf scale=360:-2 -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 64k "rev/$(basename "$f")"
+          done
+          ls -la rev; du -sh rev
+      - name: Subir a la rama revision
+        run: |
+          cd rev
+          git init -q -b revision
+          git config user.name "jardin-bot"
+          git config user.email "jardin-bot@users.noreply.github.com"
+          git add -A && git commit -qm "Revision corrida ${{ inputs.run_id }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" revision
