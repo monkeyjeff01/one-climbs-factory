@@ -128,6 +128,4 @@ jobs:
         run: |
           git config user.name "one-climbs-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add state/ narration/long/
-          git diff --cached --quiet || git commit -m "Video largo $(date -u +%F)"
-          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push && break; sleep 7; done
+          python3 factory/save_state.py "Video largo $(date -u +%F)" state/ narration/long/
