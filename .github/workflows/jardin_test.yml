@@ -1,0 +1,33 @@
+name: Jardin prueba
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Enlace de imagen de Flow"
+        required: false
+        default: ""
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar imagen de Flow
+        if: inputs.url != ''
+        run: |
+          curl -sSL -o img.bin -w "HTTP %{http_code} tipo %{content_type} bytes %{size_download}\n" "${{ inputs.url }}" || true
+          file img.bin || true
+      - name: Permiso de Facebook para Jardineria Actual
+        env:
+          FB_USER_TOKEN: ${{ secrets.FB_USER_TOKEN }}
+        run: |
+          python3 - <<'EOF'
+          import os, json, urllib.request, urllib.parse
+          ut = os.environ["FB_USER_TOKEN"].strip()
+          for pid in ["101321442166472", "100068466352133"]:
+              try:
+                  u = f"https://graph.facebook.com/v27.0/{pid}?fields=name,access_token&access_token={urllib.parse.quote(ut)}"
+                  r = json.loads(urllib.request.urlopen(u, timeout=60).read())
+                  print(pid, "OK", r.get("name"), "token_pagina:", bool(r.get("access_token")))
+              except Exception as e:
+                  body = e.read().decode()[:300] if hasattr(e, "read") else str(e)
+                  print(pid, "ERROR", body)
+          EOF
