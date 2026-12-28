@@ -1,0 +1,66 @@
+name: CarPeek - voces por lote
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Reels separados por coma, de carpeek/guiones.json"
+        required: true
+      voz:
+        description: "Id de la voz de Cartesia"
+        default: "47c38ca4-5f35-497b-b1a3-415245fb35e1"
+permissions:
+  contents: write
+concurrency: carpeek-voz
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generar voz y tiempos por palabra
+        env:
+          CARTESIA_API_KEY: ${{ secrets.CARTESIA_API_KEY }}
+          IDS: ${{ inputs.ids }}
+          VOZ: ${{ inputs.voz }}
+        run: |
+          python3 - <<'EOF'
+          import os, re, json, base64, wave, urllib.request
+          G = json.load(open("carpeek/guiones.json"))
+          os.makedirs("out")
+          for rid in [x.strip() for x in os.environ["IDS"].split(",") if x.strip()]:
+              assert re.fullmatch(r"[A-Za-z0-9-]{1,60}", rid), "id no valido"
+              body = json.dumps({"model_id": "sonic-3", "transcript": G[rid],
+                  "voice": {"mode": "id", "id": os.environ["VOZ"].strip()}, "language": "en", "add_timestamps": True,
+                  "output_format": {"container": "raw", "encoding": "pcm_s16le", "sample_rate": 44100}}).encode()
+              req = urllib.request.Request("https://api.cartesia.ai/tts/sse", data=body, headers={
+                  "X-API-Key": os.environ["CARTESIA_API_KEY"].strip(), "Cartesia-Version": "2025-04-16",
+                  "Content-Type": "application/json"})
+              pcm, pal = [], []
+              try:
+                  r = urllib.request.urlopen(req, timeout=180)
+              except urllib.error.HTTPError as e:
+                  raise SystemExit(f"Cartesia {e.code}: {e.read().decode()[:300]}")
+              for l in r:
+                  l = l.decode("utf-8", "replace").strip()
+                  if not l.startswith("data:"): continue
+                  try: ev = json.loads(l[5:])
+                  except ValueError: continue
+                  if ev.get("type") == "chunk": pcm.append(base64.b64decode(ev["data"]))
+                  elif ev.get("type") == "timestamps":
+                      t = ev["word_timestamps"]
+                      pal += [{"w": w, "a": a, "b": b} for w, a, b in zip(t["words"], t["start"], t["end"])]
+                  elif ev.get("type") == "error": raise SystemExit(f"Cartesia: {ev}")
+              assert pcm and pal, "sin audio o sin tiempos"
+              with wave.open(f"out/{rid}.wav", "wb") as w:
+                  w.setnchannels(1); w.setsampwidth(2); w.setframerate(44100); w.writeframes(b"".join(pcm))
+              json.dump(pal, open(f"out/{rid}.json", "w"))
+              print("OK", rid, len(pal), "palabras,", round(pal[-1]["b"], 1), "s")
+          EOF
+      - name: Subir a la rama carpeek-voz
+        run: |
+          cd out
+          git init -q -b carpeek-voz
+          git config user.name "carpeek-bot"
+          git config user.email "carpeek-bot@users.noreply.github.com"
+          git add -A && git commit -qm "Voz CarPeek"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" carpeek-voz
