@@ -1,0 +1,38 @@
+name: CarPeek - permiso
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  permiso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ver si la clave alcanza a CarPeek (solo lectura, no publica)
+        env:
+          FB_USER_TOKEN: ${{ secrets.FB_USER_TOKEN }}
+        run: |
+          python3 - <<'EOF'
+          import os, json, time, urllib.request, urllib.parse, urllib.error
+          ut = os.environ["FB_USER_TOKEN"].strip()
+          G = "https://graph.facebook.com/v27.0/"
+          def get(p, **k):
+              k["access_token"] = ut
+              try:
+                  return json.loads(urllib.request.urlopen(G + p + "?" + urllib.parse.urlencode(k), timeout=60).read())
+              except urllib.error.HTTPError as e:
+                  m = json.loads(e.read() or b"{}").get("error", {})
+                  return {"error": f"{m.get('code')} {m.get('message', '')[:200]}"}
+          r = get("me/accounts", fields="id,name,tasks", limit=100)
+          ps = r.get("data", [])
+          print("paginas visibles:", len(ps), r.get("error", ""))
+          for p in ps:
+              if any(x in p["name"].lower() for x in ("carpeek", "totspeed")):
+                  print("CARPEEK SI:", p["id"], p["name"], p.get("tasks"))
+          r = get("61568207625816", fields="id,name")
+          print("id de perfil 61568207625816:", r.get("name"), r.get("id"), r.get("error", ""))
+          d = get("debug_token", input_token=ut)
+          x = d.get("data", {})
+          f = lambda s: "no vence" if s == 0 else ("?" if s is None else time.strftime("%Y-%m-%d", time.gmtime(s)))
+          print("valida:", x.get("is_valid"), "vence:", f(x.get("expires_at")), "acceso a datos hasta:", f(x.get("data_access_expires_at")), d.get("error", ""))
+          print("permisos:", x.get("scopes"))
+          EOF
