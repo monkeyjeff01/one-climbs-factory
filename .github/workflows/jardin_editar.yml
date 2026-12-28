@@ -1,0 +1,21 @@
+name: Jardineria - editar textos programados
+on:
+  workflow_dispatch:
+    inputs:
+      archivo:
+        description: "Archivo de cambios (por ejemplo jardin/lotes/editar1.json)"
+        required: true
+jobs:
+  editar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q pillow numpy
+      - name: Editar
+        env:
+          FB_USER_TOKEN: ${{ secrets.FB_USER_TOKEN }}
+        run: python jardin/editar.py "${{ inputs.archivo }}"
