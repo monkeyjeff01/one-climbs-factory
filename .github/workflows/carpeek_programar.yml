@@ -1,0 +1,50 @@
+name: CarPeek - programar
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        type: choice
+        options: [prueba, programar]
+      archivo:
+        description: "Video en la descarga 'carpeek'"
+      cuando:
+        description: "Hora RD: 2026-12-29 15:00"
+      texto:
+        description: "Texto del post"
+permissions:
+  contents: read
+concurrency: carpeek-programar
+jobs:
+  programar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      T: ${{ secrets.FB_USER_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      MODO: ${{ inputs.modo }}
+      ARCHIVO: ${{ inputs.archivo }}
+      CUANDO: ${{ inputs.cuando }}
+      TEXTO: ${{ inputs.texto }}
+    steps:
+      - name: Programar en Facebook
+        run: |
+          set -euo pipefail
+          P=416695381538268; G=https://graph.facebook.com/v27.0
+          PT=$(curl -sS "$G/$P?fields=access_token" -H "Authorization: Bearer $T" | jq -r .access_token)
+          echo "::add-mask::$PT"; A="Authorization: Bearer $PT"
+          if [ "$MODO" = prueba ]; then
+            sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null
+            ffmpeg -v error -f lavfi -i color=c=0x0a1130:s=1080x1920:r=30 -f lavfi -i sine=440 -t 6 -c:v libx264 -pix_fmt yuv420p -c:a aac v.mp4
+            TEXTO="Prueba de CarPeek, se borra sola"; TS=$(date -d "+20 days" +%s)
+          else
+            gh release download carpeek -p "$ARCHIVO" -O v.mp4
+            TS=$(TZ=America/Santo_Domingo date -d "$CUANDO" +%s)
+          fi
+          [ "$TS" -gt $(( $(date +%s) + 900 )) ] || { echo "Hora ya pasada"; exit 1; }
+          if curl -sS "$G/$P/scheduled_posts?fields=scheduled_publish_time&limit=100" -H "$A" | jq -e --argjson s "$TS" 'any(.data[]?; (.scheduled_publish_time|tonumber)==$s)' >/dev/null; then echo "Ya hay algo a esa hora"; exit 1; fi
+          R=$(curl -sS "https://graph-video.facebook.com/v27.0/$P/videos" -H "$A" --form-string published=false --form-string "scheduled_publish_time=$TS" --form-string "description=$TEXTO" -F source=@v.mp4)
+          ID=$(jq -r '.id // empty' <<<"$R"); [ -n "$ID" ] || { echo "$R"; exit 1; }
+          sleep 25
+          echo "PROGRAMADO $ID"; curl -sS "$G/$ID?fields=published,scheduled_publish_time,length,status" -H "$A" | jq -c .
+          if [ "$MODO" = prueba ]; then echo -n "BORRADO "; curl -sS -X DELETE "$G/$ID" -H "$A"; fi
