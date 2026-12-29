@@ -1,0 +1,58 @@
+name: CarPeek - cambiar textos
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        type: choice
+        options: [ver, cambiar]
+      archivo:
+        description: "Lista de textos en el repo"
+        default: carpeek/textos.json
+permissions:
+  contents: read
+concurrency: carpeek-textos
+jobs:
+  textos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      T: ${{ secrets.FB_USER_TOKEN }}
+      MODO: ${{ inputs.modo }}
+      ARCHIVO: ${{ inputs.archivo }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Revisar o cambiar
+        run: |
+          cat > /tmp/t.py <<'PY'
+          import json,os,sys,time,datetime as D,urllib.request as U,urllib.parse as Q,urllib.error as E
+          P='416695381538268';G='https://graph.facebook.com/v27.0/';RD=D.timezone(D.timedelta(hours=-4))
+          def api(p,tok,data=None):
+              r=U.Request(G+p,data=Q.urlencode(data).encode() if data else None,headers={'Authorization':'Bearer '+tok})
+              try: return json.load(U.urlopen(r,timeout=60))
+              except E.HTTPError as e: return {'error':e.read().decode()[:300]}
+          pt=api(P+'?fields=access_token',os.environ['T'])['access_token'];print('::add-mask::'+pt)
+          def lista():
+              r=api(P+'/scheduled_posts?limit=100&fields=id,scheduled_publish_time,message,attachments{target{id}}',pt)
+              if 'data' not in r: sys.exit(str(r))
+              return {int(x['scheduled_publish_time']):x for x in r['data']}
+          def vid(x):
+              a=(x.get('attachments') or {}).get('data') or [{}]
+              return (a[0].get('target') or {}).get('id')
+          L=json.load(open(os.environ['ARCHIVO'],encoding='utf-8'));S=lista();mal=0;hechos=[]
+          for e in L:
+              ts=int(D.datetime.strptime(e['hora'],'%Y-%m-%d %H:%M').replace(tzinfo=RD).timestamp());x=S.get(ts)
+              if not x: print('NO ESTA PROGRAMADO',e['reel'],e['hora']);mal+=1;continue
+              print(e['reel'],e['hora'],'| video',vid(x),'| antes:',(x.get('message') or '')[:55].replace('\n',' '))
+              if os.environ['MODO']!='cambiar': continue
+              if ts<time.time()+300: print('  muy cerca de salir, no se toca');mal+=1;continue
+              r=api(vid(x),pt,{'description':e['texto']}) if vid(x) else {'error':'sin video'}
+              if not r.get('success'): print('  ERROR',r);mal+=1;continue
+              hechos.append((ts,e))
+          if hechos:
+              time.sleep(20);S=lista()
+              for ts,e in hechos:
+                  m=((S.get(ts) or {}).get('message') or '').strip();ok=m==e['texto'].strip();mal+=not ok
+                  print('BIEN' if ok else 'DISTINTO',e['reel'],e['hora'],'' if ok else m[:120])
+          print('Con problema:',mal);sys.exit(1 if mal else 0)
+          PY
+          python3 /tmp/t.py
