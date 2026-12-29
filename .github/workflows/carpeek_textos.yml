@@ -38,8 +38,20 @@ jobs:
           def vid(x):
               a=(x.get('attachments') or {}).get('data') or [{}]
               return (a[0].get('target') or {}).get('id')
-          L=json.load(open(os.environ['ARCHIVO'],encoding='utf-8'));S=lista();mal=0;hechos=[]
+          def pub():
+              r=api(P+'/published_posts?limit=50&fields=id,created_time,message,attachments{target{id}}',pt)
+              if 'data' not in r: sys.exit(str(r))
+              return r['data']
+          L=json.load(open(os.environ['ARCHIVO'],encoding='utf-8'));S=lista();mal=0;hechos=[];hp=[]
           for e in L:
+              if e.get('busca'):
+                  c=[x for x in pub() if (x.get('message') or '').startswith(e['busca'])]
+                  if len(c)!=1 or not vid(c[0]): print('NO ENCONTRADO',e['reel'],len(c));mal+=1;continue
+                  v=vid(c[0]);print(e['reel'],'publicado',c[0]['created_time'],'| video',v,'| antes:',c[0]['message'][:55].replace('\n',' '))
+                  if os.environ['MODO']!='cambiar': continue
+                  r=api(v,pt,{'description':e['texto']})
+                  if not r.get('success'): print('  ERROR',r);mal+=1;continue
+                  hp.append((v,e));continue
               ts=int(D.datetime.strptime(e['hora'],'%Y-%m-%d %H:%M').replace(tzinfo=RD).timestamp());x=S.get(ts)
               if not x: print('NO ESTA PROGRAMADO',e['reel'],e['hora']);mal+=1;continue
               print(e['reel'],e['hora'],'| video',vid(x),'| antes:',(x.get('message') or '')[:55].replace('\n',' '))
@@ -53,6 +65,10 @@ jobs:
               for ts,e in hechos:
                   m=((S.get(ts) or {}).get('message') or '').strip();ok=m==e['texto'].strip();mal+=not ok
                   print('BIEN' if ok else 'DISTINTO',e['reel'],e['hora'],'' if ok else m[:120])
+          if hp:
+              time.sleep(20);D2={vid(x):(x.get('message') or '').strip() for x in pub()}
+              for v,e in hp:
+                  ok=D2.get(v)==e['texto'].strip();mal+=not ok;print('BIEN' if ok else 'DISTINTO',e['reel'],'' if ok else (D2.get(v) or '')[:120])
           print('Con problema:',mal);sys.exit(1 if mal else 0)
           PY
           python3 /tmp/t.py
