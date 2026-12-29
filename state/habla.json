@@ -607,6 +607,10 @@
   "2027-01-05 08:40 image": {
    "id": "122190559388979973",
    "file": "124-pintura.jpg"
+  },
+  "2027-01-05 13:40 image": {
+   "id": "122190584552979973",
+   "file": "101-foto.jpg"
   }
  },
  "images_used": [
@@ -712,8 +716,9 @@
   "088-elige.jpg",
   "171-paneles.jpg",
   "114-dura.jpg",
-  "124-pintura.jpg"
+  "124-pintura.jpg",
+  "101-foto.jpg"
  ],
  "next_video": 49,
- "last_run": "2026-12-29T12:59:13.770955+00:00"
+ "last_run": "2026-12-29T17:48:19.951854+00:00"
 }
