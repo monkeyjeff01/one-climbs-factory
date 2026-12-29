@@ -1,0 +1,39 @@
+name: CarPeek - programar imagen
+on:
+  workflow_dispatch:
+    inputs:
+      nombre:
+        description: "Nombre en carpeek/imagenes, sin .jpg ni .txt"
+        required: true
+      cuando:
+        description: "Hora RD: 2027-01-01 12:30"
+        required: true
+permissions:
+  contents: read
+concurrency: carpeek-programar
+jobs:
+  imagen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      T: ${{ secrets.FB_USER_TOKEN }}
+      N: ${{ inputs.nombre }}
+      CUANDO: ${{ inputs.cuando }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Programar imagen
+        run: |
+          set -euo pipefail
+          [[ "$N" =~ ^[A-Za-z0-9_]+$ ]] || { echo "Nombre raro"; exit 1; }
+          I="carpeek/imagenes/$N.jpg"; X="carpeek/imagenes/$N.txt"; ls -l "$I" "$X"
+          P=416695381538268; G=https://graph.facebook.com/v27.0
+          PT=$(curl -sS "$G/$P?fields=access_token" -H "Authorization: Bearer $T" | jq -r .access_token)
+          echo "::add-mask::$PT"; A="Authorization: Bearer $PT"
+          TS=$(TZ=America/Santo_Domingo date -d "$CUANDO" +%s)
+          [ "$TS" -gt $(( $(date +%s) + 900 )) ] || { echo "Hora ya pasada"; exit 1; }
+          L="$G/$P/scheduled_posts?fields=id,scheduled_publish_time,message&limit=100"
+          if curl -sS "$L" -H "$A" | jq -e --argjson s "$TS" 'any(.data[]?; (.scheduled_publish_time|tonumber)==$s)' >/dev/null; then echo "Ya hay algo a esa hora"; exit 1; fi
+          R=$(curl -sS "$G/$P/photos" -H "$A" --form-string published=false --form-string "scheduled_publish_time=$TS" --form-string "message=$(cat "$X")" -F "source=@$I")
+          ID=$(jq -r '.id // empty' <<<"$R"); [ -n "$ID" ] || { echo "$R"; exit 1; }
+          sleep 10; echo "PROGRAMADA $ID"
+          curl -sS "$L" -H "$A" | jq -e --argjson s "$TS" '.data[] | select((.scheduled_publish_time|tonumber)==$s) | {id, scheduled_publish_time, m: .message[0:80]}'
