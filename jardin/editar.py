@@ -20,7 +20,7 @@ def main():
         s = state.get(e["id"])
         if not s:
             print("no esta en el historial:", e["id"]); fail += 1; continue
-        cap = e["caption"].strip() + "\n\n" + TAGS
+        cap = e["caption"].strip()  # sin hashtags en Facebook
         try:
             if s["kind"] == "reel":
                 r = http("POST", f"{GRAPH}/{s['fb']}", {"description": cap, "access_token": pt})
