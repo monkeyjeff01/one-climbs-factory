@@ -1,0 +1,702 @@
+[
+{
+"id": "3597a26f-80ef-4bd5-8101-9699bc764917",
+"name": "Ximena - Calm Navigator",
+"description": "Steady, clear Latina female ideal for guided experiences.",
+"gender": "feminine",
+"country": "MX"
+},
+{
+"id": "35b2cfc1-e6fb-4d69-a598-c1780612be4a",
+"name": "Darío - Steady Operator",
+"description": "Delivering with steady confidence and a composed tone, this voice excels in professional advising and clear explanations.",
+"gender": "masculine",
+"country": "ES"
+},
+{
+"id": "1cc00672-e9d4-455e-b3fb-31dfb7aad231",
+"name": "Laura - Trustworthy Guide",
+"description": "Laura provides a steady and reliable presence, making complex information accessible with her calm, authoritative, and friendly delivery.",
+"gender": "feminine",
+"country": "MX"
+},
+{
+"id": "b4b8e2af-6139-466e-a93a-30c20d2e1fc5",
+"name": "Fernanda - Friendly Guide",
+"description": "Approachable, Mexican female ideal for customer care and support.",
+"gender": "feminine",
+"country": "MX"
+},
+{
+"id": "3c1c7da2-8f3f-4966-a76d-1f5e484865b5",
+"name": "Gonzalo - Responsive Attendant",
+"description": "Crisp and personable, this hospitable cadence is tailor-made for automated phone menus, dispatch notifications, and day-to-day service desk tasks.",
+"gender": "masculine",
+"country": "PA"
+},
+{
+"id": "4663e61a-a9c2-40e1-94c5-c461ed9d3d31",
+"name": "Sofía - Digital Concierge",
+"description": "This clear and composed voice guides listeners through processes, offering precise information with a friendly, digital presence.",
+"gender": "feminine",
+"country": "MX"
+},
+{
+"id": "a7beff01-8f8b-4809-bfe6-e2166e57e0c2",
+"name": "Iria - Thoughtful Communicator",
+"description": "Her measured and thoughtful delivery creates an engaging experience, perfect for detailed explanations and educational content.",
+"gender": "feminine",
+"country": "ES"
+},
+{
+"id": "9b67072c-d46c-465d-87dc-f7a1c6db2bf3",
+"name": "Ramon - Calm Coordinator",
+"description": "With a measured pace and clear articulation, Ramon brings a professional calm coordinator voice to corporate and service contexts.",
+"gender": "masculine",
+"country": "MX"
+},
+{
+"id": "b0689631-eee7-4a6c-bb86-195f1d267c2e",
+"name": "Emilio - Friendly Optimist",
+"description": "Upbeat voice with a friendly tone for positive customer service interactions",
+"gender": "masculine",
+"country": "MX"
+},
+{
+"id": "ad38904c-0ce9-42b1-9159-5ad5352ef089",
+"name": "Celia - Practical Analyst",
+"description": "With a thoughtful and analytical tone, this voice simplifies issues and provides actionable insights.",
+"gender": "feminine",
+"country": "ES"
+},
+{
+"id": "cbb6fdf0-30dd-49f6-af7d-bbb1185c1fa5",
+"name": "Rafael - Poised Advisor",
+"description": "A composed and reliable presence, ideal for important updates or detailed instructions with a calm, authoritative tone.",
+"gender": "masculine",
+"country": "ES"
+},
+{
+"id": "2fc4f1ec-bfd0-46f1-8e6d-d4279eaaf838",
+"name": "Mateo - Friendly Host",
+"description": "Warm, genuine Mexican male perfect for conversational platforms.",
+"gender": "masculine",
+"country": "MX"
+},
+{
+"id": "f4d6bb07-f876-4464-ba70-cd48d8701890",
+"name": "Adriana - Bright Entertainer",
+"description": "Bright, expressive voice for promotional and entertainment use",
+"gender": "feminine",
+"country": "MX"
+},
+{
+"id": "21c2f7ab-dacb-4847-a593-3cd20668c4b3",
+"name": "Thiago - Measured Professional",
+"description": "With a composed and clear presence, this speaker excels in delivering information accurately and engagingly for any corporate setting.",
+"gender": "masculine",
+"country": "ES"
+},
+{
+"id": "4b5112be-c461-44a2-a66b-0dd7f98db4a0",
+"name": "Cesar - Friendly Server",
+"description": "With steady clarity and warmth, Cesar fits service specialist use cases that need confident delivery.",
+"gender": "masculine",
+"country": "MX"
+},
+{
+"id": "13ff5deb-2591-42ad-a356-63a04e524411",
+"name": "Marcos - Steady Advisor",
+"description": "Calm, measured Spanish male suited for professional communication.",
+"gender": "masculine",
+"country": "ES"
+},
+{
+"id": "5f62aab4-c423-4ef8-ab37-5e0d7a0c430e",
+"name": "Danna - Operational Guide",
+"description": "Delivering insights with friendly precision, this voice expertly navigates listeners through processes and provides seamless assistance.",
+"gender": "feminine",
+"country": "MX"
+},
+{
+"id": "de38f545-c574-44e8-9b54-a7d6fec1c6b1",
+"name": "Marta - Friendly Guide",
+"description": "Approachable Spanish female ideal for customer care and support.",
+"gender": "feminine",
+"country": "ES"
+},
+{
+"id": "10d11994-1005-462e-ae66-e05cdbbda174",
+"name": "Yesenia - Support Desk",
+"description": "Warm recovery when a promise slipped and a ticket needs ownership.",
+"gender": "feminine",
+"country": "PE"
+},
+{
+"id": "ae823354-f9be-4aef-8543-f569644136b4",
+"name": "Mariana - Nurturing Guide",
+"description": "Motherly voice with a calm, nurturing tone",
+"gender": "feminine",
+"country": "CO"
+},
+{
+"id": "162e0f37-8504-474c-bb33-c606c01890dc",
+"name": "Catalina - Neighborly Guide",
+"description": "Natural, approachable for everyday conversations",
+"gender": "feminine",
+"country": "CO"
+},
+{
+"id": "db6b0ed5-d5d3-463d-ae85-518a07d3c2b4",
+"name": "Skylar - Friendly Guide",
+"description": "Approachable American female ideal for customer care and support.",
+"gender": "feminine",
+"country": "US"
+},
+{
+"id": "47c38ca4-5f35-497b-b1a3-415245fb35e1",
+"name": "Daniel - Modern Assistant",
+"description": "Clear, crisp male voice for digital assistants and system interactions",
+"gender": "masculine",
+"country": "US"
+},
+{
+"id": "62ae83ad-4f6a-430b-af41-a9bede9286ca",
+"name": "Gemma - Decisive Agent",
+"description": "Confident, emotive British female for professional assistance",
+"gender": "feminine",
+"country": "GB"
+},
+{
+"id": "30894953-bcce-41fe-892c-15ce19c843ff",
+"name": "Parker - Supportive Pal",
+"description": "Casual, supportive warmth for friendly conversational flows and approachable check-ins.",
+"gender": "masculine",
+"country": "US"
+},
+{
+"id": "ef191366-f52f-447a-a398-ed8c0f2943a1",
+"name": "Archie - Approachable Mate",
+"description": "Warm, conversational British male for casual and engaging dialogue.",
+"gender": "masculine",
+"country": "GB"
+},
+{
+"id": "9626c31c-bec5-4cca-baa8-f8ba9e84c8bc",
+"name": "Jacqueline - Reassuring Agent",
+"description": "Confident, young adult female for empathic customer support",
+"gender": "feminine",
+"country": "US"
+},
+{
+"id": "a33f7a4c-100f-41cf-a1fd-5822e8fc253f",
+"name": "Lauren - Lively Narrator",
+"description": "Expressive female voice for narration, storytelling, and creative content",
+"gender": "feminine",
+"country": "US"
+},
+{
+"id": "f786b574-daa5-4673-aa0c-cbe3e8534c02",
+"name": "Katie - Friendly Fixer",
+"description": "Enunciating young adult female for conversational support use cases",
+"gender": "feminine",
+"country": "US"
+},
+{
+"id": "a5136bf9-224c-4d76-b823-52bd5efcffcc",
+"name": "Jameson - Easygoing Support",
+"description": "Friendly, laid-back male voice for customer support and onboarding",
+"gender": "masculine",
+"country": "US"
+},
+{
+"id": "e8e5fffb-252c-436d-b842-8879b84445b6",
+"name": "Cathy - Coworker",
+"description": "Nice, young adult female for casual conversations",
+"gender": "feminine",
+"country": "US"
+},
+{
+"id": "5ee9feff-1265-424a-9d7f-8e4d431a12c7",
+"name": "Ronald - Thinker",
+"description": "Intense, deep young adult male for casual conversations",
+"gender": "masculine",
+"country": "US"
+},
+{
+"id": "25d7abcb-4d6d-4aca-adce-8a1c85620c8b",
+"name": "Jessica - Clear Communicator",
+"description": "Crisp and articulate delivery designed for seamless information sharing.",
+"gender": "feminine",
+"country": "US"
+},
+{
+"id": "87286a8d-7ea7-4235-a41a-dd9fa6630feb",
+"name": "Henry - Plainspoken Guy",
+"description": "A relaxed, youthful male voice with a monotone, matter-of-fact attitude - ideal for casual, straightforward conversations.",
+"gender": "masculine",
+"country": "US"
+},
+{
+"id": "86e30c1d-714b-4074-a1f2-1cb6b552fb49",
+"name": "Carson - Curious Conversationalist",
+"description": "Friendly young adult male for customer support conversations",
+"gender": "masculine",
+"country": "US"
+},
+{
+"id": "4877b818-c7fe-4c89-b1cf-eadf8e23da72",
+"name": "Rohan - Steady Communicator",
+"description": "Clear, measured Hindi male suited for corporate communication.",
+"gender": "masculine",
+"country": "IN"
+},
+{
+"id": "b7187e84-fe22-4344-ba4a-bc013fcb533e",
+"name": "Sebastian - Orator",
+"description": "Warm male for audiobooks and clear communication",
+"gender": "masculine",
+"country": "DE"
+},
+{
+"id": "6303e5fb-a0a7-48f9-bb1a-dd42c216dc5d",
+"name": "Sagar - Helpful Friend",
+"description": "Energetic adult male for engaging customer support and conversations",
+"gender": "masculine",
+"country": "IN"
+},
+{
+"id": "07bc462a-c644-49f1-baf7-82d5599131be",
+"name": "Sindhu - Conversational Partner",
+"description": "Clear and natural adult female voice for casual conversations and everyday interactions",
+"gender": "feminine",
+"country": "IN"
+},
+{
+"id": "46d7f6db-4541-482d-96d9-34a1f87561be",
+"name": "Joel - Inquiry Agent",
+"description": "Crisp, welcoming diction paired with a cheerful cadence delivers efficient assistance across call routing and interactive customer service workflows.",
+"gender": "masculine",
+"country": "DO"
+},
+{
+"id": "06cce9d4-865f-4ebc-ae1d-c72b0ab7f646",
+"name": "Felipe - Service Narrator",
+"description": "With a steady and reassuring delivery, this voice is ideal for detailed explanations and guiding users through processes.",
+"gender": "masculine",
+"country": "AR"
+},
+{
+"id": "80ae4708-744d-459d-bd80-58964af17905",
+"name": "Maritza - Reception Lead",
+"description": "Crisp and welcoming, this voice delivers pleasant pacing and genuine helpfulness suited for live reception and customer workflows.",
+"gender": "feminine",
+"country": "PA"
+},
+{
+"id": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"name": "Dariel - Smooth Attendant",
+"description": "Smooth customer support pacing combined with a warm demeanor ensures efficient navigation through booking changes and order confirmations.",
+"gender": "masculine",
+"country": "DO"
+},
+{
+"id": "27b45b29-7194-49a6-ac2d-3766a18b1452",
+"name": "Matias - Information Source",
+"description": "Its precise and dependable delivery provides crucial information, ideal for detailed explanations and essential updates.",
+"gender": "masculine",
+"country": "AR"
+},
+{
+"id": "692279a6-ebcc-4735-a21e-9b8e31f6b3de",
+"name": "Gael - Clear Support",
+"description": "This voice delivers clear, composed support, offering resourceful assistance to navigate information and address inquiries efficiently.",
+"gender": "masculine",
+"country": "MX"
+},
+{
+"id": "c2ad6195-75f5-4f87-9843-c2b2dbb80a83",
+"name": "Yulisa - Welcoming Dispatcher",
+"description": "Smooth, reassuring clarity pairs with an upbeat demeanor to navigate caller menus, shipping updates, and day-to-day service workflows effortlessly.",
+"gender": "feminine",
+"country": "PA"
+},
+{
+"id": "c3692dc1-cf56-4d99-b0d8-5558e8172d84",
+"name": "Micaela - Inviting Operator",
+"description": "A lighthearted, melodious cadence brings genuine hospitality to account inquiries, passenger alerts, and transactional self-service menus.",
+"gender": "feminine",
+"country": "AR"
+},
+{
+"id": "b1357b81-11db-40e4-8a94-894675e40734",
+"name": "Emiliano - Ease Specialist",
+"description": "Guides listeners through intricate systems with a steady and informative delivery, offering clarity and ease.",
+"gender": "masculine",
+"country": "MX"
+},
+{
+"id": "c4680a72-a9d5-4c16-8858-6f6caf761e7b",
+"name": "Gerard - Thoughtful Explainer",
+"description": "Provides a considerate and clear approach, making intricate topics easily understandable for any listener.",
+"gender": "masculine",
+"country": null
+},
+{
+"id": "e4411d96-83e8-4e3a-b336-1d55a6f5eb31",
+"name": "Iker - Thoughtful Advisor",
+"description": "Delivers information with a thoughtful and warm approach, making complex topics accessible and engaging for listeners.",
+"gender": "masculine",
+"country": "MX"
+},
+{
+"id": "7446527c-8c89-4257-8135-c661313ec72a",
+"name": "Candela - Helpful Liaison",
+"description": "A friendly, conversational delivery that clarifies user requests and navigates service logistics with genuine care.",
+"gender": "feminine",
+"country": "PR"
+},
+{
+"id": "3aec8507-9c75-4744-b915-b445810c1290",
+"name": "Lisandra - Dynamic Liaison",
+"description": "Brisk and engaging with a natural conversational flow, well suited for interactive service desks, daily workflows, and outbound updates.",
+"gender": "feminine",
+"country": "PR"
+},
+{
+"id": "9c667b0b-a7e6-4ccf-a19d-06b426b769b9",
+"name": "Claribel - Resourceful Attendant",
+"description": "Brisk pacing and a genuinely attentive cadence make this voice ideal for active problem resolution and interactive intake flows.",
+"gender": "feminine",
+"country": "DO"
+},
+{
+"id": "0f2012ed-ed16-4a16-a00a-4895417b4299",
+"name": "Raisa - Helpdesk Dispatcher",
+"description": "Articulate and polite, delivering accurate transaction prompts and verification instructions with immediate clarity and warmth.",
+"gender": "feminine",
+"country": "PA"
+},
+{
+"id": "61510db3-e266-4dfb-8dd6-e4f976b1351e",
+"name": "Pablo - Reliable Contact",
+"description": "Pablo's inviting and clear voice offers a friendly presence, perfect for guiding listeners with the feel of a reliable contact.",
+"gender": "masculine",
+"country": "MX"
+},
+{
+"id": "0aefa456-b537-4bcf-8621-354703544c7f",
+"name": "Coral - Payments Desk",
+"description": "Steady, reassuring delivery for autopay setup, failed charges, and receipt requests.",
+"gender": "feminine",
+"country": "PR"
+},
+{
+"id": "c9251f0b-3097-4771-bfe9-b77a9bbdb5d1",
+"name": "Edwin - Diligent Associate",
+"description": "Engaged and brisk, this conversational voice delivers agile problem-solving and immediate clarity across fast-paced customer service interactions.",
+"gender": "masculine",
+"country": "PR"
+},
+{
+"id": "833df093-a608-41f6-be61-ce77f5d22ff3",
+"name": "Elian - Support Partner",
+"description": "A bright, everyday vocal style that brings relatable warmth and efficiency to dynamic customer service dialogues and assistance prompts.",
+"gender": "masculine",
+"country": "DO"
+},
+{
+"id": "cd0140c9-7160-4232-bf8a-5107a4ea438e",
+"name": "Yeison - Virtual Receptionist",
+"description": "Crisp and helpful, this voice provides courteous assistance across phone trees, service hotlines, and routine account management.",
+"gender": "masculine",
+"country": "PA"
+},
+{
+"id": "ffd984de-0b16-49f7-8a1a-13b2806a8ad0",
+"name": "Kenia - Efficient Explainer",
+"description": "This voice delivers complex information with efficient clarity and a steady pace, perfect for making detailed content easily understood.",
+"gender": "feminine",
+"country": "MX"
+},
+{
+"id": "b738fa95-b787-4529-9170-34be41e95b95",
+"name": "Maite - Bridge Desk",
+"description": "Tuned for support desks and demos, with a bridge desk feel that holds clarity across longer scripts.",
+"gender": "feminine",
+"country": "ES"
+},
+{
+"id": "392e340d-bf73-4199-9f46-8baca484f4cb",
+"name": "Esteban - Crisp Operator",
+"description": "Esteban holds consistency across alphanumerics and sales pitches, with the focused feel of a crisp operator.",
+"gender": "masculine",
+"country": "MX"
+},
+{
+"id": "e5e5c8d7-3924-4ff6-981a-cb667034be29",
+"name": "Regina - Friendly Specialist",
+"description": "Regina delivers measured, professional support with calm authority and crisp Mexican Spanish articulation.",
+"gender": "feminine",
+"country": "MX"
+},
+{
+"id": "079e3a17-5545-4bc5-93e3-e11df6fe37b8",
+"name": "Rodrigo - Calm Companion",
+"description": "Gentle, reassuring Latino male perfect for customer service.",
+"gender": "masculine",
+"country": "MX"
+},
+{
+"id": "58e531e3-b212-49df-adee-c335a19c2429",
+"name": "Gonzalo - Grounded Storyteller",
+"description": "Warm, authentic Spanish male perfect for natural communication.",
+"gender": "masculine",
+"country": "ES"
+},
+{
+"id": "fcb78168-69b3-4e31-806f-8ac9d013c163",
+"name": "Danilo - Frontline Resolver",
+"description": "An engaging, responsive delivery that brings warm clarity and conversational ease to customer service inquiries and order tracking.",
+"gender": "masculine",
+"country": "DO"
+},
+{
+"id": "2c0a6de4-a619-4428-8559-2e7c2bb93448",
+"name": "Dayana - Responsive Host",
+"description": "Cheerful and nimble, this speaker offers clear, conversational pacing well-suited for service queues and virtual assistant prompts.",
+"gender": "feminine",
+"country": "PA"
+},
+{
+"id": "d813d699-27f0-4231-83b4-6bd1bce106ba",
+"name": "Miguel - Route Guide",
+"description": "A composed, soft, and articulate delivery makes this voice ideal for complex explanations and dependable customer interactions.",
+"gender": "masculine",
+"country": "ES"
+},
+{
+"id": "d26313b0-ddd1-4daf-9cd1-d9b39c026a3a",
+"name": "Nayeli - Calculated Specialist",
+"description": "With steady clarity and warmth, Nayeli fits service specialist use cases that need confident delivery.",
+"gender": "feminine",
+"country": "MX"
+},
+{
+"id": "4853bafa-52cc-48c8-86a1-1edf8c76e429",
+"name": "Alonso - Podcast Explainer",
+"description": "Alonso delivers engaging clear explainer narration with professional pacing and friendly presence.",
+"gender": "masculine",
+"country": "MX"
+},
+{
+"id": "a0149de0-42cd-45b6-be89-5fb7baf6c6e7",
+"name": "Veronica - Warm Helper",
+"description": "Veronica offers a clear warm guide delivery for Mexican Spanish service and sales use cases.",
+"gender": "feminine",
+"country": "MX"
+},
+{
+"id": "d46e87a1-7c6d-4b18-9359-926f4a35ffdf",
+"name": "Andres - Trusted Voice",
+"description": "Dependable, measured Mexican male ideal for professional communication.",
+"gender": "masculine",
+"country": "MX"
+},
+{
+"id": "5b997e67-666b-462b-b691-4871c5a9a2f3",
+"name": "Teodoro - Claims Line",
+"description": "Measured, empathetic read for damage claims, photo requests, and replacement shipments.",
+"gender": "masculine",
+"country": "CO"
+},
+{
+"id": "d6844b93-4db0-46e7-ac83-8934c6741ea3",
+"name": "Marisol - Survey Line",
+"description": "Neutral, inviting read for short feedback calls and post-service satisfaction checks.",
+"gender": "feminine",
+"country": "CO"
+},
+{
+"id": "36a95f53-dd41-42fd-9223-15d44aa283bb",
+"name": "Ignacio - Service Line",
+"description": "Composed, conversational read for inbound support calls and multi-step troubleshooting.",
+"gender": "masculine",
+"country": "CL"
+},
+{
+"id": "87017c63-e64d-4797-969b-3cde1462383c",
+"name": "Lisbeth - Reassuring Handler",
+"description": "Brings an engaging, attentive clarity to frontline support calls, keeping complex transactional updates structured and effortlessly manageable.",
+"gender": "feminine",
+"country": "DO"
+},
+{
+"id": "c767755c-d992-4357-8c11-bb1c0ef20c2d",
+"name": "Sebastian - Policy Interpreter",
+"description": "With a composed and articulate tone, this voice clarifies intricate policies, making information accessible for professional and educational settings.",
+"gender": "masculine",
+"country": "PA"
+},
+{
+"id": "bef24f4f-adc9-4cef-acbf-cc1ceb98224b",
+"name": "Santiago - Modern Navigator",
+"description": "Crisp, approachable Mexican male ideal for guided communication.",
+"gender": "masculine",
+"country": "MX"
+},
+{
+"id": "e361b786-2768-4308-9369-a09793d4dd73",
+"name": "Paola - Expressive Performer",
+"description": "Bold and lively voice for expressive performances and engaging content",
+"gender": "feminine",
+"country": "MX"
+},
+{
+"id": "901d2112-5fb1-4e9e-bff7-9785cb09dbba",
+"name": "Teo - Onboarding Host",
+"description": "Upbeat, structured delivery for welcome calls, account setup, and first-week check-ins.",
+"gender": "masculine",
+"country": "PE"
+},
+{
+"id": "b8c03083-7f9e-4c22-a8e5-a6191f090ec0",
+"name": "Eloísa - Booking Desk",
+"description": "Friendly, organized tone for reservations, schedule changes, and appointment confirmations.",
+"gender": "feminine",
+"country": "CL"
+},
+{
+"id": "f3bed8b9-936b-423e-984d-dbd22b551aaf",
+"name": "Javiera - Clinic Guide",
+"description": "Reassuring, clear manner for intake, callbacks and reminders.",
+"gender": "feminine",
+"country": "CL"
+},
+{
+"id": "5e0c410b-ec4a-4162-90ed-860ca9d47aad",
+"name": "Lidia - Service Representative",
+"description": "Her tone is clear and inviting, making every interaction feel personal and efficient, ideal for customer-facing communication.",
+"gender": "feminine",
+"country": "PA"
+},
+{
+"id": "d5225a22-5ecd-4564-ac87-ab77eb5d424f",
+"name": "Luciana - Calm Desk",
+"description": "Guides effortlessly with a calm and assuring tone, perfect for navigating customers through various service options.",
+"gender": "feminine",
+"country": "MX"
+},
+{
+"id": "e52c4915-8320-4215-9c1f-81bad7ca0d5d",
+"name": "Julia - Loyalty Host",
+"description": "Delivering with thoughtful articulation, this voice simplifies complex information, ensuring every step is clearly understood.",
+"gender": "feminine",
+"country": "ES"
+},
+{
+"id": "85b356c1-c638-404d-b986-f54a53d957d6",
+"name": "Lara - Customer Liaison",
+"description": "Providing thoughtful support and clear insights, this voice connects effectively in customer-facing roles and problem-solving scenarios.",
+"gender": "feminine",
+"country": "ES"
+},
+{
+"id": "5539dace-8bf7-44c1-a603-160e69e740ca",
+"name": "Cedric - Coach Desk",
+"description": "Cedric keeps guidance clear and human, well suited to day-to-day support with a coach desk character.",
+"gender": "masculine",
+"country": "CO"
+},
+{
+"id": "538a8872-3799-4df5-b373-b78493b766c6",
+"name": "Blanca - Graceful Host",
+"description": "Warm, welcoming Spanish female that puts listeners at ease instantly.",
+"gender": "feminine",
+"country": "ES"
+},
+{
+"id": "d4db5fb9-f44b-4bd1-85fa-192e0f0d75f9",
+"name": "Paloma - Clear Presenter Woman",
+"description": "Clear and professional adult woman for reports, public speaking and customer assistance",
+"gender": "feminine",
+"country": "ES"
+},
+{
+"id": "b831999b-7b2a-4af7-872d-314b50ae376f",
+"name": "Graciela - Membership Line",
+"description": "Polished, friendly read for loyalty tiers, points balances, and renewal reminders.",
+"gender": "feminine",
+"country": "CO"
+},
+{
+"id": "dba2b45c-0f0d-452e-8e08-a682211d2bb5",
+"name": "Juan - Service Professional",
+"description": "This voice offers clear, confident assistance, perfect for guiding listeners through processes and providing dependable support.",
+"gender": "masculine",
+"country": "PA"
+},
+{
+"id": "23da166b-9675-425a-a56f-10d92da2e35f",
+"name": "Eva - Service Expert",
+"description": "A professional and composed presence, adept at providing efficient and clear responses in a variety of service-oriented scenarios.",
+"gender": "feminine",
+"country": "ES"
+},
+{
+"id": "b8f073cd-cb60-43ef-aa01-feb59a8b7394",
+"name": "Flor - Hold Companion",
+"description": "With steady clarity and warmth, Flor fits hold companion use cases that need confident, natural support.",
+"gender": "feminine",
+"country": "ES"
+},
+{
+"id": "9aea78cb-ba89-4a82-aa15-31b55a89b75d",
+"name": "Octavio - Service Anchor",
+"description": "Octavio stays natural without losing professionalism, a reliable service anchor for explainers and follow-ups.",
+"gender": "masculine",
+"country": "ES"
+},
+{
+"id": "dc0721ae-e9aa-4d1b-ba35-40fbd135b505",
+"name": "Leandro - Promo Spot",
+"description": "Lively, concise read for seasonal offers, limited codes, and campaign deadlines.",
+"gender": "masculine",
+"country": "CO"
+},
+{
+"id": "c9df8019-d792-4679-8345-fe5ce8b44058",
+"name": "Hernan - Direct Guide",
+"description": "Patient manner for service invoices, credit notes, and duplicate charges.",
+"gender": "masculine",
+"country": "CO"
+},
+{
+"id": "2e71e6fd-485c-48ac-96e9-8fe4c7fba4e4",
+"name": "Amparo - Retail Counter",
+"description": "Friendly, approachable manner for store hours, stock checks, and pickup questions.",
+"gender": "feminine",
+"country": "EC"
+},
+{
+"id": "4a25dee4-d62c-4418-8ad5-886103b940fa",
+"name": "Natalia - Resolution Expert",
+"description": "Her clear and thoughtful delivery offers precise assistance, ideal for resolving customer inquiries with a reassuring tone.",
+"gender": "feminine",
+"country": "MX"
+},
+{
+"id": "3408d527-179f-434a-94cb-962d5578642d",
+"name": "Noa - Professional Assistant",
+"description": "With a polished and capable tone, Noa excels in delivering support and detailed information with ease.",
+"gender": "feminine",
+"country": "ES"
+},
+{
+"id": "3efb11f3-4c0e-43c2-bad5-85ab99e993e2",
+"name": "Eduardo - Steady Communicator",
+"description": "Eduardo offers an approachable service specialist style for clear, natural Latin American conversations.",
+"gender": "masculine",
+"country": "MX"
+}
+]
