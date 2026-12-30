@@ -1,0 +1,27 @@
+name: Jardineria - reporte de alcance
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  reporte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q pillow numpy
+      - name: Reporte
+        env:
+          FB_USER_TOKEN: ${{ secrets.FB_USER_TOKEN }}
+        run: python jardin/reporte.py
+      - name: Subir a la rama reportes
+        run: |
+          cd reporte
+          git init -q -b reportes
+          git config user.name "jardin-bot"
+          git config user.email "jardin-bot@users.noreply.github.com"
+          git add -A && git commit -qm "Reporte Jardineria"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" reportes
