@@ -1,0 +1,601 @@
+{
+ "generated": "2026-12-30 02:45 UTC",
+ "page": {
+  "name": "Jardinería Actual",
+  "followers_count": 1019,
+  "fan_count": 1019,
+  "id": "101321442166472"
+ },
+ "page_insights": {
+  "page_follows": [],
+  "page_daily_follows_unique": [],
+  "page_daily_unfollows_unique": [],
+  "page_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type\":\"OAuthException\",\"code\":100,",
+  "page_media_view": [],
+  "page_post_engagements": [],
+  "page_views_total": []
+ },
+ "posts": [
+  {
+   "id": "d0-1600",
+   "when": "2026-12-26 16:00",
+   "kind": "pregunta",
+   "fb": "1479395461019318",
+   "post": "101321442166472_1479395461019318",
+   "m": {
+    "post_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_media_view": null,
+    "post_total_media_view_unique": null,
+    "post_impressions_organic_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_fan_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_nonviral_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_clicks": null,
+    "post_reactions_by_type_total": null
+   }
+  },
+  {
+   "id": "d0-1700",
+   "when": "2026-12-26 17:00",
+   "kind": "reel",
+   "fb": "1929525501378764",
+   "v": {
+    "total_video_views": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve",
+    "total_video_views_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "total_video_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "total_video_avg_time_watched": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve",
+    "total_video_complete_views": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve",
+    "blue_reels_play_count": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve",
+    "post_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "fb_reels_total_plays": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve"
+   },
+   "info": {
+    "post_id": "1479380207687510",
+    "permalink_url": "/reel/1929525501378764/",
+    "length": 17.665,
+    "id": "1929525501378764"
+   },
+   "post": "101321442166472_1479380207687510",
+   "m": {
+    "post_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_media_view": null,
+    "post_total_media_view_unique": null,
+    "post_impressions_organic_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_fan_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_nonviral_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_clicks": null,
+    "post_reactions_by_type_total": null
+   }
+  },
+  {
+   "id": "d0-2000",
+   "when": "2026-12-26 20:00",
+   "kind": "flyer",
+   "fb": "1479380247687506",
+   "post": "101321442166472_1479380247687506",
+   "m": {
+    "post_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_media_view": null,
+    "post_total_media_view_unique": null,
+    "post_impressions_organic_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_fan_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_nonviral_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_clicks": null,
+    "post_reactions_by_type_total": null
+   }
+  },
+  {
+   "id": "d1-0700",
+   "when": "2026-12-27 07:00",
+   "kind": "info",
+   "fb": "1479380304354167",
+   "post": "101321442166472_1479380304354167",
+   "m": {
+    "post_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_media_view": null,
+    "post_total_media_view_unique": null,
+    "post_impressions_organic_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_fan_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_nonviral_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_clicks": null,
+    "post_reactions_by_type_total": null
+   }
+  },
+  {
+   "id": "d1-0900",
+   "when": "2026-12-27 09:00",
+   "kind": "reel",
+   "fb": "1189678213646068",
+   "v": {
+    "total_video_views": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve",
+    "total_video_views_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "total_video_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "total_video_avg_time_watched": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve",
+    "total_video_complete_views": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve",
+    "blue_reels_play_count": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve",
+    "post_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "fb_reels_total_plays": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve"
+   },
+   "info": {
+    "post_id": "1479380424354155",
+    "permalink_url": "/reel/1189678213646068/",
+    "length": 5.194,
+    "id": "1189678213646068"
+   },
+   "post": "101321442166472_1479380424354155",
+   "m": {
+    "post_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_media_view": null,
+    "post_total_media_view_unique": null,
+    "post_impressions_organic_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_fan_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_nonviral_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_clicks": null,
+    "post_reactions_by_type_total": null
+   }
+  },
+  {
+   "id": "d1-1100",
+   "when": "2026-12-27 11:00",
+   "kind": "pregunta",
+   "fb": "1479380484354149",
+   "post": "101321442166472_1479380484354149",
+   "m": {
+    "post_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_media_view": null,
+    "post_total_media_view_unique": null,
+    "post_impressions_organic_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_fan_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_nonviral_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_clicks": null,
+    "post_reactions_by_type_total": null
+   }
+  },
+  {
+   "id": "d1-1400",
+   "when": "2026-12-27 14:00",
+   "kind": "tips",
+   "fb": "1479380517687479",
+   "post": "101321442166472_1479380517687479",
+   "m": {
+    "post_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_media_view": null,
+    "post_total_media_view_unique": null,
+    "post_impressions_organic_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_fan_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_nonviral_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_clicks": null,
+    "post_reactions_by_type_total": null
+   }
+  },
+  {
+   "id": "d1-1700",
+   "when": "2026-12-27 17:00",
+   "kind": "reel",
+   "fb": "1609928954513829",
+   "v": {
+    "total_video_views": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve",
+    "total_video_views_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "total_video_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "total_video_avg_time_watched": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve",
+    "total_video_complete_views": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve",
+    "blue_reels_play_count": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve",
+    "post_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "fb_reels_total_plays": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve"
+   },
+   "info": {
+    "post_id": "1479380837687447",
+    "permalink_url": "/reel/1609928954513829/",
+    "length": 19.366,
+    "id": "1609928954513829"
+   },
+   "post": "101321442166472_1479380837687447",
+   "m": {
+    "post_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_media_view": null,
+    "post_total_media_view_unique": null,
+    "post_impressions_organic_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_fan_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_nonviral_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_clicks": null,
+    "post_reactions_by_type_total": null
+   }
+  },
+  {
+   "id": "d1-1800",
+   "when": "2026-12-27 18:00",
+   "kind": "curiosidad",
+   "fb": "1479380874354110",
+   "post": "101321442166472_1479380874354110",
+   "m": {
+    "post_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_media_view": null,
+    "post_total_media_view_unique": null,
+    "post_impressions_organic_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_fan_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_nonviral_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_clicks": null,
+    "post_reactions_by_type_total": null
+   }
+  },
+  {
+   "id": "d1-2000",
+   "when": "2026-12-27 20:00",
+   "kind": "flyer",
+   "fb": "1479380957687435",
+   "post": "101321442166472_1479380957687435",
+   "m": {
+    "post_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_media_view": null,
+    "post_total_media_view_unique": null,
+    "post_impressions_organic_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_fan_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_nonviral_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_clicks": null,
+    "post_reactions_by_type_total": null
+   }
+  },
+  {
+   "id": "d2-0700",
+   "when": "2026-12-28 07:00",
+   "kind": "info",
+   "fb": "1479381007687430",
+   "post": "101321442166472_1479381007687430",
+   "m": {
+    "post_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_media_view": null,
+    "post_total_media_view_unique": null,
+    "post_impressions_organic_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_fan_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_nonviral_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_clicks": null,
+    "post_reactions_by_type_total": null
+   }
+  },
+  {
+   "id": "d2-0900",
+   "when": "2026-12-28 09:00",
+   "kind": "reel",
+   "fb": "4742824305986377",
+   "v": {
+    "total_video_views": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve",
+    "total_video_views_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "total_video_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "total_video_avg_time_watched": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve",
+    "total_video_complete_views": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve",
+    "blue_reels_play_count": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve",
+    "post_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "fb_reels_total_plays": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve"
+   },
+   "info": {
+    "post_id": "1479381084354089",
+    "permalink_url": "/reel/4742824305986377/",
+    "length": 5.1,
+    "id": "4742824305986377"
+   },
+   "post": "101321442166472_1479381084354089",
+   "m": {
+    "post_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_media_view": null,
+    "post_total_media_view_unique": null,
+    "post_impressions_organic_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_fan_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_nonviral_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_clicks": null,
+    "post_reactions_by_type_total": null
+   }
+  },
+  {
+   "id": "d2-1100",
+   "when": "2026-12-28 11:00",
+   "kind": "pregunta",
+   "fb": "1479381161020748",
+   "post": "101321442166472_1479381161020748",
+   "m": {
+    "post_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_media_view": null,
+    "post_total_media_view_unique": null,
+    "post_impressions_organic_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_fan_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_nonviral_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_clicks": null,
+    "post_reactions_by_type_total": null
+   }
+  },
+  {
+   "id": "d2-1400",
+   "when": "2026-12-28 14:00",
+   "kind": "tips",
+   "fb": "1479381251020739",
+   "post": "101321442166472_1479381251020739",
+   "m": {
+    "post_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_media_view": null,
+    "post_total_media_view_unique": null,
+    "post_impressions_organic_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_fan_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_nonviral_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_clicks": null,
+    "post_reactions_by_type_total": null
+   }
+  },
+  {
+   "id": "d2-1700",
+   "when": "2026-12-28 17:00",
+   "kind": "reel",
+   "fb": "1212821771239578",
+   "v": {
+    "total_video_views": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve",
+    "total_video_views_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "total_video_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "total_video_avg_time_watched": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve",
+    "total_video_complete_views": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve",
+    "blue_reels_play_count": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve",
+    "post_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "fb_reels_total_plays": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve"
+   },
+   "info": {
+    "post_id": "1479381601020704",
+    "permalink_url": "/reel/1212821771239578/",
+    "length": 17.286,
+    "id": "1212821771239578"
+   },
+   "post": "101321442166472_1479381601020704",
+   "m": {
+    "post_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_media_view": null,
+    "post_total_media_view_unique": null,
+    "post_impressions_organic_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_fan_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_nonviral_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_clicks": null,
+    "post_reactions_by_type_total": null
+   }
+  },
+  {
+   "id": "d2-1800",
+   "when": "2026-12-28 18:00",
+   "kind": "curiosidad",
+   "fb": "1479381654354032",
+   "post": "101321442166472_1479381654354032",
+   "m": {
+    "post_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_media_view": null,
+    "post_total_media_view_unique": null,
+    "post_impressions_organic_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_fan_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_nonviral_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_clicks": null,
+    "post_reactions_by_type_total": null
+   }
+  },
+  {
+   "id": "d2-2000",
+   "when": "2026-12-28 20:00",
+   "kind": "flyer",
+   "fb": "1479381701020694",
+   "post": "101321442166472_1479381701020694",
+   "m": {
+    "post_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_media_view": null,
+    "post_total_media_view_unique": null,
+    "post_impressions_organic_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_fan_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_nonviral_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_clicks": null,
+    "post_reactions_by_type_total": null
+   }
+  },
+  {
+   "id": "d3-0700",
+   "when": "2026-12-29 07:00",
+   "kind": "info",
+   "fb": "1479381747687356",
+   "post": "101321442166472_1479381747687356",
+   "m": {
+    "post_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_media_view": null,
+    "post_total_media_view_unique": null,
+    "post_impressions_organic_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_fan_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_nonviral_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_clicks": null,
+    "post_reactions_by_type_total": null
+   }
+  },
+  {
+   "id": "d3-0900",
+   "when": "2026-12-29 09:00",
+   "kind": "reel",
+   "fb": "1507625227970227",
+   "v": {
+    "total_video_views": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve",
+    "total_video_views_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "total_video_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "total_video_avg_time_watched": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve",
+    "total_video_complete_views": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve",
+    "blue_reels_play_count": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve",
+    "post_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "fb_reels_total_plays": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve"
+   },
+   "info": {
+    "post_id": "1479381937687337",
+    "permalink_url": "/reel/1507625227970227/",
+    "length": 6.3,
+    "id": "1507625227970227"
+   },
+   "post": "101321442166472_1479381937687337",
+   "m": {
+    "post_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_media_view": null,
+    "post_total_media_view_unique": null,
+    "post_impressions_organic_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_fan_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_nonviral_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_clicks": null,
+    "post_reactions_by_type_total": null
+   }
+  },
+  {
+   "id": "d3-1100",
+   "when": "2026-12-29 11:00",
+   "kind": "pregunta",
+   "fb": "1479381987687332",
+   "post": "101321442166472_1479381987687332",
+   "m": {
+    "post_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_media_view": null,
+    "post_total_media_view_unique": null,
+    "post_impressions_organic_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_fan_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_nonviral_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_clicks": null,
+    "post_reactions_by_type_total": null
+   }
+  },
+  {
+   "id": "d3-1400",
+   "when": "2026-12-29 14:00",
+   "kind": "tips",
+   "fb": "1479382037687327",
+   "post": "101321442166472_1479382037687327",
+   "m": {
+    "post_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_media_view": null,
+    "post_total_media_view_unique": null,
+    "post_impressions_organic_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_fan_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_nonviral_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_clicks": null,
+    "post_reactions_by_type_total": null
+   }
+  },
+  {
+   "id": "d3-1700",
+   "when": "2026-12-29 17:00",
+   "kind": "reel",
+   "fb": "1743473837406147",
+   "v": {
+    "total_video_views": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve",
+    "total_video_views_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "total_video_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "total_video_avg_time_watched": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve",
+    "total_video_complete_views": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve",
+    "blue_reels_play_count": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve",
+    "post_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "fb_reels_total_plays": "ERR Facebook 403: {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/deve"
+   },
+   "info": {
+    "post_id": "1479382347687296",
+    "permalink_url": "/reel/1743473837406147/",
+    "length": 18.2,
+    "id": "1743473837406147"
+   },
+   "post": "101321442166472_1479382347687296",
+   "m": {
+    "post_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_media_view": null,
+    "post_total_media_view_unique": null,
+    "post_impressions_organic_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_fan_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_nonviral_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_clicks": null,
+    "post_reactions_by_type_total": null
+   }
+  },
+  {
+   "id": "d3-1800",
+   "when": "2026-12-29 18:00",
+   "kind": "curiosidad",
+   "fb": "1479382371020627",
+   "post": "101321442166472_1479382371020627",
+   "m": {
+    "post_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_media_view": null,
+    "post_total_media_view_unique": null,
+    "post_impressions_organic_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_fan_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_nonviral_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_clicks": null,
+    "post_reactions_by_type_total": null
+   }
+  },
+  {
+   "id": "d3-2000",
+   "when": "2026-12-29 20:00",
+   "kind": "flyer",
+   "fb": "1479382427687288",
+   "post": "101321442166472_1479382427687288",
+   "m": {
+    "post_impressions_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_media_view": null,
+    "post_total_media_view_unique": null,
+    "post_impressions_organic_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_fan_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_impressions_nonviral_unique": "ERR Facebook 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type",
+    "post_clicks": null,
+    "post_reactions_by_type_total": null
+   }
+  }
+ ],
+ "reels_edge": [
+  {
+   "id": "1743473837406147",
+   "created_time": "2026-12-26T19:04:10+0000",
+   "description": "¿Cómo hacer hidroponía sin bomba en casa? Con el método Kratky solo necesitas un recipiente oscuro, agua con nutrientes y vasitos de red. Mira cómo se arma paso a paso y por qué las raíces respiran cuando el nivel del agua baja. ¿Quieres la guía completa para cultivar sin tierra? Comenta guía 💧"
+  },
+  {
+   "id": "1507625227970227",
+   "created_time": "2026-12-26T19:03:47+0000",
+   "description": "Fresas en botellas recicladas 🍓 Ocupan poco espacio y quedan colgando lejos de las plagas. ¿Te animas?\n\n#JardineríaActual #huerto #huertoencasa #jardinería #hidroponía #plantas"
+  },
+  {
+   "id": "1212821771239578",
+   "created_time": "2026-12-26T19:03:31+0000",
+   "description": "Germina tus semillas con una servilleta 🌱 Más rápido y sin perder semillas. Comenta GUÍA y te envío la guía de hidroponía.\n\n#JardineríaActual #huerto #huertoencasa #jardinería #hidroponía #plantas"
+  },
+  {
+   "id": "4742824305986377",
+   "created_time": "2026-12-26T19:03:09+0000",
+   "description": "Pon un diente de ajo en un poco de agua y en días tendrás brotes verdes para cocinar 🧄 ¿Lo has probado?\n\n#JardineríaActual #huerto #huertoencasa #jardinería #hidroponía #plantas"
+  },
+  {
+   "id": "1609928954513829",
+   "created_time": "2026-12-26T19:02:53+0000",
+   "description": "Multiplica tu albahaca gratis, con un vaso de agua 🌿 Comenta GUÍA y te envío la guía para cultivar sin tierra.\n\n#JardineríaActual #huerto #huertoencasa #jardinería #hidroponía #plantas"
+  },
+  {
+   "id": "1189678213646068",
+   "created_time": "2026-12-26T19:02:28+0000",
+   "description": "El cebollín vuelve a crecer en un vaso con agua 🌱 Cambia el agua cada 2 días y tendrás cebollín para siempre. ¿Lo sabías?\n\n#JardineríaActual #huerto #huertoencasa #jardinería #hidroponía #plantas"
+  },
+  {
+   "id": "1929525501378764",
+   "created_time": "2026-12-26T19:02:13+0000",
+   "description": "Lechuga en una botella de plástico, sin tierra 🥬 ¿Te animas? Comenta GUÍA y te envío el paso a paso completo.\n\n#JardineríaActual #huerto #huertoencasa #jardinería #hidroponía #plantas"
+  }
+ ]
+}
