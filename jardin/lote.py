@@ -4,7 +4,7 @@
   NO_POST=1 python jardin/lote.py jardin/lotes/lote1.json -> solo arma (revision)
 
 Cada publicacion del lote: id, when ("AAAA-MM-DD HH:MM" hora RD), kind (info, tips, pregunta,
-curiosidad, flyer, reel), img o imgs (enlaces firmados de Flow), textos y caption.
+curiosidad, flyer, poster, reel), img o imgs (enlaces firmados de Flow), textos y caption.
 Secretos: FB_USER_TOKEN. Guarda lo programado en state/jardin.json para no repetir."""
 import datetime as dt, json, os, sys, urllib.request, urllib.parse, urllib.error, uuid, mimetypes, time
 
@@ -66,7 +66,7 @@ def build(p, cache):
     if p["kind"] == "reel":
         imgs = [get(u, os.path.join(cache, f"{pid}_{i}.jpg")) for i, u in enumerate(p["imgs"])]
         out = os.path.join(OUT, f"{pid}.mp4")
-        R.reel(imgs, p["lines"], out, cta=p.get("cta", True))
+        R.reel(imgs, p["lines"], out, cta=p.get("cta", True), hook=p.get("hook"))
         return out
     img = get(p["img"], os.path.join(cache, f"{pid}.jpg"))
     out = os.path.join(OUT, f"{pid}.jpg")
@@ -77,6 +77,8 @@ def build(p, cache):
         R.pregunta(img, out, p["headline"])
     elif k == "curiosidad":
         R.curiosidad(img, out, p["headline"], p["sub"])
+    elif k == "poster":
+        R.poster(img, out)
     elif k == "flyer":
         R.flyer(img, out, p["t1"], p["t2"], p["sub"])
     else:
@@ -104,7 +106,7 @@ def main():
             print("armada:", p["id"], os.path.basename(f))
             if no_post:
                 continue
-            cap = p["caption"].strip() + "\n\n" + TAGS
+            cap = p["caption"].strip()  # cero hashtags en Facebook
             ts = str(int(when.timestamp()))
             if f.endswith(".mp4"):
                 r = http("POST", f"https://graph-video.facebook.com/v27.0/{PAGE_ID}/videos",
