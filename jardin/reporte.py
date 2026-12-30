@@ -39,7 +39,10 @@ def metric(obj, name, pt, edge="insights"):
 def main():
     pt = page_token()
     out = {"generated": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())}
-    info = get(PAGE_ID, pt, fields="name,followers_count,fan_count")
+    try:
+        info = get(PAGE_ID, pt, fields="name,followers_count,fan_count")
+    except Exception as e:
+        info = {"err": str(e)[:150]}
     out["page"] = info
     out["page_insights"] = {}
     for m in PAGE_METRICS:
@@ -49,21 +52,33 @@ def main():
         except Exception as e:
             out["page_insights"][m] = "ERR " + str(e)[:120]
     posts = []
-    r = get(f"{PAGE_ID}/published_posts", pt, limit=100, since="2026-12-20",
-            fields="id,created_time,message,permalink_url,status_type,shares,reactions.summary(total_count),comments.summary(total_count),attachments{media_type,type,target}")
-    for p in r.get("data", []):
-        row = {"id": p["id"], "time": p["created_time"], "type": p.get("status_type"),
-               "msg": (p.get("message") or "")[:80], "url": p.get("permalink_url"),
-               "reactions": p.get("reactions", {}).get("summary", {}).get("total_count"),
-               "comments": p.get("comments", {}).get("summary", {}).get("total_count"),
-               "shares": (p.get("shares") or {}).get("count", 0)}
-        att = (p.get("attachments") or {}).get("data") or [{}]
-        row["media"] = att[0].get("media_type") or att[0].get("type")
-        row["m"] = {m: metric(p["id"], m, pt) for m in POST_METRICS}
-        tgt = (att[0].get("target") or {}).get("id")
-        if row["media"] == "video" and tgt:
-            row["video_id"] = tgt
-            row["v"] = {m: metric(tgt, m, pt, "video_insights") for m in VIDEO_METRICS}
+    from lote import STATE_F
+    state = json.load(open(STATE_F, encoding="utf-8"))["scheduled"]
+    now = time.strftime("%Y-%m-%d %H:%M", time.gmtime(time.time() - 4 * 3600))
+    for pid, s in sorted(state.items(), key=lambda x: x[1]["when"]):
+        if s["when"] > now:
+            continue
+        row = {"id": pid, "when": s["when"], "kind": s["kind"], "fb": s["fb"]}
+        try:
+            if s["kind"] == "reel":
+                row["v"] = {m: metric(s["fb"], m, pt, "video_insights") for m in VIDEO_METRICS}
+                try:
+                    row["info"] = get(s["fb"], pt, fields="post_id,permalink_url,length")
+                except Exception as e:
+                    row["info"] = "ERR " + str(e)[:120]
+                psid = (row["info"] or {}).get("post_id") if isinstance(row["info"], dict) else None
+            else:
+                try:
+                    psid = get(s["fb"], pt, fields="page_story_id").get("page_story_id")
+                except Exception as e:
+                    psid = None; row["info"] = "ERR " + str(e)[:120]
+            if psid:
+                if "_" not in psid:
+                    psid = f"{PAGE_ID}_{psid}"
+                row["post"] = psid
+                row["m"] = {m: metric(psid, m, pt) for m in POST_METRICS}
+        except Exception as e:
+            row["err"] = str(e)[:200]
         posts.append(row)
     out["posts"] = posts
     try:
