@@ -1,1 +1,4 @@
-[]
+[{"id":"marta","voz":"87017c63-e64d-4797-969b-3cde1462383c","texto":"¿La misma habitación?","gen":{"speed":0.9,"emotion":"flirtatious"}},
+{"id":"marta2","voz":"87017c63-e64d-4797-969b-3cde1462383c","texto":"¿La misma habitación?","gen":{"speed":0.88,"emotion":"nostalgic"}},
+{"id":"julian","voz":"b3098d5f-e98c-44ce-94d4-6938bc6a2f54","texto":"Y el mismo loco.","gen":{"speed":0.88,"emotion":"affectionate"}},
+{"id":"julian2","voz":"b3098d5f-e98c-44ce-94d4-6938bc6a2f54","texto":"Y el mismo loco...","gen":{"speed":0.85,"emotion":"nostalgic"}}]
