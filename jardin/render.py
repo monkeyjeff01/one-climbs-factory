@@ -267,7 +267,16 @@ def _load9x16(p):
     return im[y0:y0 + RH, x0:x0 + RW]
 
 
-def reel(imgs, lines, out, cta=True):
+def poster(img, out):
+    """Poster completo de Flow (chuleta): solo se ajusta a 1080x1350."""
+    im = Image.open(img).convert("RGB")
+    s = max(W / im.width, H / im.height)
+    im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+    x0, y0 = (im.width - W) // 2, (im.height - H) // 2
+    im.crop((x0, y0, x0 + W, y0 + H)).save(out, quality=95)
+
+
+def reel(imgs, lines, out, cta=True, hook=None):
     """Un plano por linea de voz (las imagenes se reparten si hay menos), zoom suave, subtitulos amarillos."""
     import cv2, soundfile as sf
     SR, PAD = 24000, 0.4
@@ -343,6 +352,16 @@ def reel(imgs, lines, out, cta=True):
     cd.text(((RW - cw) / 2, 50), pre, font=F2, fill="white")
     cd.text(((RW - cw) / 2 + cd.textlength(pre, font=F2), 50), key, font=F2, fill=GOLD); CTA = np.array(cta_l)
 
+    HOOK = None
+    if hook:  # titular grande en el primer plano: el resultado se entiende en el primer segundo
+        hl = Image.new("RGBA", (RW, 420), (0, 0, 0, 0)); hd_ = ImageDraw.Draw(hl)
+        fh, ls = fit(hd_, hook, lambda z: pop(z, "Bold"), 92, RW - 160, 3)
+        lh = fh.size + 18; y = (420 - lh * len(ls)) // 2
+        bw_ = max(hd_.textlength(l, font=fh) for l in ls)
+        hd_.rounded_rectangle([(RW - bw_) / 2 - 40, y - 26, (RW + bw_) / 2 + 40, y + lh * len(ls) + 16], 40, fill=(34, 66, 40, 235))
+        for l in ls:
+            center(hd_, y, l, fh, GOLD); y += lh
+        HOOK = np.array(hl)
     N = int(round(total * FPS))
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{RW}x{RH}",
                            "-r", str(FPS), "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
@@ -361,6 +380,8 @@ def reel(imgs, lines, out, cta=True):
             fr = cv2.addWeighted(fr, 1 - a, kb(cache[n[0]], 0.0, n[1]), a, 0)
         fr = np.ascontiguousarray(fr)
         blend(fr, BRAND, 70)
+        if HOOK is not None and tt_ < segs[0][4]:
+            blend(fr, HOOK, 180, min(1.0, (segs[0][4] - tt_) / 0.3))
         cur = [w for w in words if w[0] <= tt_ < w[1]]
         if cur:
             ch = next(c for c in chunks if cur[0] in c); blend(fr, caption(ch, ch.index(cur[0])), 1240)
