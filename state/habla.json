@@ -675,6 +675,10 @@
   "2027-01-05 06:10 pregunta": {
    "id": "122190682562979973",
    "file": "212-pregunta-pedro.jpg"
+  },
+  "2027-01-06 13:40 image": {
+   "id": "122190700394979973",
+   "file": "115-dura.jpg"
   }
  },
  "images_used": [
@@ -795,8 +799,9 @@
   "209-pregunta-goliat.jpg",
   "210-pregunta-sanson.jpg",
   "211-pregunta-daniel.jpg",
-  "212-pregunta-pedro.jpg"
+  "212-pregunta-pedro.jpg",
+  "115-dura.jpg"
  ],
  "next_video": 51,
- "last_run": "2026-12-30T14:09:25.634081+00:00"
+ "last_run": "2026-12-30T17:46:38.927134+00:00"
 }
