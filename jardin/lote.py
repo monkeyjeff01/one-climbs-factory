@@ -55,7 +55,11 @@ def get(url, path):
         return path
     for i in range(3):
         try:
-            urllib.request.urlretrieve(url, path); return path
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"})
+            with urllib.request.urlopen(req, timeout=120) as r:
+                data = r.read()
+            open(path, "wb").write(data)
+            return path
         except Exception as e:
             print("reintento descarga", i, e); time.sleep(3)
     raise RuntimeError("No se pudo descargar " + url[:80])
