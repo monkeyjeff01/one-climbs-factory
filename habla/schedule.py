@@ -17,6 +17,7 @@ CFG = json.load(open(os.path.join(HERE, "config.json"), encoding="utf-8"))
 STATE_F = os.path.join(ROOT, "state", "habla.json")
 ENC_F = os.path.join(ROOT, "state", "habla_page.enc")
 QUEUE_F = os.path.join(HERE, "queue", "images.json")
+PREG_F = os.path.join(HERE, "queue", "preguntas.json")  # preguntas bíblicas, turnos propios (slots_rd.pregunta)
 GRAPH = "https://graph.facebook.com/" + CFG.get("graph_version", "v27.0")
 RD = dt.timezone(dt.timedelta(hours=-4))  # República Dominicana, sin horario de verano
 
@@ -102,8 +103,8 @@ def slots(start, end):
     out = []
     d = start.astimezone(RD).date()
     while True:
-        for kind in ("image", "video"):
-            for hm in CFG["slots_rd"][kind]:
+        for kind in ("image", "video", "pregunta"):
+            for hm in CFG["slots_rd"].get(kind, []):
                 h, m = map(int, hm.split(":"))
                 t = dt.datetime(d.year, d.month, d.day, h, m, tzinfo=RD)
                 if start <= t <= end:
@@ -118,8 +119,8 @@ def key(t, kind):
     return t.astimezone(RD).strftime("%Y-%m-%d %H:%M") + " " + kind
 
 
-def queue():
-    return json.load(open(QUEUE_F, encoding="utf-8")) if os.path.exists(QUEUE_F) else []
+def queue(f=QUEUE_F):
+    return json.load(open(f, encoding="utf-8")) if os.path.exists(f) else []
 
 
 def pending(state):
@@ -131,7 +132,8 @@ def check():
     s = load_state()
     todo = pending(s)
     free_imgs = [q for q in queue() if q["file"] not in s["images_used"]]
-    need_img = any(k == "image" for _, k in todo) and free_imgs
+    free_preg = [q for q in queue(PREG_F) if q["file"] not in s["images_used"]]
+    need_img = (any(k == "image" for _, k in todo) and free_imgs) or (any(k == "pregunta" for _, k in todo) and free_preg)
     last = dt.datetime.fromisoformat(s["last_run"]) if s.get("last_run") else None
     stale = last is None or now() - last > dt.timedelta(hours=CFG.get("min_hours_between_runs", 20))
     need_vid = any(k == "video" for _, k in todo)
@@ -156,14 +158,16 @@ def run(test=False):
     s = load_state()
     todo = pending(s)
     q = [x for x in queue() if x["file"] not in s["images_used"]]
+    qp = [x for x in queue(PREG_F) if x["file"] not in s["images_used"]]
     done, errors, vids = [], [], 0
     for t, kind in todo:
         ts = int(t.timestamp())
         try:
-            if kind == "image":
-                if not q:
+            if kind in ("image", "pregunta"):
+                src = q if kind == "image" else qp
+                if not src:
                     continue
-                item = q.pop(0)
+                item = src.pop(0)
                 path = os.path.join(HERE, "queue", "images", item["file"])
                 r = http("POST", f"{GRAPH}/{pid}/photos",
                          {"caption": item["caption"], "published": "false", "scheduled_publish_time": str(ts),
