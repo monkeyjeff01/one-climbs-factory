@@ -627,6 +627,54 @@
   "2027-01-06 08:40 image": {
    "id": "122190674882979973",
    "file": "089-elige.jpg"
+  },
+  "2026-12-30 21:10 pregunta": {
+   "id": "122190681746979973",
+   "file": "201-pregunta-jonas.jpg"
+  },
+  "2026-12-31 06:10 pregunta": {
+   "id": "122190681818979973",
+   "file": "202-pregunta-elias.jpg"
+  },
+  "2026-12-31 21:10 pregunta": {
+   "id": "122190681872979973",
+   "file": "203-pregunta-jerico.jpg"
+  },
+  "2027-01-01 06:10 pregunta": {
+   "id": "122190681962979973",
+   "file": "204-pregunta-abel-cain.jpg"
+  },
+  "2027-01-01 21:10 pregunta": {
+   "id": "122190682034979973",
+   "file": "205-pregunta-tomas.jpg"
+  },
+  "2027-01-02 06:10 pregunta": {
+   "id": "122190682112979973",
+   "file": "206-pregunta-lot.jpg"
+  },
+  "2027-01-02 21:10 pregunta": {
+   "id": "122190682184979973",
+   "file": "207-pregunta-matusalen.jpg"
+  },
+  "2027-01-03 06:10 pregunta": {
+   "id": "122190682256979973",
+   "file": "208-pregunta-jinetes.jpg"
+  },
+  "2027-01-03 21:10 pregunta": {
+   "id": "122190682340979973",
+   "file": "209-pregunta-goliat.jpg"
+  },
+  "2027-01-04 06:10 pregunta": {
+   "id": "122190682412979973",
+   "file": "210-pregunta-sanson.jpg"
+  },
+  "2027-01-04 21:10 pregunta": {
+   "id": "122190682484979973",
+   "file": "211-pregunta-daniel.jpg"
+  },
+  "2027-01-05 06:10 pregunta": {
+   "id": "122190682562979973",
+   "file": "212-pregunta-pedro.jpg"
   }
  },
  "images_used": [
@@ -735,8 +783,20 @@
   "124-pintura.jpg",
   "101-foto.jpg",
   "163-paneles.jpg",
-  "089-elige.jpg"
+  "089-elige.jpg",
+  "201-pregunta-jonas.jpg",
+  "202-pregunta-elias.jpg",
+  "203-pregunta-jerico.jpg",
+  "204-pregunta-abel-cain.jpg",
+  "205-pregunta-tomas.jpg",
+  "206-pregunta-lot.jpg",
+  "207-pregunta-matusalen.jpg",
+  "208-pregunta-jinetes.jpg",
+  "209-pregunta-goliat.jpg",
+  "210-pregunta-sanson.jpg",
+  "211-pregunta-daniel.jpg",
+  "212-pregunta-pedro.jpg"
  ],
  "next_video": 51,
- "last_run": "2026-12-30T12:58:49.256597+00:00"
+ "last_run": "2026-12-30T14:09:25.634081+00:00"
 }
