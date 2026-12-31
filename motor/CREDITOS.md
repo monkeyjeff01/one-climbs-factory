@@ -1,0 +1,2 @@
+- Pacifico (letra): Vernon Adams y colaboradores, licencia SIL Open Font License 1.1.
+- Blender (bpy): licencia GPL. Se instala aparte con pip.
