@@ -1,1 +1,713 @@
-[{"id":"b30_determined","voz":"b3098d5f-e98c-44ce-94d4-6938bc6a2f54","texto":"¡El que sabe por qué ella llora de noche!","gen":{"speed":1.04,"emotion":"determined"}},{"id":"b30_hurt","voz":"b3098d5f-e98c-44ce-94d4-6938bc6a2f54","texto":"¡El que sabe por qué ella llora de noche!","gen":{"speed":1.04,"emotion":"hurt"}}]
+[
+ {
+  "id": "e01_angry",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "¡Veinte amigos tenía! ¡Y ninguno me cogió el teléfono!",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "angry"
+  }
+ },
+ {
+  "id": "e01_frustrated",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "¡Veinte amigos tenía! ¡Y ninguno me cogió el teléfono!",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "frustrated"
+  }
+ },
+ {
+  "id": "e01_hurt",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "¡Veinte amigos tenía! ¡Y ninguno me cogió el teléfono!",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "hurt"
+  }
+ },
+ {
+  "id": "e02_happy",
+  "voz": "46d7f6db-4541-482d-96d9-34a1f87561be",
+  "texto": "[laughter] Ya empezó el borracho con su cuento.",
+  "gen": {
+   "speed": 1.0,
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "e02_sarcastic",
+  "voz": "46d7f6db-4541-482d-96d9-34a1f87561be",
+  "texto": "[laughter] Ya empezó el borracho con su cuento.",
+  "gen": {
+   "speed": 1.0,
+   "emotion": "sarcastic"
+  }
+ },
+ {
+  "id": "e03_frustrated",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Borracho sí. ¡Pero mentiroso no!",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "frustrated"
+  }
+ },
+ {
+  "id": "e03_determined",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Borracho sí. ¡Pero mentiroso no!",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "determined"
+  }
+ },
+ {
+  "id": "e04_curious",
+  "voz": "833df093-a608-41f6-be61-ce77f5d22ff3",
+  "texto": "Déjenlo. Cuénteme, don.",
+  "gen": {
+   "speed": 1.0,
+   "emotion": "curious"
+  }
+ },
+ {
+  "id": "e04_sympathetic",
+  "voz": "833df093-a608-41f6-be61-ce77f5d22ff3",
+  "texto": "Déjenlo. Cuénteme, don.",
+  "gen": {
+   "speed": 1.0,
+   "emotion": "sympathetic"
+  }
+ },
+ {
+  "id": "e05_nostalgic",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Yo brindaba igualito que tú.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "nostalgic"
+  }
+ },
+ {
+  "id": "e05_sad",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Yo brindaba igualito que tú.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "sad"
+  }
+ },
+ {
+  "id": "e06_excited",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "¡Hoy pago yo!",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "excited"
+  }
+ },
+ {
+  "id": "e06_happy",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "¡Hoy pago yo!",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "e07_excited",
+  "voz": "fcb78168-69b3-4e31-806f-8ac9d013c163",
+  "texto": "¡Hermano, contigo hasta la muerte!",
+  "gen": {
+   "speed": 1.0,
+   "emotion": "excited"
+  }
+ },
+ {
+  "id": "e07_affectionate",
+  "voz": "fcb78168-69b3-4e31-806f-8ac9d013c163",
+  "texto": "¡Hermano, contigo hasta la muerte!",
+  "gen": {
+   "speed": 1.0,
+   "emotion": "affectionate"
+  }
+ },
+ {
+  "id": "e08_nostalgic",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Al que le faltaba, yo le daba.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "nostalgic"
+  }
+ },
+ {
+  "id": "e08_affectionate",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Al que le faltaba, yo le daba.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "affectionate"
+  }
+ },
+ {
+  "id": "e09_happy",
+  "voz": "46d7f6db-4541-482d-96d9-34a1f87561be",
+  "texto": "Te lo pago el lunes.",
+  "gen": {
+   "speed": 1.0,
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "e09_flirtatious",
+  "voz": "46d7f6db-4541-482d-96d9-34a1f87561be",
+  "texto": "Te lo pago el lunes.",
+  "gen": {
+   "speed": 1.0,
+   "emotion": "flirtatious"
+  }
+ },
+ {
+  "id": "e10_disappointed",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Ese lunes no ha llegado.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "disappointed"
+  }
+ },
+ {
+  "id": "e10_frustrated",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Ese lunes no ha llegado.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "frustrated"
+  }
+ },
+ {
+  "id": "e11_excited",
+  "voz": "87017c63-e64d-4797-969b-3cde1462383c",
+  "texto": "¡Mi amor, llévanos a la playa!",
+  "gen": {
+   "speed": 1.0,
+   "emotion": "excited"
+  }
+ },
+ {
+  "id": "e11_flirtatious",
+  "voz": "87017c63-e64d-4797-969b-3cde1462383c",
+  "texto": "¡Mi amor, llévanos a la playa!",
+  "gen": {
+   "speed": 1.0,
+   "emotion": "flirtatious"
+  }
+ },
+ {
+  "id": "e12_nostalgic",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "La yipeta iba llena. No cabía nadie más.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "nostalgic"
+  }
+ },
+ {
+  "id": "e12_happy",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "La yipeta iba llena. No cabía nadie más.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "e13_sad",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "En la acera se quedaba Capitán, un perro que recogí en la calle.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "sad"
+  }
+ },
+ {
+  "id": "e13_affectionate",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "En la acera se quedaba Capitán, un perro que recogí en la calle.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "affectionate"
+  }
+ },
+ {
+  "id": "e14_angry",
+  "voz": "fcb78168-69b3-4e31-806f-8ac9d013c163",
+  "texto": "¡Saca ese perro de aquí!",
+  "gen": {
+   "speed": 1.0,
+   "emotion": "angry"
+  }
+ },
+ {
+  "id": "e14_frustrated",
+  "voz": "fcb78168-69b3-4e31-806f-8ac9d013c163",
+  "texto": "¡Saca ese perro de aquí!",
+  "gen": {
+   "speed": 1.0,
+   "emotion": "frustrated"
+  }
+ },
+ {
+  "id": "e15_hurt",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Y yo, por quedar bien, lo sacaba.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "hurt"
+  }
+ },
+ {
+  "id": "e15_disappointed",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Y yo, por quedar bien, lo sacaba.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "disappointed"
+  }
+ },
+ {
+  "id": "e16_sad",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Un día el negocio se cayó. Vendí la yipeta. Después, la casa.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "sad"
+  }
+ },
+ {
+  "id": "e16_hurt",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Un día el negocio se cayó. Vendí la yipeta. Después, la casa.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "hurt"
+  }
+ },
+ {
+  "id": "e17_sympathetic",
+  "voz": "fcb78168-69b3-4e31-806f-8ac9d013c163",
+  "texto": "Tranquilo, hermano. ¡Tú sabes que yo estoy aquí!",
+  "gen": {
+   "speed": 1.0,
+   "emotion": "sympathetic"
+  }
+ },
+ {
+  "id": "e17_affectionate",
+  "voz": "fcb78168-69b3-4e31-806f-8ac9d013c163",
+  "texto": "Tranquilo, hermano. ¡Tú sabes que yo estoy aquí!",
+  "gen": {
+   "speed": 1.0,
+   "emotion": "affectionate"
+  }
+ },
+ {
+  "id": "e18_hurt",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Esa misma noche lo llamé.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "hurt"
+  }
+ },
+ {
+  "id": "e18_nostalgic",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Esa misma noche lo llamé.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "nostalgic"
+  }
+ },
+ {
+  "id": "e19_frustrated",
+  "voz": "fcb78168-69b3-4e31-806f-8ac9d013c163",
+  "texto": "Dile que no estoy.",
+  "gen": {
+   "speed": 1.0,
+   "emotion": "frustrated"
+  }
+ },
+ {
+  "id": "e19_calm",
+  "voz": "fcb78168-69b3-4e31-806f-8ac9d013c163",
+  "texto": "Dile que no estoy.",
+  "gen": {
+   "speed": 1.0,
+   "emotion": "calm"
+  }
+ },
+ {
+  "id": "e20_hurt",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Llamé a los veinte. Uno por uno.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "hurt"
+  }
+ },
+ {
+  "id": "e20_sad",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Llamé a los veinte. Uno por uno.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "sad"
+  }
+ },
+ {
+  "id": "e21_disappointed",
+  "voz": "87017c63-e64d-4797-969b-3cde1462383c",
+  "texto": "Ay, mi amor... ahora no puedo.",
+  "gen": {
+   "speed": 1.0,
+   "emotion": "disappointed"
+  }
+ },
+ {
+  "id": "e21_flirtatious",
+  "voz": "87017c63-e64d-4797-969b-3cde1462383c",
+  "texto": "Ay, mi amor... ahora no puedo.",
+  "gen": {
+   "speed": 1.0,
+   "emotion": "flirtatious"
+  }
+ },
+ {
+  "id": "e22_excited",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "¡Compadre!",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "excited"
+  }
+ },
+ {
+  "id": "e22_surprised",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "¡Compadre!",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "surprised"
+  }
+ },
+ {
+  "id": "e23_frustrated",
+  "voz": "fcb78168-69b3-4e31-806f-8ac9d013c163",
+  "texto": "Ando apurado, loco.",
+  "gen": {
+   "speed": 1.0,
+   "emotion": "frustrated"
+  }
+ },
+ {
+  "id": "e23_calm",
+  "voz": "fcb78168-69b3-4e31-806f-8ac9d013c163",
+  "texto": "Ando apurado, loco.",
+  "gen": {
+   "speed": 1.0,
+   "emotion": "calm"
+  }
+ },
+ {
+  "id": "e24_hurt",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "El mismo que juró conmigo hasta la muerte.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "hurt"
+  }
+ },
+ {
+  "id": "e24_disappointed",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "El mismo que juró conmigo hasta la muerte.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "disappointed"
+  }
+ },
+ {
+  "id": "e25_hurt",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Y una noche los encontré a todos. Brindando con otro.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "hurt"
+  }
+ },
+ {
+  "id": "e25_sad",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Y una noche los encontré a todos. Brindando con otro.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "sad"
+  }
+ },
+ {
+  "id": "e26_sad",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Dormí en un banco, con un solo pan.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "sad"
+  }
+ },
+ {
+  "id": "e26_hurt",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Dormí en un banco, con un solo pan.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "hurt"
+  }
+ },
+ {
+  "id": "e27_nostalgic",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Y sentí algo en la rodilla.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "nostalgic"
+  }
+ },
+ {
+  "id": "e27_surprised",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Y sentí algo en la rodilla.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "surprised"
+  }
+ },
+ {
+  "id": "e28_sad",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "¿Y tú qué haces aquí? Yo no tengo nada que darte.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "sad"
+  }
+ },
+ {
+  "id": "e28_hurt",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "¿Y tú qué haces aquí? Yo no tengo nada que darte.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "hurt"
+  }
+ },
+ {
+  "id": "e29_affectionate",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Él no vino a buscar nada. Vino a quedarse.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "affectionate"
+  }
+ },
+ {
+  "id": "e29_nostalgic",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Él no vino a buscar nada. Vino a quedarse.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "nostalgic"
+  }
+ },
+ {
+  "id": "e30_sad",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Perdóname, Capitán.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "sad"
+  }
+ },
+ {
+  "id": "e30_hurt",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Perdóname, Capitán.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "hurt"
+  }
+ },
+ {
+  "id": "e31_happy",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Con él empecé de nuevo, vendiendo café en la calle.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "e31_affectionate",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Con él empecé de nuevo, vendiendo café en la calle.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "affectionate"
+  }
+ },
+ {
+  "id": "e32_sarcastic",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Y cuando me vieron de pie, aparecieron.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "sarcastic"
+  }
+ },
+ {
+  "id": "e32_disappointed",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Y cuando me vieron de pie, aparecieron.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "disappointed"
+  }
+ },
+ {
+  "id": "e33_excited",
+  "voz": "fcb78168-69b3-4e31-806f-8ac9d013c163",
+  "texto": "¡Hermano! ¡Cuánto tiempo!",
+  "gen": {
+   "speed": 1.0,
+   "emotion": "excited"
+  }
+ },
+ {
+  "id": "e33_happy",
+  "voz": "fcb78168-69b3-4e31-806f-8ac9d013c163",
+  "texto": "¡Hermano! ¡Cuánto tiempo!",
+  "gen": {
+   "speed": 1.0,
+   "emotion": "happy"
+  }
+ },
+ {
+  "id": "e34_calm",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Ando apurado, loco.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "calm"
+  }
+ },
+ {
+  "id": "e34_determined",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Ando apurado, loco.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "determined"
+  }
+ },
+ {
+  "id": "e35_calm",
+  "voz": "833df093-a608-41f6-be61-ce77f5d22ff3",
+  "texto": "Mis amigos no son así.",
+  "gen": {
+   "speed": 1.0,
+   "emotion": "calm"
+  }
+ },
+ {
+  "id": "e35_determined",
+  "voz": "833df093-a608-41f6-be61-ce77f5d22ff3",
+  "texto": "Mis amigos no son así.",
+  "gen": {
+   "speed": 1.0,
+   "emotion": "determined"
+  }
+ },
+ {
+  "id": "e36_determined",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Diles que hoy no tienes con qué pagar.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "determined"
+  }
+ },
+ {
+  "id": "e36_calm",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Diles que hoy no tienes con qué pagar.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "calm"
+  }
+ },
+ {
+  "id": "e37_sad",
+  "voz": "833df093-a608-41f6-be61-ce77f5d22ff3",
+  "texto": "Muchachos... hoy no tengo.",
+  "gen": {
+   "speed": 1.0,
+   "emotion": "sad"
+  }
+ },
+ {
+  "id": "e37_hurt",
+  "voz": "833df093-a608-41f6-be61-ce77f5d22ff3",
+  "texto": "Muchachos... hoy no tengo.",
+  "gen": {
+   "speed": 1.0,
+   "emotion": "hurt"
+  }
+ },
+ {
+  "id": "e38_calm",
+  "voz": "46d7f6db-4541-482d-96d9-34a1f87561be",
+  "texto": "Eh... yo tengo que madrugar.",
+  "gen": {
+   "speed": 1.0,
+   "emotion": "calm"
+  }
+ },
+ {
+  "id": "e38_surprised",
+  "voz": "46d7f6db-4541-482d-96d9-34a1f87561be",
+  "texto": "Eh... yo tengo que madrugar.",
+  "gen": {
+   "speed": 1.0,
+   "emotion": "surprised"
+  }
+ },
+ {
+  "id": "e39_affectionate",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Llévame a casa, Capitán. Que tú sí eres amigo.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "affectionate"
+  }
+ },
+ {
+  "id": "e39_sad",
+  "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+  "texto": "Llévame a casa, Capitán. Que tú sí eres amigo.",
+  "gen": {
+   "speed": 1.04,
+   "emotion": "sad"
+  }
+ }
+]
