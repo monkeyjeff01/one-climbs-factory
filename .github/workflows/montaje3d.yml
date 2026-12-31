@@ -1,12 +1,12 @@
 name: Canciones 3D - montaje
 on:
   push:
-    branches: [canciones-3d]
+    branches: [canciones-3d-amigos]
     paths: ['montar.json']
 permissions:
   contents: write
   actions: read
-concurrency: canciones-3d
+concurrency: canciones-3d-amigos
 jobs:
   montaje:
     runs-on: ubuntu-latest

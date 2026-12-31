@@ -58,7 +58,7 @@ for p in P:
             k=min(1,(t-.55)/.35); o=Image.new('RGBA',im.size,(0,0,0,0)); e=ImageDraw.Draw(o)
             for j,(s,c) in enumerate(PR.CIERRE[1]): e.text((W/2,1290+j*98),s,font=FT,fill=(*c,int(255*k)),anchor='mm',stroke_width=9,stroke_fill=(15,10,20,int(255*k)))
             im=Image.alpha_composite(im.convert('RGBA'),o).convert('RGB')
-        im.save(f'o/{z:04d}.png'); z+=1
+        im.save(f'o/{z:04d}.png',compress_level=1); z+=1
 # audio: voces + ambiente, sin musica
 R=np.random.default_rng(4); v=np.zeros((NT+SR*2,2))
 bp=lambda x,a,b:sosfilt(butter(2,[a,b],'bp',fs=SR,output='sos'),x)
@@ -110,6 +110,13 @@ def suena(q,t,**k):
         m=int(k['dur']*SR); x=sum(bp(R.standard_normal(m),f,f*2.1)*np.clip(np.interp(np.arange(m),np.arange(0,m+4410,4410),R.random(m//4410+2))-.25,0,1) for f in(230,310,420,560)); pon(t,fade(x,.25),k.get('vol',.05))
     if q=='pasos': [pon(t+n*k.get('cada',.4),golpe(.06,200,1500,.012),.06) for n in range(k.get('n',4))]
     if q=='tacones': [pon(t+n*k.get('cada',.48),golpe(.05,500,2600,.008),.05) for n in range(k.get('n',4))]
+    if q=='vaso': m=int(.5*SR); u=np.arange(m)/SR; pon(t,sum(np.sin(2*np.pi*f*u)*np.exp(-u/d) for f,d in((2150,.10),(3420,.07),(5210,.04)))*.35+bp(R.standard_normal(m),200,2000)*np.exp(-u/.03),k.get('vol',.16))
+    if q=='llaves': [pon(t+i*.07,np.sin(2*np.pi*f*np.arange(int(.2*SR))/SR)*np.exp(-np.arange(int(.2*SR))/SR/.04),.035) for i,f in enumerate((4100,5200,4600,5600))]
+    if q=='timbre':
+        for i in range(k.get('n',1)): m=int(.8*SR); u=np.arange(m)/SR; pon(t+i*1.2,fade((np.sin(2*np.pi*880*u)+np.sin(2*np.pi*1108*u))*(np.sin(2*np.pi*12*u)>0),.02),k.get('vol',.035))
+    if q=='quejido': m=int(.75*SR); u=np.arange(m)/SR; f=820+260*np.sin(np.pi*u/.75)-120*u; ph=2*np.pi*np.cumsum(f*(1+.012*np.sin(2*np.pi*11*u)))/SR; pon(t,(np.sin(ph)+.35*np.sin(2*ph)+.12*np.sin(3*ph))*np.sin(np.pi*u/.75)**1.4,k.get('vol',.045))
+    if q=='ladrido':
+        for i in(0,.33): m=int(.17*SR); u=np.arange(m)/SR; ph=2*np.pi*np.cumsum(520-1500*(u-.05)**2*20-900*u)/SR; pon(t+i,(np.tanh(3*np.sin(ph))+.6*bp(R.standard_normal(m),500,2600))*np.sin(np.pi*u/.17)**.7,k.get('vol',.09))
     if q=='barrido': m=int(.7*SR); u=np.arange(m)/SR; pon(max(0,t-.35),bp(R.standard_normal(m),400,5000)*np.sin(np.pi*u/.7)**2,.05)
 for pl,dt,q,k in PR.EVENTOS: suena(q,I[pl]+dt,**k)
 x=np.tanh((v[:NT]+amb)*1.3/.86)*.86; x[-int(.5*SR):]*=np.linspace(1,0,int(.5*SR))[:,None]; sf.write('mix.wav',x,SR)
