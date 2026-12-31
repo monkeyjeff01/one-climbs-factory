@@ -1,0 +1,23 @@
+name: CarPeek - estado
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  estado:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      T: ${{ secrets.FB_USER_TOKEN }}
+      TZ: America/Santo_Domingo
+    steps:
+      - name: Solo lectura de la pagina CarPeek
+        run: |
+          set -euo pipefail
+          P=416695381538268; G=https://graph.facebook.com/v27.0
+          PT=$(curl -sS "$G/$P?fields=access_token" -H "Authorization: Bearer $T" | jq -r .access_token)
+          echo "::add-mask::$PT"; A="Authorization: Bearer $PT"
+          curl -sS "$G/$P?fields=followers_count,fan_count" -H "$A" | jq -c .
+          echo PUBLICADO; curl -sS "$G/$P/published_posts?fields=created_time,message&limit=12" -H "$A" | jq -r 'if .data then .data[]|[(.created_time|sub("\\+0000";"Z")|fromdate|strflocaltime("%d-%m %H:%M")),(.message//"")[0:60]]|join("  ") else . end'
+          echo VIDEOS; curl -sS "$G/$P/videos?fields=created_time,views,length,description,published&limit=20" -H "$A" | jq -r 'if .data then .data[]|[(.created_time|sub("\\+0000";"Z")|fromdate|strflocaltime("%d-%m %H:%M")),(.views//0|tostring),(.length|tostring),(.description//"")[0:60]]|join("  ") else . end'
+          echo PROGRAMADO; curl -sS "$G/$P/scheduled_posts?fields=scheduled_publish_time,message&limit=100" -H "$A" | jq -r 'if .data then .data|sort_by(.scheduled_publish_time|tonumber)[]|[(.scheduled_publish_time|tonumber|strflocaltime("%d-%m %H:%M")),(.message//"")[0:60]]|join("  ") else . end'
