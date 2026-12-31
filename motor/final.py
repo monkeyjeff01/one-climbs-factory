@@ -107,7 +107,7 @@ def suena(q,t,**k):
     if q=='portazo': m=int(1.3*SR); u=np.arange(m)/SR; pon(t,np.sin(2*np.pi*(62-14*u)*u)*np.exp(-u/.22)*1.0+bp(R.standard_normal(m),90,2600)*np.exp(-u/.10)*.9+bp(R.standard_normal(m),90,900)*np.exp(-u/.45)*.25,k.get('vol',.55))
     if q=='impacto': m=int(.9*SR); u=np.arange(m)/SR; pon(t,np.sin(2*np.pi*(70-30*u)*u)*np.exp(-u/.20),k.get('vol',.30))
     if q=='murmullo':
-        m=int(k['dur']*SR); x=sum(bp(R.standard_normal(m),f,f*2.1)*np.clip(np.interp(np.arange(m),np.arange(0,m+4410,4410),R.random(m//4410+2))-.25,0,1) for f in(230,310,420,560)); pon(t,fade(x,.25),k.get('vol',.05))
+        m=int(k['dur']*SR); x=sum(bp(R.standard_normal(m),f,f*2.1)*np.clip(np.interp(np.arange(m),np.arange(m//4410+2)*4410,R.random(m//4410+2))-.25,0,1) for f in(230,310,420,560)); pon(t,fade(x,.25),k.get('vol',.05))
     if q=='pasos': [pon(t+n*k.get('cada',.4),golpe(.06,200,1500,.012),.06) for n in range(k.get('n',4))]
     if q=='tacones': [pon(t+n*k.get('cada',.48),golpe(.05,500,2600,.008),.05) for n in range(k.get('n',4))]
     if q=='vaso': m=int(.5*SR); u=np.arange(m)/SR; pon(t,sum(np.sin(2*np.pi*f*u)*np.exp(-u/d) for f,d in((2150,.10),(3420,.07),(5210,.04)))*.35+bp(R.standard_normal(m),200,2000)*np.exp(-u/.03),k.get('vol',.16))
