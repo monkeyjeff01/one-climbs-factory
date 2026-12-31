@@ -1,1 +1,533 @@
-[{"id":"prueba","voz":"b3098d5f-e98c-44ce-94d4-6938bc6a2f54","texto":"Esta es una prueba.","gen":{"speed":1.04,"emotion":"happy"}}]
+[
+{
+"id": "b01_calm",
+"voz": "5b997e67-666b-462b-b691-4871c5a9a2f3",
+"texto": "Si alguien se opone a este matrimonio...",
+"gen": {
+"speed": 1.0,
+"emotion": "calm"
+}
+},
+{
+"id": "b01_serious",
+"voz": "5b997e67-666b-462b-b691-4871c5a9a2f3",
+"texto": "Si alguien se opone a este matrimonio...",
+"gen": {
+"speed": 1.0,
+"emotion": "serious"
+}
+},
+{
+"id": "b02_calm",
+"voz": "5b997e67-666b-462b-b691-4871c5a9a2f3",
+"texto": "Que hable ahora... o calle para siempre.",
+"gen": {
+"speed": 1.0,
+"emotion": "calm"
+}
+},
+{
+"id": "b02_serious",
+"voz": "5b997e67-666b-462b-b691-4871c5a9a2f3",
+"texto": "Que hable ahora... o calle para siempre.",
+"gen": {
+"speed": 1.0,
+"emotion": "serious"
+}
+},
+{
+"id": "b03_angry",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "¡Yo me opongo!",
+"gen": {
+"speed": 1.05,
+"emotion": "angry"
+}
+},
+{
+"id": "b03_determined",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "¡Yo me opongo!",
+"gen": {
+"speed": 1.05,
+"emotion": "determined"
+}
+},
+{
+"id": "b03_excited",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "¡Yo me opongo!",
+"gen": {
+"speed": 1.05,
+"emotion": "excited"
+}
+},
+{
+"id": "b04_angry",
+"voz": "833df093-a608-41f6-be61-ce77f5d22ff3",
+"texto": "¿Y este loco quién es?",
+"gen": {
+"speed": 1.0,
+"emotion": "angry"
+}
+},
+{
+"id": "b04_confused",
+"voz": "833df093-a608-41f6-be61-ce77f5d22ff3",
+"texto": "¿Y este loco quién es?",
+"gen": {
+"speed": 1.0,
+"emotion": "confused"
+}
+},
+{
+"id": "b05_determined",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "¡El que la ama de verdad!",
+"gen": {
+"speed": 1.05,
+"emotion": "determined"
+}
+},
+{
+"id": "b05_angry",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "¡El que la ama de verdad!",
+"gen": {
+"speed": 1.05,
+"emotion": "angry"
+}
+},
+{
+"id": "b06_angry",
+"voz": "ae823354-f9be-4aef-8543-f569644136b4",
+"texto": "¡Sáquenlo de aquí!",
+"gen": {
+"speed": 1.0,
+"emotion": "angry"
+}
+},
+{
+"id": "b06_panicked",
+"voz": "ae823354-f9be-4aef-8543-f569644136b4",
+"texto": "¡Sáquenlo de aquí!",
+"gen": {
+"speed": 1.0,
+"emotion": "panicked"
+}
+},
+{
+"id": "b07_angry",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "¡No me toquen! ¡Primero me van a oír!",
+"gen": {
+"speed": 1.05,
+"emotion": "angry"
+}
+},
+{
+"id": "b07_determined",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "¡No me toquen! ¡Primero me van a oír!",
+"gen": {
+"speed": 1.05,
+"emotion": "determined"
+}
+},
+{
+"id": "b08_nostalgic",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "Lucía y yo crecimos en la misma calle.",
+"gen": {
+"speed": 1.05,
+"emotion": "nostalgic"
+}
+},
+{
+"id": "b08_affectionate",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "Lucía y yo crecimos en la misma calle.",
+"gen": {
+"speed": 1.05,
+"emotion": "affectionate"
+}
+},
+{
+"id": "b09_happy",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "Ella me ganaba jugando bolas... y yo me dejaba.",
+"gen": {
+"speed": 1.05,
+"emotion": "happy"
+}
+},
+{
+"id": "b09_affectionate",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "Ella me ganaba jugando bolas... y yo me dejaba.",
+"gen": {
+"speed": 1.05,
+"emotion": "affectionate"
+}
+},
+{
+"id": "b10_affectionate",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "Un día la miré, y ya no era mi amiga. Era mi vida.",
+"gen": {
+"speed": 1.05,
+"emotion": "affectionate"
+}
+},
+{
+"id": "b10_nostalgic",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "Un día la miré, y ya no era mi amiga. Era mi vida.",
+"gen": {
+"speed": 1.05,
+"emotion": "nostalgic"
+}
+},
+{
+"id": "b11_happy",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "De noche, yo trepaba por su ventana.",
+"gen": {
+"speed": 1.05,
+"emotion": "happy"
+}
+},
+{
+"id": "b11_excited",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "De noche, yo trepaba por su ventana.",
+"gen": {
+"speed": 1.05,
+"emotion": "excited"
+}
+},
+{
+"id": "b12_happy",
+"voz": "9c667b0b-a7e6-4ccf-a19d-06b426b769b9",
+"texto": "¡Te vas a matar, loco!",
+"gen": {
+"speed": 1.0,
+"emotion": "happy"
+}
+},
+{
+"id": "b12_excited",
+"voz": "9c667b0b-a7e6-4ccf-a19d-06b426b769b9",
+"texto": "¡Te vas a matar, loco!",
+"gen": {
+"speed": 1.0,
+"emotion": "excited"
+}
+},
+{
+"id": "b13_happy",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "¡Si me caigo, que sea por ti!",
+"gen": {
+"speed": 1.05,
+"emotion": "happy"
+}
+},
+{
+"id": "b13_flirtatious",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "¡Si me caigo, que sea por ti!",
+"gen": {
+"speed": 1.05,
+"emotion": "flirtatious"
+}
+},
+{
+"id": "b14_nostalgic",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "No tenía para un anillo. Le amarré un hilo.",
+"gen": {
+"speed": 1.05,
+"emotion": "nostalgic"
+}
+},
+{
+"id": "b14_affectionate",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "No tenía para un anillo. Le amarré un hilo.",
+"gen": {
+"speed": 1.05,
+"emotion": "affectionate"
+}
+},
+{
+"id": "b15_affectionate",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "Es lo único que tengo.",
+"gen": {
+"speed": 1.05,
+"emotion": "affectionate"
+}
+},
+{
+"id": "b15_sad",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "Es lo único que tengo.",
+"gen": {
+"speed": 1.05,
+"emotion": "sad"
+}
+},
+{
+"id": "b16_happy",
+"voz": "9c667b0b-a7e6-4ccf-a19d-06b426b769b9",
+"texto": "¡Con este me caso!",
+"gen": {
+"speed": 1.0,
+"emotion": "happy"
+}
+},
+{
+"id": "b16_affectionate",
+"voz": "9c667b0b-a7e6-4ccf-a19d-06b426b769b9",
+"texto": "¡Con este me caso!",
+"gen": {
+"speed": 1.0,
+"emotion": "affectionate"
+}
+},
+{
+"id": "b17_hurt",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "Pero su mamá quería otra cosa para ella.",
+"gen": {
+"speed": 1.05,
+"emotion": "hurt"
+}
+},
+{
+"id": "b17_sad",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "Pero su mamá quería otra cosa para ella.",
+"gen": {
+"speed": 1.05,
+"emotion": "sad"
+}
+},
+{
+"id": "b18_angry",
+"voz": "ae823354-f9be-4aef-8543-f569644136b4",
+"texto": "¡Tú no tienes ni dónde caerte muerto!",
+"gen": {
+"speed": 1.0,
+"emotion": "angry"
+}
+},
+{
+"id": "b18_contempt",
+"voz": "ae823354-f9be-4aef-8543-f569644136b4",
+"texto": "¡Tú no tienes ni dónde caerte muerto!",
+"gen": {
+"speed": 1.0,
+"emotion": "contempt"
+}
+},
+{
+"id": "b19_determined",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "Me fui lejos, a buscar el dinero para esta boda.",
+"gen": {
+"speed": 1.05,
+"emotion": "determined"
+}
+},
+{
+"id": "b19_hurt",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "Me fui lejos, a buscar el dinero para esta boda.",
+"gen": {
+"speed": 1.05,
+"emotion": "hurt"
+}
+},
+{
+"id": "b20_affectionate",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "Y le escribí una carta, con todo mi corazón.",
+"gen": {
+"speed": 1.05,
+"emotion": "affectionate"
+}
+},
+{
+"id": "b20_nostalgic",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "Y le escribí una carta, con todo mi corazón.",
+"gen": {
+"speed": 1.05,
+"emotion": "nostalgic"
+}
+},
+{
+"id": "b21_hurt",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "Esperé un año la respuesta. Nunca llegó.",
+"gen": {
+"speed": 1.05,
+"emotion": "hurt"
+}
+},
+{
+"id": "b21_sad",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "Esperé un año la respuesta. Nunca llegó.",
+"gen": {
+"speed": 1.05,
+"emotion": "sad"
+}
+},
+{
+"id": "b22_hurt",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "¿Por qué, Lucía? ¿Por qué nunca me contestaste?",
+"gen": {
+"speed": 1.05,
+"emotion": "hurt"
+}
+},
+{
+"id": "b22_sad",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "¿Por qué, Lucía? ¿Por qué nunca me contestaste?",
+"gen": {
+"speed": 1.05,
+"emotion": "sad"
+}
+},
+{
+"id": "b23_confused",
+"voz": "9c667b0b-a7e6-4ccf-a19d-06b426b769b9",
+"texto": "¿Qué carta?",
+"gen": {
+"speed": 1.0,
+"emotion": "confused"
+}
+},
+{
+"id": "b23_surprised",
+"voz": "9c667b0b-a7e6-4ccf-a19d-06b426b769b9",
+"texto": "¿Qué carta?",
+"gen": {
+"speed": 1.0,
+"emotion": "surprised"
+}
+},
+{
+"id": "b24_hurt",
+"voz": "9c667b0b-a7e6-4ccf-a19d-06b426b769b9",
+"texto": "¡Yo te esperé! ¡Yo pensé que me habías olvidado!",
+"gen": {
+"speed": 1.0,
+"emotion": "hurt"
+}
+},
+{
+"id": "b24_sad",
+"voz": "9c667b0b-a7e6-4ccf-a19d-06b426b769b9",
+"texto": "¡Yo te esperé! ¡Yo pensé que me habías olvidado!",
+"gen": {
+"speed": 1.0,
+"emotion": "sad"
+}
+},
+{
+"id": "b25_confused",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "Entonces... ¿quién la tenía?",
+"gen": {
+"speed": 1.05,
+"emotion": "confused"
+}
+},
+{
+"id": "b25_hurt",
+"voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54",
+"texto": "Entonces... ¿quién la tenía?",
+"gen": {
+"speed": 1.05,
+"emotion": "hurt"
+}
+},
+{
+"id": "b26_surprised",
+"voz": "833df093-a608-41f6-be61-ce77f5d22ff3",
+"texto": "Doña Carmen... ¿usted sabía?",
+"gen": {
+"speed": 1.0,
+"emotion": "surprised"
+}
+},
+{
+"id": "b26_serious",
+"voz": "833df093-a608-41f6-be61-ce77f5d22ff3",
+"texto": "Doña Carmen... ¿usted sabía?",
+"gen": {
+"speed": 1.0,
+"emotion": "serious"
+}
+},
+{
+"id": "b27_sad",
+"voz": "ae823354-f9be-4aef-8543-f569644136b4",
+"texto": "Yo solo quería lo mejor para ti, mi hija.",
+"gen": {
+"speed": 1.0,
+"emotion": "sad"
+}
+},
+{
+"id": "b27_guilty",
+"voz": "ae823354-f9be-4aef-8543-f569644136b4",
+"texto": "Yo solo quería lo mejor para ti, mi hija.",
+"gen": {
+"speed": 1.0,
+"emotion": "guilty"
+}
+},
+{
+"id": "b28_angry",
+"voz": "9c667b0b-a7e6-4ccf-a19d-06b426b769b9",
+"texto": "¿Lo mejor? ¡Usted me quitó la vida!",
+"gen": {
+"speed": 1.0,
+"emotion": "angry"
+}
+},
+{
+"id": "b28_hurt",
+"voz": "9c667b0b-a7e6-4ccf-a19d-06b426b769b9",
+"texto": "¿Lo mejor? ¡Usted me quitó la vida!",
+"gen": {
+"speed": 1.0,
+"emotion": "hurt"
+}
+},
+{
+"id": "b29_calm",
+"voz": "5b997e67-666b-462b-b691-4871c5a9a2f3",
+"texto": "Hija... la decisión es tuya.",
+"gen": {
+"speed": 1.0,
+"emotion": "calm"
+}
+},
+{
+"id": "b29_sympathetic",
+"voz": "5b997e67-666b-462b-b691-4871c5a9a2f3",
+"texto": "Hija... la decisión es tuya.",
+"gen": {
+"speed": 1.0,
+"emotion": "sympathetic"
+}
+}
+]
