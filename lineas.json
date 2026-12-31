@@ -1,1 +1,1 @@
-[{"id": "h1_sad", "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54", "texto": "Doctora... ¿y a mí? ¿Cuándo me da amnesia a mí?", "gen": {"speed": 1.0, "emotion": "sad"}}, {"id": "h1_hurt", "voz": "b3098d5f-e98c-44ce-94d4-6938bc6a2f54", "texto": "Doctora... ¿y a mí? ¿Cuándo me da amnesia a mí?", "gen": {"speed": 1.0, "emotion": "hurt"}}]
+[{"id":"prueba","voz":"b3098d5f-e98c-44ce-94d4-6938bc6a2f54","texto":"Esta es una prueba.","gen":{"speed":1.04,"emotion":"happy"}}]
