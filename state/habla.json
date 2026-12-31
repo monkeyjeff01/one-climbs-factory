@@ -695,6 +695,10 @@
   "2027-01-07 08:40 image": {
    "id": "122190794174979973",
    "file": "164-paneles.jpg"
+  },
+  "2027-01-07 13:40 image": {
+   "id": "122190828440979973",
+   "file": "102-foto.jpg"
   }
  },
  "images_used": [
@@ -818,8 +822,9 @@
   "212-pregunta-pedro.jpg",
   "115-dura.jpg",
   "125-pintura.jpg",
-  "164-paneles.jpg"
+  "164-paneles.jpg",
+  "102-foto.jpg"
  ],
  "next_video": 53,
- "last_run": "2026-12-31T13:13:20.747536+00:00"
+ "last_run": "2026-12-31T18:01:04.477732+00:00"
 }
