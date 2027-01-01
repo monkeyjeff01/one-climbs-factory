@@ -49,6 +49,14 @@ jobs:
                       x=g(v['id']+'/insights',t,metric=m,period='lifetime').get('data')
                       if x: print('ALC',json.dumps([v['id'],m,x[0]['values'][0]['value']]))
                   break
+          for m in ('post_media_view','post_total_media_view_unique','post_reactions_by_type_total','post_clicks'):
+              r=g(ph[1]['id']+'/insights',t,metric=m,period='lifetime');print('INS lifetime',m,json.dumps(r)[:260])
+          for v in todo(P+'/photos',t,300,type='uploaded',fields=prueba(P+'/photos','created_time,name,link,page_story_id,images,',[LK+CO,LK]),limit=50):
+              print('FOTO',json.dumps(dict(id=v['id'],post=v.get('page_story_id'),t=v['created_time'],r=v.get('likes',{}).get('summary',{}).get('total_count'),c=v.get('comments',{}).get('summary',{}).get('total_count'),d=(v.get('name')or'')[:160],u=v.get('link'),img=(v.get('images')or[{}])[0].get('source')),ensure_ascii=False))
+          vs=sorted(todo(P+'/videos',t,300,fields='views,picture,created_time',limit=50),key=lambda v:-(v.get('views')or 0))
+          for v in vs[:10]+sorted(vs,key=lambda v:v['created_time'])[-20:]:
+              r=g(v['id']+'/video_insights',t,metric='total_video_avg_time_watched,blue_reels_play_count,post_video_avg_time_watched,fb_reels_total_plays')
+              print('VI',v['id'],v.get('views'),json.dumps([(q['name'],q['values'][0]['value']) for q in r['data']] if r.get('data') else r)[:300],v.get('picture'))
           for v in todo(P+'/scheduled_posts',t,300,fields='scheduled_publish_time,status_type,message,attachments{media_type}',limit=100):
               print('FILA',json.dumps(dict(t=v['scheduled_publish_time'],k=(v.get('attachments',{}).get('data')or[{}])[0].get('media_type'),d=(v.get('message')or'')[:80]),ensure_ascii=False))
           P
