@@ -1,0 +1,48 @@
+name: Habla Dios - estado (solo lectura)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  estado:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      T: ${{ secrets.FB_USER_TOKEN }}
+    steps:
+      - name: Leer la pagina
+        run: |
+          cat > e.py <<'P'
+          import json,os,urllib.request as u,urllib.parse as p,urllib.error
+          G='https://graph.facebook.com/v27.0/';P='687461331125610'
+          def g(x,t,**q):
+              url=x if x.startswith('http') else G+x+'?'+p.urlencode(q)
+              try: return json.load(u.urlopen(u.Request(url,headers={'Authorization':'Bearer '+t}),timeout=60))
+              except urllib.error.HTTPError as e: return {'err':e.read().decode()[:300].replace(t,'***')}
+          def todo(x,t,n,**q):
+              o=[];r=g(x,t,**q)
+              while True:
+                  if 'err' in r: print('ERR',x,r['err']);break
+                  o+=r.get('data',[]);nx=r.get('paging',{}).get('next')
+                  if not nx or len(o)>=n: break
+                  r=g(nx,t)
+              return o
+          t=g(P,os.environ['T'],fields='access_token')['access_token'];print('::add-mask::'+t)
+          print('PAG',json.dumps(g(P,t,fields='name,followers_count,fan_count')))
+          R='reactions.summary(true).limit(0),comments.summary(true).limit(0)'
+          for v in todo(P+'/videos',t,300,fields='created_time,views,length,description,published,permalink_url,post_id,'+R,limit=50):
+              print('VID',json.dumps(dict(id=v['id'],post=v.get('post_id'),t=v['created_time'],pub=v.get('published'),v=v.get('views'),len=v.get('length'),r=v.get('reactions',{}).get('summary',{}).get('total_count'),c=v.get('comments',{}).get('summary',{}).get('total_count'),d=(v.get('description')or'')[:160],u=v.get('permalink_url')),ensure_ascii=False))
+          ph=todo(P+'/published_posts',t,400,fields='created_time,status_type,message,shares,permalink_url,'+R,limit=50)
+          for v in ph:
+              print('POST',json.dumps(dict(id=v['id'],t=v['created_time'],k=v.get('status_type'),r=v.get('reactions',{}).get('summary',{}).get('total_count'),c=v.get('comments',{}).get('summary',{}).get('total_count'),s=v.get('shares',{}).get('count',0),d=(v.get('message')or'')[:160],u=v.get('permalink_url')),ensure_ascii=False))
+          for m in ('post_total_media_view_unique','post_media_view','post_impressions_unique','post_impressions'):
+              r=g(ph[0]['id']+'/insights',t,metric=m);print('INS',m,json.dumps(r)[:300])
+              if r.get('data'):
+                  for v in ph:
+                      x=g(v['id']+'/insights',t,metric=m,period='lifetime').get('data')
+                      if x: print('ALC',json.dumps([v['id'],m,x[0]['values'][0]['value']]))
+                  break
+          for v in todo(P+'/scheduled_posts',t,300,fields='scheduled_publish_time,status_type,message,attachments{media_type}',limit=100):
+              print('FILA',json.dumps(dict(t=v['scheduled_publish_time'],k=(v.get('attachments',{}).get('data')or[{}])[0].get('media_type'),d=(v.get('message')or'')[:80]),ensure_ascii=False))
+          P
+          python3 e.py
