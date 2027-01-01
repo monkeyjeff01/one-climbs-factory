@@ -22,3 +22,6 @@ jobs:
           echo VIDEOS; curl -sS "$G/$P/videos?fields=created_time,views,length,description,published&limit=20" -H "$A" | jq -r 'if .data then .data[]|[(.created_time|sub("\\+0000";"Z")|fromdate|strflocaltime("%d-%m %H:%M")),(.views//0|tostring),(.length|tostring),(.description//"")[0:60]]|join("  ") else . end'
           echo PROGRAMADO; curl -sS "$G/$P/scheduled_posts?fields=scheduled_publish_time,message&limit=100" -H "$A" | jq -r 'if .data then .data|sort_by(.scheduled_publish_time|tonumber)[]|[(.scheduled_publish_time|tonumber|strflocaltime("%d-%m %H:%M")),(.message//"")[0:60]]|join("  ") else . end'
           echo DETALLE; curl -sS "$G/$P/videos?fields=views,post_views,published,status,permalink_url,privacy,likes.summary(true).limit(0),comments.summary(true).limit(0)&limit=8" -H "$A" | jq -c '.data[]? // .'
+          echo PAGINA; curl -sS "$G/$P?fields=name,is_published,is_permanently_closed,country_page_likes,verification_status,has_transitioned_to_new_page_experience" -H "$A" | jq -c .
+          echo APP; curl -sS "$G/app?fields=id,name,link,category" -H "$A" | jq -c .
+          echo ORIGEN; curl -sS "$G/$P/posts?fields=created_time,status_type,is_published,is_hidden,is_expired,application{id,name},privacy,targeting,admin_creator,permalink_url&limit=16" -H "$A" | jq -c '.data[]? // .'
