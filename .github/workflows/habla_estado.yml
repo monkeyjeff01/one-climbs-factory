@@ -30,11 +30,18 @@ jobs:
           t=g(P,os.environ['T'],fields='access_token')['access_token'];print('::add-mask::'+t)
           print('PAG',json.dumps(g(P,t,fields='name,followers_count,fan_count')))
           R='reactions.summary(true).limit(0),comments.summary(true).limit(0)'
-          for v in todo(P+'/videos',t,300,fields='created_time,views,length,description,published,permalink_url,post_id,'+R,limit=50):
-              print('VID',json.dumps(dict(id=v['id'],post=v.get('post_id'),t=v['created_time'],pub=v.get('published'),v=v.get('views'),len=v.get('length'),r=v.get('reactions',{}).get('summary',{}).get('total_count'),c=v.get('comments',{}).get('summary',{}).get('total_count'),d=(v.get('description')or'')[:160],u=v.get('permalink_url')),ensure_ascii=False))
-          ph=todo(P+'/published_posts',t,400,fields='created_time,status_type,message,shares,permalink_url,'+R,limit=50)
+          def prueba(x,base,ops):
+              for o in ops:
+                  r=g(x,t,fields=base+o,limit=1)
+                  print('PRUEBA',x[-16:],o,r.get('err','ok')[:120])
+                  if 'err' not in r: return base+o
+              return base.rstrip(',')
+          LK='likes.summary(true).limit(0)';CO=',comments.summary(true).limit(0)'
+          for v in todo(P+'/videos',t,300,fields=prueba(P+'/videos','created_time,views,length,description,published,permalink_url,post_id,',[LK+CO,LK]),limit=50):
+              print('VID',json.dumps(dict(id=v['id'],post=v.get('post_id'),t=v['created_time'],pub=v.get('published'),v=v.get('views'),len=v.get('length'),r=v.get('likes',{}).get('summary',{}).get('total_count'),c=v.get('comments',{}).get('summary',{}).get('total_count'),d=(v.get('description')or'')[:160],u=v.get('permalink_url')),ensure_ascii=False))
+          ph=todo(P+'/published_posts',t,400,fields=prueba(P+'/published_posts','created_time,status_type,message,shares,permalink_url,',[R,'reactions.summary(true).limit(0)',LK,'']).rstrip(','),limit=50)
           for v in ph:
-              print('POST',json.dumps(dict(id=v['id'],t=v['created_time'],k=v.get('status_type'),r=v.get('reactions',{}).get('summary',{}).get('total_count'),c=v.get('comments',{}).get('summary',{}).get('total_count'),s=v.get('shares',{}).get('count',0),d=(v.get('message')or'')[:160],u=v.get('permalink_url')),ensure_ascii=False))
+              print('POST',json.dumps(dict(id=v['id'],t=v['created_time'],k=v.get('status_type'),r=(v.get('reactions')or v.get('likes')or{}).get('summary',{}).get('total_count'),c=v.get('comments',{}).get('summary',{}).get('total_count'),s=v.get('shares',{}).get('count',0),d=(v.get('message')or'')[:160],u=v.get('permalink_url')),ensure_ascii=False))
           for m in ('post_total_media_view_unique','post_media_view','post_impressions_unique','post_impressions'):
               r=g(ph[0]['id']+'/insights',t,metric=m);print('INS',m,json.dumps(r)[:300])
               if r.get('data'):
