@@ -1,7 +1,7 @@
 # python3 reel.py LUGAR test|all MUESTRAS ANCHO [planos,separados] [momento 0-1 para test]
 import sys; ARG=list(sys.argv); SET=ARG[1]; what=ARG[2]; spp=int(ARG[3]); W=int(ARG[4])
 from base import *; ajusta(spp,W,W*16//9)
-import proyecto as PR
+import proyecto as PR, elenco
 _p=PR.personajes(chars); E={n:_p[n]() for n in PR.ELENCO[SET]}
 import os,json,numpy as np,soundfile as sf,sets,consulta as con
 area=world.area; D=PROY+'/'; FPS=getattr(PR,'FPS',12); P=[p for p in json.load(open(D+'plan.json')) if p['set']==SET]
@@ -32,7 +32,9 @@ def cara(C,emo,talk=0,look=(0,0),head=(0,0,0),blink=0,cierre=None,sonrisa=.35):
 def brazos(C,d):
     for s,v in d.items():
         for o,e in zip(C['arm%+d'%s],v): o.rotation_euler=[R(a) for a in e]
-def para(C,x,y,rz,z=0): C['root'].location=(x,y,z); C['root'].rotation_euler=(0,0,R(rz)); C['hip'].rotation_euler=(0,0,0); C['torso'].rotation_euler=(0,0,0)
+def de_pie(C):
+    if 'regazo' in C and not C['regazo'].hide_render: C['falda'].hide_render=False; C['regazo'].hide_render=True
+def para(C,x,y,rz,z=0): de_pie(C); C['root'].location=(x,y,z); C['root'].rotation_euler=(0,0,R(rz)); C['hip'].rotation_euler=(0,0,0); C['torso'].rotation_euler=(0,0,0)
 def camina(C,t,paso=1.0,amp=24,fem=False,fase=0,brz=True):
     ph=t*2*math.pi*paso+fase
     for s,k in((0,'leg+1'),(math.pi,'leg-1')): C[k][0].rotation_euler=(R(-amp*math.sin(ph+s)),0,0); C[k][1].rotation_euler=(R(amp*1.25*max(0,math.cos(ph+s))),0,0)
@@ -42,7 +44,8 @@ def camina(C,t,paso=1.0,amp=24,fem=False,fase=0,brz=True):
 def quieto(C):
     for k in('leg+1','leg-1'): C[k][0].rotation_euler=(0,0,0); C[k][1].rotation_euler=(0,0,0)
 def sienta(C,x,y,rz,z):
-    para(C,x,y,rz,z-(.84 if 'skirt' in C else .86))
+    e=C['root'].scale.z if not C.get('nino') else 1; para(C,x,y,rz,z-(.84 if 'skirt' in C else .86)*e)
+    if 'regazo' in C and 'falda_novia' not in C: C['falda'].hide_render=True; C['regazo'].hide_render=False
     for s in('+1','-1'): l,k=C['leg'+s]; l.rotation_euler=(R(-84),0,R(-4 if s=='+1' else 4)); k.rotation_euler=(R(80),0,0)
 def respira(C,t,f=0): C['torso'].location.z=.004*math.sin(t*2.3+f)
 def lagrima(C):
